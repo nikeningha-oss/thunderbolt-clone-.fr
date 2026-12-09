@@ -1,0 +1,52 @@
+/* ============================================================
+   FONT FACE DECLARATIONS
+   Files in this folder:
+     rt-fontello.woff2  (icon font used by .icon-xxx classes)
+     DMSans.woff2       (body text)
+     Outfit.woff2       (headings)
+     KumbhSans.woff2    (counters)
+     Poppins.woff2      (mixed use)
+   If any file is missing, the browser falls back to the
+   Google Fonts <link> in index.html. Nothing breaks.
+   ============================================================ */
+
+@font-face {
+  font-family: 'DM Sans';
+  src: url('DMSans.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Outfit';
+  src: url('Outfit.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Kumbh Sans';
+  src: url('KumbhSans.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Poppins';
+  src: url('Poppins.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Icon font — theme's .icon-* and .rticon-* classes need this */
+@font-face {
+  font-family: 'rt-fontello';
+  src: url('rt-fontello.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}

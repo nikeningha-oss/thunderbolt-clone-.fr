@@ -1,0 +1,7 @@
+.env
+/vendor/
+config/mail.php
+db.php
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,7 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    
+    # Block requests from known AI crawlers based on their User-Agent
+    RewriteCond %{HTTP_USER_AGENT} (GPTBot|ClaudeBot|Google-Extended|CCBot|Bytespider|PerplexityBot|Omgilibot|anthropic-ai) [NC]
+    RewriteRule ^ - [F,L]
+</IfModule>
