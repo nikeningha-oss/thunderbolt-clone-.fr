@@ -5,7 +5,7 @@ require_once __DIR__ . '/db.php';
 require_once __DIR__ . '/config/mail.php';
 
 
-// Text shown to the customer in the first timeline entry (change to English if you prefer)
+// Text shown to the customer in the first timeline entry
 const SHIPMENT_CONFIRMED_TEXT = 'Expédition confirmée';
 
 // Your public website address (used in the links inside the emails you send to customers)
@@ -31,6 +31,21 @@ if (empty($_SESSION['csrf'])) {
 $csrf = $_SESSION['csrf'];
 
 function e($v) { return htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8'); }
+
+// French display labels for status values (DB values remain in English)
+function status_label($s) {
+    $map = [
+        'New'            => 'Nouveau',
+        'Quoted'         => 'Devisé',
+        'Accepted'       => 'Accepté',
+        'Rejected'       => 'Refusé',
+        'Pending'        => 'En attente',
+        'In Transit'     => 'En transit',
+        'Out for Delivery'=> 'En cours de livraison',
+        'Delivered'      => 'Livré'
+    ];
+    return $map[$s] ?? $s;
+}
 
 // Builds a link that opens YOUR email app with the message already written
 function mailto_link($to, $subject, $body) {
@@ -64,7 +79,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $backTab = $isQuoteAct ? 'quotes' : 'ships';
 
     if (!hash_equals($csrf, $_POST['csrf'] ?? '')) {
-        flash('error', 'Session expired. Please try again.', $backTab, $qid);
+        flash('error', 'Session expirée. Veuillez réessayer.', $backTab, $qid);
     }
 
     try {
@@ -75,8 +90,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $stmt->execute();
             $quote = $stmt->get_result()->fetch_assoc();
             $stmt->close();
-            if (!$quote) flash('error', 'Quote not found.', 'quotes');
-            if ($quote['consignment_tracking']) flash('error', 'This quote already became a shipment and is locked.', 'quotes', $qid);
+            if (!$quote) flash('error', 'Devis introuvable.', 'quotes');
+            if ($quote['consignment_tracking']) flash('error', 'Ce devis est déjà devenu une expédition et est verrouillé.', 'quotes', $qid);
+
+            // --- NEW: handle "Close without quoting" ---
+            if ($act === 'reject_quote') {
+                $st = $conn->prepare("UPDATE quotes SET status = 'Rejected' WHERE id = ?");
+                $st->bind_param("i", $qid);
+                $st->execute();
+                $st->close();
+                flash('success', "Demande de devis {$quote['quote_ref']} clôturée.", 'quotes', $qid);
+            }
 
             if ($act === 'send_quote') {
 
@@ -84,7 +108,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $note  = trim($_POST['admin_note'] ?? '');
 
     if ($price === '') {
-        flash('error', 'Enter the price you are quoting.', 'quotes', $qid);
+        flash('error', 'Saisissez le prix du devis.', 'quotes', $qid);
     }
 
     // Save the quotation in the database.
@@ -109,7 +133,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         flash(
             'success',
-            "Quote {$quote['quote_ref']} saved and emailed successfully.",
+            "Devis {$quote['quote_ref']} enregistré et envoyé par email avec succès.",
             'quotes',
             $qid
         );
@@ -120,7 +144,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     flash(
         'error',
-        "Quote {$quote['quote_ref']} was saved, but email failed. Reason: " . $e->getMessage(),
+        "Devis {$quote['quote_ref']} enregistré, mais l'email a échoué. Raison : " . $e->getMessage(),
         'quotes',
         $qid
     );
@@ -129,11 +153,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 
             if ($act === 'confirm_shipment') {
-                if ($quote['status'] !== 'Accepted') flash('error', 'Only an accepted quote can become a shipment.', 'quotes', $qid);
+                if ($quote['status'] !== 'Accepted') flash('error', 'Seul un devis accepté peut devenir une expédition.', 'quotes', $qid);
                 $receiver = trim($_POST['receiver_name'] ?? '');
                 $eta      = trim($_POST['eta'] ?? '') ?: null;
                 $custom   = strtoupper(trim($_POST['tracking'] ?? ''));
-                if ($receiver === '') flash('error', 'Enter the receiver name.', 'quotes', $qid);
+                if ($receiver === '') flash('error', 'Saisissez le nom du destinataire.', 'quotes', $qid);
 
                 $conn->begin_transaction();
                 $tracking = '';
@@ -146,11 +170,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         break;
                     } catch (mysqli_sql_exception $ex) {
                         if ($ex->getCode() !== 1062) throw $ex;
-                        if ($custom !== '') { $conn->rollback(); flash('error', "Tracking number $custom already exists.", 'quotes', $qid); }
+                        if ($custom !== '') { $conn->rollback(); flash('error', "Le numéro de suivi $custom existe déjà.", 'quotes', $qid); }
                         $tracking = '';
                     }
                 }
-                if ($tracking === '') { $conn->rollback(); flash('error', 'Could not generate a tracking number. Try again.', 'quotes', $qid); }
+                if ($tracking === '') { $conn->rollback(); flash('error', 'Impossible de générer un numéro de suivi. Veuillez réessayer.', 'quotes', $qid); }
 
                 $text = SHIPMENT_CONFIRMED_TEXT;
                 $up = $conn->prepare("INSERT INTO consignment_updates (tracking_number, status_text, location) VALUES (?, ?, ?)");
@@ -182,7 +206,7 @@ try {
 
     flash(
         'success',
-        "Shipment confirmed! Tracking number: $tracking. Customer email sent successfully.",
+        "Expédition confirmée ! Numéro de suivi : $tracking. Email client envoyé avec succès.",
         'quotes',
         $qid
     );
@@ -193,7 +217,7 @@ try {
 
     flash(
         'error',
-        "Shipment confirmed with tracking number $tracking, but the customer email could not be sent.",
+        "Expédition confirmée avec le numéro de suivi $tracking, mais l'email client n'a pas pu être envoyé.",
         'quotes',
         $qid
     );
@@ -209,16 +233,16 @@ try {
             $dest     = trim($_POST['destination'] ?? '');
             $weight   = trim($_POST['weight'] ?? '');
             $eta      = trim($_POST['eta'] ?? '') ?: null;
-            if ($sender === '' || $receiver === '') flash('error', 'Sender and receiver are required.', 'ships');
+            if ($sender === '' || $receiver === '') flash('error', "L'expéditeur et le destinataire sont obligatoires.", 'ships');
             if ($tracking === '') $tracking = next_tracking($conn);
             try {
                 $stmt = $conn->prepare("INSERT INTO consignments (tracking_number, sender_name, receiver_name, origin, destination, weight, estimated_delivery) VALUES (?, ?, ?, ?, ?, ?, ?)");
                 $stmt->bind_param("sssssss", $tracking, $sender, $receiver, $origin, $dest, $weight, $eta);
                 $stmt->execute();
             } catch (mysqli_sql_exception $ex) {
-                flash('error', $ex->getCode() === 1062 ? "Tracking number $tracking already exists." : 'Could not save the consignment.', 'ships');
+                flash('error', $ex->getCode() === 1062 ? "Le numéro de suivi $tracking existe déjà." : "Impossible d'enregistrer l'expédition.", 'ships');
             }
-            flash('success', "Consignment $tracking created.", 'ships');
+            flash('success', "Expédition $tracking créée.", 'ships');
         }
 
         // ===== Status update =====
@@ -229,13 +253,13 @@ try {
             $new_text   = trim($_POST['new_text'] ?? '');
             $allowed    = ['Pending', 'In Transit', 'Out for Delivery', 'Delivered'];
             if ($tracking === '' || $new_text === '' || !in_array($new_status, $allowed, true)) {
-                flash('error', 'Choose a consignment and describe the update.', 'ships');
+                flash('error', 'Choisissez une expédition et décrivez la mise à jour.', 'ships');
             }
             $check = $conn->prepare("SELECT id FROM consignments WHERE tracking_number = ?");
             $check->bind_param("s", $tracking);
             $check->execute();
             $check->store_result();
-            if ($check->num_rows === 0) flash('error', 'Tracking number not found.', 'ships');
+            if ($check->num_rows === 0) flash('error', 'Numéro de suivi introuvable.', 'ships');
             $check->close();
 
             $up1 = $conn->prepare("UPDATE consignments SET status = ? WHERE tracking_number = ?");
@@ -244,13 +268,13 @@ try {
             $up2 = $conn->prepare("INSERT INTO consignment_updates (tracking_number, status_text, location) VALUES (?, ?, ?)");
             $up2->bind_param("sss", $tracking, $new_text, $new_loc);
             $up2->execute();
-            flash('success', "$tracking is now $new_status.", 'ships');
+            flash('success', "$tracking est maintenant : " . status_label($new_status) . ".", 'ships');
             }
         }
     }
      catch (Throwable $t) {
         try { $conn->rollback(); } catch (Throwable $ignore) {}
-        flash('error', 'Something went wrong. Nothing was changed.', $backTab, $qid);
+        flash('error', "Une erreur est survenue. Rien n'a été modifié.", $backTab, $qid);
     }
 }
 
@@ -307,11 +331,11 @@ function badge($s) {
 }
 ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Admin - Thunderbolt Carriers</title>
+    <title>Administration - Thunderbolt Carriers</title>
     <meta name="robots" content="noindex, nofollow">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
@@ -415,22 +439,22 @@ function badge($s) {
 </head>
 <body>
 
-<div id="preloader"><img width="200" height="200" src="https://thunderboltcarriers.com/wp-content/uploads/2024/12/preloader.gif" alt="Loading..."></div>
+<div id="preloader"><img width="200" height="200" src="https://thunderboltcarriers.com/wp-content/uploads/2024/12/preloader.gif" alt="Chargement..."></div>
 
 <header class="topbar">
     <div class="topbar-inner">
         <div class="brand"><div class="brand-icon"><i class="fa-solid fa-bolt"></i></div><span>Thunderbolt Admin</span></div>
-        <a class="logout" href="admin.php?logout=1"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+        <a class="logout" href="admin.php?logout=1"><i class="fa-solid fa-right-from-bracket"></i> Déconnexion</a>
     </div>
 </header>
 
 <main class="wrap">
 
     <section class="stats">
-        <div class="stat"><div class="stat-icon dark"><i class="fa-solid fa-inbox"></i></div><div><b><?= $qStats['New'] ?></b><span>New quote requests</span></div></div>
-        <div class="stat"><div class="stat-icon"><i class="fa-solid fa-file-invoice-dollar"></i></div><div><b><?= $qStats['Quoted'] ?></b><span>Waiting for customer</span></div></div>
-        <div class="stat"><div class="stat-icon"><i class="fa-solid fa-truck-fast"></i></div><div><b><?= $active ?></b><span>Shipments on the move</span></div></div>
-        <div class="stat"><div class="stat-icon"><i class="fa-solid fa-circle-check"></i></div><div><b><?= $stats['Delivered'] ?></b><span>Delivered</span></div></div>
+        <div class="stat"><div class="stat-icon dark"><i class="fa-solid fa-inbox"></i></div><div><b><?= $qStats['New'] ?></b><span>Nouvelles demandes de devis</span></div></div>
+        <div class="stat"><div class="stat-icon"><i class="fa-solid fa-file-invoice-dollar"></i></div><div><b><?= $qStats['Quoted'] ?></b><span>En attente du client</span></div></div>
+        <div class="stat"><div class="stat-icon"><i class="fa-solid fa-truck-fast"></i></div><div><b><?= $active ?></b><span>Expéditions en cours</span></div></div>
+        <div class="stat"><div class="stat-icon"><i class="fa-solid fa-circle-check"></i></div><div><b><?= $stats['Delivered'] ?></b><span>Livrées</span></div></div>
     </section>
 
     <?php if ($flash): ?>
@@ -441,91 +465,91 @@ function badge($s) {
     <?php endif; ?>
 
     <div class="main-tabs">
-        <button type="button" class="tab <?= $tab === 'quotes' ? 'on' : '' ?>" data-group="main" data-tab="quotes"><i class="fa-solid fa-file-invoice-dollar"></i> Quotes <?php if ($qStats['New']): ?><span class="count"><?= $qStats['New'] ?></span><?php endif; ?></button>
-        <button type="button" class="tab <?= $tab === 'ships' ? 'on' : '' ?>" data-group="main" data-tab="ships"><i class="fa-solid fa-boxes-stacked"></i> Shipments</button>
+        <button type="button" class="tab <?= $tab === 'quotes' ? 'on' : '' ?>" data-group="main" data-tab="quotes"><i class="fa-solid fa-file-invoice-dollar"></i> Devis <?php if ($qStats['New']): ?><span class="count"><?= $qStats['New'] ?></span><?php endif; ?></button>
+        <button type="button" class="tab <?= $tab === 'ships' ? 'on' : '' ?>" data-group="main" data-tab="ships"><i class="fa-solid fa-boxes-stacked"></i> Expéditions</button>
     </div>
 
     <!-- ===================== QUOTES ===================== -->
     <div class="pane <?= $tab === 'quotes' ? 'on' : '' ?>" data-group="main" data-pane="quotes">
 
     <?php if (!$quotesOk): ?>
-        <div class="alert alert-error"><i class="fa-solid fa-circle-exclamation"></i> The <b>quotes</b> table is missing. Run the quotes SQL in phpMyAdmin first.</div>
+        <div class="alert alert-error"><i class="fa-solid fa-circle-exclamation"></i> La table <b>quotes</b> est manquante. Exécutez d'abord le SQL des devis dans phpMyAdmin.</div>
 
     <?php elseif ($qSel && $quote): ?>
         <?php $locked = (bool)$quote['consignment_tracking']; $qs = $quote['status']; ?>
         <section class="panel">
             <div class="panel-head">
-                <h2><?= e($quote['quote_ref']) ?> <span class="badge <?= badge($qs) ?>" style="margin-left:8px;"><?= e($qs) ?></span></h2>
-                <button type="button" class="back" onclick="history.back()"><i class="fa-solid fa-arrow-left"></i> Back</button>
+                <h2><?= e($quote['quote_ref']) ?> <span class="badge <?= badge($qs) ?>" style="margin-left:8px;"><?= e(status_label($qs)) ?></span></h2>
+                <button type="button" class="back" onclick="history.back()"><i class="fa-solid fa-arrow-left"></i> Retour</button>
             </div>
             <div class="panel-body">
 
                 <div class="detail">
-                    <div><span>Customer</span><b><?= e($quote['customer_name']) ?></b></div>
+                    <div><span>Client</span><b><?= e($quote['customer_name']) ?></b></div>
                     <div><span>Email</span><b><a href="mailto:<?= e($quote['email']) ?>"><?= e($quote['email']) ?></a></b></div>
-                    <div><span>Phone</span><b><a href="tel:<?= e($quote['phone']) ?>"><?= e($quote['phone'] ?: '—') ?></a></b></div>
-                    <div><span>Freight type</span><b><?= e($quote['freight_type'] ?: '—') ?></b></div>
-                    <div><span>From</span><b><?= e($quote['origin_city'] ?: '—') ?></b></div>
-                    <div><span>To</span><b><?= e($quote['destination_city'] ?: '—') ?></b></div>
+                    <div><span>Téléphone</span><b><a href="tel:<?= e($quote['phone']) ?>"><?= e($quote['phone'] ?: '—') ?></a></b></div>
+                    <div><span>Type de fret</span><b><?= e($quote['freight_type'] ?: '—') ?></b></div>
+                    <div><span>De</span><b><?= e($quote['origin_city'] ?: '—') ?></b></div>
+                    <div><span>À</span><b><?= e($quote['destination_city'] ?: '—') ?></b></div>
                     <div><span>Incoterm</span><b><?= e($quote['incoterm'] ?: '—') ?></b></div>
-                    <div><span>Height / Weight</span><b><?= e($quote['height'] ?: '—') ?> / <?= e($quote['weight'] ?: '—') ?></b></div>
-                    <div><span>Extras</span><b><?= e($quote['options'] ?: '—') ?></b></div>
-                    <div><span>Requested on</span><b><?= e(date('d/m/Y H:i', strtotime($quote['created_at']))) ?></b></div>
-                    <div><span>Quoted price</span><b><?= e($quote['quoted_price'] ?: '—') ?></b></div>
-                    <div><span>Note to customer</span><b><?= e($quote['admin_note'] ?: '—') ?></b></div>
+                    <div><span>Hauteur / Poids</span><b><?= e($quote['height'] ?: '—') ?> / <?= e($quote['weight'] ?: '—') ?></b></div>
+                    <div><span>Options</span><b><?= e($quote['options'] ?: '—') ?></b></div>
+                    <div><span>Demandé le</span><b><?= e(date('d/m/Y H:i', strtotime($quote['created_at']))) ?></b></div>
+                    <div><span>Prix du devis</span><b><?= e($quote['quoted_price'] ?: '—') ?></b></div>
+                    <div><span>Note au client</span><b><?= e($quote['admin_note'] ?: '—') ?></b></div>
                 </div>
 
                 <?php if ($locked): ?>
                     <div class="box ok-box">
-                        <b><i class="fa-solid fa-circle-check"></i> Shipment confirmed.</b><br>
-                        Tracking number: <b><?= e($quote['consignment_tracking']) ?></b>
-                        &middot; the customer sees it by entering <b><?= e($quote['quote_ref']) ?></b> on the Track page.
+                        <b><i class="fa-solid fa-circle-check"></i> Expédition confirmée.</b><br>
+                        Numéro de suivi : <b><?= e($quote['consignment_tracking']) ?></b>
+                        &middot; le client le voit en saisissant <b><?= e($quote['quote_ref']) ?></b> sur la page de suivi.
                     </div>
 
                 <?php else: ?>
 
                     <?php if ($qs !== 'Accepted'): ?>
                     <div class="box">
-                        <h3>1. Set the price</h3>
+                        <h3>1. Définir le prix</h3>
                         <form method="POST">
                             <input type="hidden" name="csrf" value="<?= $csrf ?>">
                             <input type="hidden" name="act" value="send_quote">
                             <input type="hidden" name="quote_id" value="<?= (int)$quote['id'] ?>">
                             <div class="row2">
-                                <div><label for="qp">Price (with currency)</label><input id="qp" type="text" name="quoted_price" required placeholder="450 USD" value="<?= e($quote['quoted_price']) ?>"></div>
-                                <div><label for="qn">Note to customer (shown on the tracking page)</label><input id="qn" type="text" name="admin_note" placeholder="Price valid for 7 days" value="<?= e($quote['admin_note']) ?>"></div>
+                                <div><label for="qp">Prix (avec devise)</label><input id="qp" type="text" name="quoted_price" required placeholder="450 USD" value="<?= e($quote['quoted_price']) ?>"></div>
+                                <div><label for="qn">Note au client (affichée sur la page de suivi)</label><input id="qn" type="text" name="admin_note" placeholder="Prix valable 7 jours" value="<?= e($quote['admin_note']) ?>"></div>
                             </div>
-                            <button class="btn" type="submit"><i class="fa-solid fa-paper-plane"></i> Save as "Quoted"</button>
+                            <button class="btn" type="submit"><i class="fa-solid fa-paper-plane"></i> Enregistrer comme « Devisé »</button>
                         </form>
                     </div>
                     <?php endif; ?>
 
                     <?php if ($qs === 'Quoted'): ?>
                     <div class="box">
-                        <h3>2. Wait for the customer</h3>
-                        <p>The customer has been emailed your quotation. They can either accept or reject it.</p>
+                        <h3>2. Attendre le client</h3>
+                        <p>Le client a reçu votre devis par email. Il peut l'accepter ou le refuser.</p>
                     </div>
                     <?php elseif ($qs === 'New'): ?>
-                    <form method="POST" onsubmit="return confirm('Close this quote request without quoting?');">
+                    <form method="POST" onsubmit="return confirm('Clôturer cette demande de devis sans établir de devis ?');">
                         <input type="hidden" name="csrf" value="<?= $csrf ?>"><input type="hidden" name="act" value="reject_quote"><input type="hidden" name="quote_id" value="<?= (int)$quote['id'] ?>">
-                        <button class="btn danger" type="submit"><i class="fa-solid fa-xmark"></i> Close without quoting</button>
+                        <button class="btn danger" type="submit"><i class="fa-solid fa-xmark"></i> Clôturer sans devis</button>
                     </form>
                     <?php endif; ?>
 
                     <?php if ($qs === 'Accepted'): ?>
                     <div class="box">
-                        <h3>3. Confirm the shipment</h3>
+                        <h3>3. Confirmer l'expédition</h3>
                         <form method="POST">
                             <input type="hidden" name="csrf" value="<?= $csrf ?>">
                             <input type="hidden" name="act" value="confirm_shipment">
                             <input type="hidden" name="quote_id" value="<?= (int)$quote['id'] ?>">
                             <div class="row2">
-                                <div><label for="cr">Receiver name</label><input id="cr" type="text" name="receiver_name" required placeholder="Jane Smith"></div>
-                                <div><label for="ce">Estimated delivery</label><input id="ce" type="date" name="eta"></div>
+                                <div><label for="cr">Nom du destinataire</label><input id="cr" type="text" name="receiver_name" required placeholder="Jane Smith"></div>
+                                <div><label for="ce">Livraison estimée</label><input id="ce" type="date" name="eta"></div>
                             </div>
-                            <label for="ct">Tracking number (leave empty for automatic)</label>
-                            <input id="ct" type="text" name="tracking" placeholder="Automatic: TB-<?= date('Y') ?>-0001">
-                            <button class="btn" type="submit"><i class="fa-solid fa-truck-fast"></i> Confirm shipment &amp; create tracking</button>
+                            <label for="ct">Numéro de suivi (laisser vide pour automatique)</label>
+                            <input id="ct" type="text" name="tracking" placeholder="Automatique : TB-<?= date('Y') ?>-0001">
+                            <button class="btn" type="submit"><i class="fa-solid fa-truck-fast"></i> Confirmer l'expédition et créer le suivi</button>
                         </form>
                     </div>
                     <?php endif; ?>
@@ -537,30 +561,30 @@ function badge($s) {
     <?php else: ?>
         <section class="panel">
             <div class="panel-head">
-                <h2>Quote requests</h2>
+                <h2>Demandes de devis</h2>
                 <form method="GET" style="margin:0;">
                     <input type="hidden" name="tab" value="quotes">
                     <select class="filter" name="status" onchange="this.form.submit()">
-                        <option value="">All statuses</option>
-                        <?php foreach ($quoteStatuses as $s): ?><option value="<?= $s ?>" <?= $filter === $s ? 'selected' : '' ?>><?= $s ?> (<?= $qStats[$s] ?>)</option><?php endforeach; ?>
+                        <option value="">Tous les statuts</option>
+                        <?php foreach ($quoteStatuses as $s): ?><option value="<?= $s ?>" <?= $filter === $s ? 'selected' : '' ?>><?= e(status_label($s)) ?> (<?= $qStats[$s] ?>)</option><?php endforeach; ?>
                     </select>
                 </form>
             </div>
             <div class="panel-body" style="padding:14px 0 0;">
                 <?php if (!$quotes || $quotes->num_rows === 0): ?>
-                    <div class="empty"><i class="fa-solid fa-inbox"></i>No quote requests<?= $filter ? ' with this status' : ' yet' ?>.</div>
+                    <div class="empty"><i class="fa-solid fa-inbox"></i>Aucune demande de devis<?= $filter ? ' avec ce statut' : ' pour le moment' ?>.</div>
                 <?php else: ?>
                 <div class="table-scroll">
                     <table>
-                        <thead><tr><th>Reference</th><th>Customer</th><th>Route</th><th>Status</th><th></th></tr></thead>
+                        <thead><tr><th>Référence</th><th>Client</th><th>Itinéraire</th><th>Statut</th><th></th></tr></thead>
                         <tbody>
                         <?php while ($r = $quotes->fetch_assoc()): ?>
                             <tr>
                                 <td class="trk"><?= e($r['quote_ref']) ?><span class="sub"><?= e(date('d/m/Y', strtotime($r['created_at']))) ?></span></td>
                                 <td><?= e($r['customer_name']) ?><span class="sub"><?= e($r['phone'] ?: $r['email']) ?></span></td>
                                 <td><?= e($r['origin_city']) ?> → <?= e($r['destination_city']) ?><span class="sub"><?= e($r['freight_type']) ?></span></td>
-                                <td><span class="badge <?= badge($r['status']) ?>"><?= e($r['status']) ?></span></td>
-                                <td><a class="pick" href="admin.php?tab=quotes&q=<?= (int)$r['id'] ?><?= $filter ? '&status=' . e($filter) : '' ?>">Open</a></td>
+                                <td><span class="badge <?= badge($r['status']) ?>"><?= e(status_label($r['status'])) ?></span></td>
+                                <td><a class="pick" href="admin.php?tab=quotes&q=<?= (int)$r['id'] ?><?= $filter ? '&status=' . e($filter) : '' ?>">Ouvrir</a></td>
                             </tr>
                         <?php endwhile; ?>
                         </tbody>
@@ -579,7 +603,7 @@ function badge($s) {
 
         <section class="panel">
             <div class="tabs">
-                <button type="button" class="tab on" data-group="ship" data-tab="update"><i class="fa-solid fa-pen"></i> Add update</button>
+                <button type="button" class="tab on" data-group="ship" data-tab="update"><i class="fa-solid fa-pen"></i> Ajouter une mise à jour</button>
             </div>
             <div class="panel-body">
 
@@ -587,35 +611,38 @@ function badge($s) {
                     <input type="hidden" name="csrf" value="<?= $csrf ?>">
                     <input type="hidden" name="act" value="add_update">
 
-                    <label for="ut">Tracking number</label>
-                    <input id="ut" type="text" name="update_tracking" required placeholder="Type or click Update in the list" autocomplete="off">
+                    <label for="ut">Numéro de suivi</label>
+                    <input id="ut" type="text" name="update_tracking" required placeholder="Saisissez ou cliquez sur Mettre à jour dans la liste" autocomplete="off">
 
-                    <label for="us">New status</label>
+                    <label for="us">Nouveau statut</label>
                     <select id="us" name="new_status">
-                        <option>Pending</option><option>In Transit</option><option>Out for Delivery</option><option>Delivered</option>
+                        <option value="Pending">En attente</option>
+                        <option value="In Transit">En transit</option>
+                        <option value="Out for Delivery">En cours de livraison</option>
+                        <option value="Delivered">Livré</option>
                     </select>
 
-                    <label for="ux">What happened?</label>
-                    <input id="ux" type="text" name="new_text" required placeholder="Arrived at sorting facility">
+                    <label for="ux">Que s'est-il passé ?</label>
+                    <input id="ux" type="text" name="new_text" required placeholder="Arrivé au centre de tri">
 
-                    <label for="ul">Location</label>
-                    <input id="ul" type="text" name="new_location" placeholder="Douala, Cameroon">
+                    <label for="ul">Emplacement</label>
+                    <input id="ul" type="text" name="new_location" placeholder="Douala, Cameroun">
 
-                    <button class="btn" type="submit"><i class="fa-solid fa-circle-check"></i> Save update</button>
+                    <button class="btn" type="submit"><i class="fa-solid fa-circle-check"></i> Enregistrer la mise à jour</button>
                 </form>
 
             </div>
         </section>
 
         <section class="panel">
-            <div class="panel-head"><h2>Recent shipments</h2></div>
+            <div class="panel-head"><h2>Expéditions récentes</h2></div>
             <div class="panel-body" style="padding:14px 0 0;">
                 <?php if ($stats['total'] === 0): ?>
-                    <div class="empty"><i class="fa-solid fa-box-open"></i>No shipments yet. They appear here when you confirm a quote.</div>
+                    <div class="empty"><i class="fa-solid fa-box-open"></i>Aucune expédition pour le moment. Elles apparaîtront ici lorsque vous confirmerez un devis.</div>
                 <?php else: ?>
                 <div class="table-scroll">
                     <table>
-                        <thead><tr><th>Tracking</th><th>Receiver</th><th>Status</th><th></th></tr></thead>
+                        <thead><tr><th>Suivi</th><th>Destinataire</th><th>Statut</th><th></th></tr></thead>
                         <tbody>
                         <?php while ($r = $list->fetch_assoc()): ?>
                             <tr>
@@ -625,8 +652,8 @@ function badge($s) {
                                 <td><?= e($r['receiver_name']) ?>
                                     <?php if ($r['destination']): ?><span class="sub"><?= e($r['destination']) ?></span><?php endif; ?>
                                 </td>
-                                <td><span class="badge <?= badge($r['status']) ?>"><?= e($r['status']) ?></span></td>
-                                <td><button type="button" class="pick" data-trk="<?= e($r['tracking_number']) ?>" data-status="<?= e($r['status']) ?>">Update</button></td>
+                                <td><span class="badge <?= badge($r['status']) ?>"><?= e(status_label($r['status'])) ?></span></td>
+                                <td><button type="button" class="pick" data-trk="<?= e($r['tracking_number']) ?>" data-status="<?= e($r['status']) ?>">Mettre à jour</button></td>
                             </tr>
                         <?php endwhile; ?>
                         </tbody>

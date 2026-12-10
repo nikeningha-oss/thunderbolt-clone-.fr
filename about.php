@@ -22,12 +22,12 @@ $not_found     = false;
 
 /* ---------- Success message after redirect (no reference shown) ---------- */
 if (isset($_GET['quoted']) && preg_match('/^QT-\d{4}-\d{4}$/', $_GET['quoted'])) {
-    $quote_success = "Thank you for your message. We will get in touch with you shortly.";
+    $quote_success = "Merci pour votre message. Nous vous contacterons sous peu.";
 }
 
 /* ---------- Handle Quote Form ---------- */
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['request_quote'])) {
-    if (!empty($_POST['website_trap'])) die("Bot detected.");
+    if (!empty($_POST['website_trap'])) die("Bot détecté.");
 
     $name     = trim($_POST['customer_name'] ?? '');
     $email    = trim($_POST['email'] ?? '');
@@ -41,15 +41,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['request_quote'])) {
 
     $options_arr = [];
     if (isset($_POST['opt_fragile']))   $options_arr[] = 'Fragile';
-    if (isset($_POST['opt_express']))   $options_arr[] = 'Express Delivery';
-    if (isset($_POST['opt_insurance'])) $options_arr[] = 'Insurance';
-    if (isset($_POST['opt_packaging'])) $options_arr[] = 'Packaging';
+    if (isset($_POST['opt_express']))   $options_arr[] = 'Livraison Express';
+    if (isset($_POST['opt_insurance'])) $options_arr[] = 'Assurance';
+    if (isset($_POST['opt_packaging'])) $options_arr[] = 'Emballage';
     $options = implode(', ', $options_arr);
 
     if ($name === '' || $email === '' || $origin === '' || $dest === '') {
-        $quote_error = "Please fill in all required fields (Name, Email, Origin, Destination).";
+        $quote_error = "Veuillez remplir tous les champs obligatoires (Nom, Email, Origine, Destination).";
     } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-        $quote_error = "Please enter a valid email address.";
+        $quote_error = "Veuillez saisir une adresse email valide.";
     } else {
         $saved = false;
         $quote_ref = '';
@@ -64,10 +64,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['request_quote'])) {
                 if ((int)$ex->getCode() !== 1062) break;
             }
         }
+}
         
 if ($saved) {
 
-    
     $quoteData = [
         'customer_name'    => $name,
         'email'            => $email,
@@ -107,7 +107,7 @@ if (isset($_GET['tracking_number']) && trim($_GET['tracking_number']) !== '') {
             <div style='background:#fff;padding:30px;border-radius:12px;box-shadow:0 5px 20px rgba(0,0,0,0.05);margin-top:30px;'>
                 <div style='display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;'>
                     <div>
-                        <span style='font-size:12px;text-transform:uppercase;letter-spacing:1px;color:#888;'>Quotation Reference</span>
+                        <span style='font-size:12px;text-transform:uppercase;letter-spacing:1px;color:#888;'>Référence du Devis</span>
                         <h3 style='margin:5px 0 0 0;font-family:Outfit,sans-serif;font-size:28px;color:#000;'>" . esc($quote['quote_ref']) . "</h3>
                     </div>
                     <div style='display:inline-block;padding:6px 16px;border-radius:20px;font-weight:bold;font-size:14px;background:" . $status_bg . ";color:" . $status_color . ";'>
@@ -117,35 +117,35 @@ if (isset($_GET['tracking_number']) && trim($_GET['tracking_number']) !== '') {
                 <hr style='border:0;border-top:1px solid #eee;margin:25px 0;'>
                 <div style='display:grid;grid-template-columns:1fr 1fr;gap:20px;'>
                     <div>
-                        <span style='font-size:12px;text-transform:uppercase;color:#888;'>Customer</span>
+                        <span style='font-size:12px;text-transform:uppercase;color:#888;'>Client</span>
                         <p style='margin:5px 0 0 0;font-weight:600;font-size:16px;'>" . esc($quote['customer_name']) . "</p>
                     </div>
                     <div>
-                        <span style='font-size:12px;text-transform:uppercase;color:#888;'>Route</span>
+                        <span style='font-size:12px;text-transform:uppercase;color:#888;'>Itinéraire</span>
                         <p style='margin:5px 0 0 0;font-weight:600;font-size:16px;'>" . esc($quote['origin_city']) . " &rarr; " . esc($quote['destination_city']) . "</p>
                     </div>
                 </div>";
 
             if ($quote['status'] === 'Quoted' || $quote['status'] === 'Accepted') {
                 $currency = !empty($quote['currency']) ? $quote['currency'] : '$';
-                $price    = !empty($quote['quoted_price']) ? $quote['quoted_price'] : 'TBD';
-                $delivery = !empty($quote['estimated_delivery']) ? $quote['estimated_delivery'] : 'As specified by the administrator';
-                $note     = !empty($quote['admin_note']) ? $quote['admin_note'] : 'No additional notes.';
+                $price    = !empty($quote['quoted_price']) ? $quote['quoted_price'] : 'À définir';
+                $delivery = !empty($quote['estimated_delivery']) ? $quote['estimated_delivery'] : "Selon les indications de l'administrateur";
+                $note     = !empty($quote['admin_note']) ? $quote['admin_note'] : 'Aucune note supplémentaire.';
 
                 $track_result .= "
                 <div style='background:#f9f9f9;padding:25px;border-radius:8px;margin-top:25px;border-left:4px solid #FFCC00;'>
                     <div style='display:grid;grid-template-columns:1fr 1fr;gap:20px;'>
                         <div>
-                            <span style='font-size:12px;text-transform:uppercase;color:#888;'>Quoted Shipping Price</span>
+                            <span style='font-size:12px;text-transform:uppercase;color:#888;'>Prix d'Expédition Devisé</span>
                             <p style='margin:5px 0 0 0;font-size:24px;font-weight:700;color:#000;'>" . esc($currency) . esc($price) . "</p>
                         </div>
                         <div>
-                            <span style='font-size:12px;text-transform:uppercase;color:#888;'>Estimated Delivery</span>
+                            <span style='font-size:12px;text-transform:uppercase;color:#888;'>Livraison Estimée</span>
                             <p style='margin:5px 0 0 0;font-size:16px;font-weight:600;color:#000;'>" . esc($delivery) . "</p>
                         </div>
                     </div>
                     <div style='margin-top:20px;'>
-                        <span style='font-size:12px;text-transform:uppercase;color:#888;'>Administrator's Note</span>
+                        <span style='font-size:12px;text-transform:uppercase;color:#888;'>Note de l'Administrateur</span>
                         <p style='margin:5px 0 0 0;font-size:15px;color:#555;line-height:1.6;'>" . esc($note) . "</p>
                     </div>
                 </div>";
@@ -154,18 +154,18 @@ if (isset($_GET['tracking_number']) && trim($_GET['tracking_number']) !== '') {
             if ($quote['status'] === 'Rejected') {
                 $track_result .= "
                 <div style='background:#FFE0E0;padding:20px;border-radius:8px;margin-top:25px;color:#b00020;border-left:4px solid #b00020;'>
-                    <p style='margin:0;font-weight:600;'>This quotation request has been declined.</p>
-                    <p style='margin:5px 0 0 0;font-size:14px;'>Please contact our support team for further assistance.</p>
+                    <p style='margin:0;font-weight:600;'>Cette demande de devis a été refusée.</p>
+                    <p style='margin:5px 0 0 0;font-size:14px;'>Veuillez contacter notre équipe d'assistance pour plus d'informations.</p>
                 </div>";
             }
 
             if ($quote['status'] === 'Accepted' && !empty($quote['consignment_tracking'])) {
                 $track_result .= "
                 <div style='background:#D1E7DD;padding:20px;border-radius:8px;margin-top:25px;color:#0f5132;border-left:4px solid #0f5132;'>
-                    <p style='margin:0 0 10px 0;font-weight:bold;'><i class='fa-solid fa-circle-check'></i> Your shipment has been confirmed!</p>
-                    <p style='margin:0;'>Tracking Number: <strong style='font-size:20px;color:#000;'>" . esc($quote['consignment_tracking']) . "</strong></p>
+                    <p style='margin:0 0 10px 0;font-weight:bold;'><i class='fa-solid fa-circle-check'></i> Votre expédition a été confirmée !</p>
+                    <p style='margin:0;'>Numéro de Suivi : <strong style='font-size:20px;color:#000;'>" . esc($quote['consignment_tracking']) . "</strong></p>
                     <a href='track.php?ref=" . urlencode($quote['quote_ref']) . "' style='display:inline-block;margin-top:15px;background:#000;color:#fff;padding:10px 25px;text-decoration:none;border-radius:6px;font-weight:600;'>
-                        Track Shipment Now <i class='fa-solid fa-arrow-right' style='margin-left:5px;'></i>
+                        Suivre l'Expédition Maintenant <i class='fa-solid fa-arrow-right' style='margin-left:5px;'></i>
                     </a>
                 </div>";
             }
@@ -194,7 +194,7 @@ if (isset($_GET['tracking_number']) && trim($_GET['tracking_number']) !== '') {
             <div style='background:#fff;padding:30px;border-radius:12px;box-shadow:0 5px 20px rgba(0,0,0,0.05);margin-top:30px;'>
                 <div style='display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;'>
                     <div>
-                        <span style='font-size:12px;text-transform:uppercase;letter-spacing:1px;color:#888;'>Tracking Number</span>
+                        <span style='font-size:12px;text-transform:uppercase;letter-spacing:1px;color:#888;'>Numéro de Suivi</span>
                         <h3 style='margin:5px 0 0 0;font-family:Outfit,sans-serif;font-size:28px;color:#000;'>" . esc($shipment['tracking_number']) . "</h3>
                     </div>
                     <div style='background:#FFCC00;color:#000;padding:6px 16px;border-radius:20px;font-weight:bold;font-size:14px;'>
@@ -202,19 +202,19 @@ if (isset($_GET['tracking_number']) && trim($_GET['tracking_number']) !== '') {
                     </div>
                 </div>
                 <div style='display:grid;grid-template-columns:1fr 1fr;gap:15px;background:#f9f9f9;padding:20px;border-radius:8px;margin:25px 0;'>
-                    <div><strong>Sender:</strong><br>" . esc($shipment['sender_name']) . "</div>
-                    <div><strong>Receiver:</strong><br>" . esc($shipment['receiver_name']) . "</div>
-                    <div><strong>Origin:</strong><br>" . esc($shipment['origin']) . "</div>
-                    <div><strong>Destination:</strong><br>" . esc($shipment['destination']) . "</div>
-                    <div><strong>Weight:</strong><br>" . esc($shipment['weight']) . "</div>
-                    <div><strong>Est. Delivery:</strong><br>" . esc($shipment['estimated_delivery']) . "</div>
+                    <div><strong>Expéditeur :</strong><br>" . esc($shipment['sender_name']) . "</div>
+                    <div><strong>Destinataire :</strong><br>" . esc($shipment['receiver_name']) . "</div>
+                    <div><strong>Origine :</strong><br>" . esc($shipment['origin']) . "</div>
+                    <div><strong>Destination :</strong><br>" . esc($shipment['destination']) . "</div>
+                    <div><strong>Poids :</strong><br>" . esc($shipment['weight']) . "</div>
+                    <div><strong>Livraison Est. :</strong><br>" . esc($shipment['estimated_delivery']) . "</div>
                 </div>
-                <h4 style='margin-top:0;'>Shipment Timeline</h4>
+                <h4 style='margin-top:0;'>Chronologie de l'Expédition</h4>
                 <ul style='list-style:none;padding:0;margin-top:15px;'>";
 
             if ($updates->num_rows > 0) {
                 while ($row = $updates->fetch_assoc()) {
-                    $date = date('M d, Y - H:i', strtotime($row['update_time']));
+                    $date = date('d M Y - H:i', strtotime($row['update_time']));
                     $track_result .= "
                     <li style='border-left:3px solid #FFCC00;padding-left:15px;margin-bottom:20px;position:relative;'>
                         <div style='font-size:12px;color:#888;margin-bottom:5px;'>" . $date . "</div>
@@ -223,7 +223,7 @@ if (isset($_GET['tracking_number']) && trim($_GET['tracking_number']) !== '') {
                     </li>";
                 }
             } else {
-                $track_result .= "<li>No updates yet. Please check back later.</li>";
+                $track_result .= "<li>Aucune mise à jour pour le moment. Veuillez revenir plus tard.</li>";
             }
 
             $track_result .= "</ul></div>";
@@ -235,11 +235,11 @@ if (isset($_GET['tracking_number']) && trim($_GET['tracking_number']) !== '') {
 }
 ?>
 <!DOCTYPE html>
-<html lang="en-US">
+<html lang="fr-FR">
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>About Us - Thunderboltcarriers</title>
+	<title>À Propos - Thunderbolt Carriers</title>
 	<meta name="robots" content="index, follow" />
 
 	<!-- FONTS -->
@@ -1004,6 +1004,58 @@ form.track-contact-form button:hover .track-submit-icon {
     padding: 40px;
 }
 
+/* ============================================================
+   PROGRESS BAR FIX
+   Ensures bars render and animate even if theme JS doesn't fire
+   ============================================================ */
+.rt-progress-bar .single-skill-wrapper {
+    margin-bottom: 28px;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+.rt-progress-bar .single-skill-wrapper .title-bar {
+    margin-bottom: 12px;
+}
+.rt-progress-bar .single-skill-wrapper .title-bar .title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: #000;
+    margin: 0;
+}
+.rt-progress-bar .skill-bar {
+    background: #e9ecef;
+    height: 10px;
+    border-radius: 50px;
+    overflow: hidden;
+    position: relative;
+    width: 100%;
+}
+.rt-progress-bar .skill-per {
+    background: #FFCC00;
+    height: 100%;
+    width: 0;
+    border-radius: 50px;
+    position: relative;
+    transition: width 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.rt-progress-bar .skill-per::after {
+    content: attr(data-per) '%';
+    position: absolute;
+    right: 0;
+    top: -30px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: #000;
+}
+.rt-progress-bar.progress-appear,
+.rt-progress-bar .single-skill-wrapper.wow-off {
+    opacity: 1 !important;
+    visibility: visible !important;
+    animation: none !important;
+}
+
 	</style>
 </head>
 
@@ -1024,8 +1076,8 @@ form.track-contact-form button:hover .track-submit-icon {
             <div class="top-bar-info">
                 <span><i class="fa-regular fa-clock"></i> 24/7</span>
                 <span><i class="fa-regular fa-envelope"></i> info@thunderboltcarriers.com</span>
-                <span><i class="fa-solid fa-location-dot"></i> USA, UK, Canada, Europe, Australia, Asia.</span>
-                <span><i class="fa-solid fa-phone"></i> Call Us: +1 (678) 856-3229</span>
+                <span><i class="fa-solid fa-location-dot"></i> USA, Royaume-Uni, Canada, Europe, Australie, Asie.</span>
+                <span><i class="fa-solid fa-phone"></i> Appelez-nous : +1 (678) 856-3229</span>
             </div>
             <div class="top-bar-social">
                 <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
@@ -1047,15 +1099,15 @@ form.track-contact-form button:hover .track-submit-icon {
                     <a href="index.html" class="site-logo">Thunderboltcarriers</a>
                 </div>
 
-                <!-- NAV LINKS -->
+<!-- NAV LINKS -->
                 <nav class="kariez-navigation" role="navigation">
                     <ul class="kariez-navbar">
-                        <li class="menu-item"><a href="index.html">Home</a></li>
+                        <li class="menu-item"><a href="index.html">Accueil</a></li>
                         <li class="menu-item">
                             <a href="service.html">Services <i class="fa-solid fa-chevron-down" style="font-size:10px;"></i></a>
                         </li>
-                        <li class="menu-item"><a href="about.php">About Us</a></li>
-                        <li class="menu-item"><a href="track.php">Track Consignment</a></li>
+                        <li class="menu-item"><a href="about.php">À Propos</a></li>
+                        <li class="menu-item"><a href="track.php">Suivre un Colis</a></li>
                         <li class="menu-item"><a href="contact.php">Contact</a></li>
                     </ul>
                 </nav>
@@ -1065,7 +1117,7 @@ form.track-contact-form button:hover .track-submit-icon {
                     <a class="phone-box" href="tel:+14428886223">
                         <div class="phone-icon"><i class="fa-solid fa-phone"></i></div>
                         <div class="phone-content">
-                            <span class="phone-label">Have Any Questions?</span>
+                            <span class="phone-label">Des Questions ?</span>
                             <span class="phone-number">+1 (442) 888-6223</span>
                         </div>
                     </a>
@@ -1087,37 +1139,37 @@ form.track-contact-form button:hover .track-submit-icon {
 			<a class="trigger-icon trigger-off-canvas" href="#">×</a>
 		</div>
 		<div class="offcanvas-about offcanvas-address">
-			<label>About Us</label>
-			<p>At Thunderbolt Carriers, we deliver fast, reliable, and efficient transport and logistics solutions tailored to meet the demands of modern businesses.</p>
+			<label>À Propos</label>
+			<p>Chez Thunderbolt Carriers, nous fournissons des solutions de transport et de logistique rapides, fiables et efficaces, adaptées aux exigences des entreprises modernes.</p>
 		</div>
 		<nav class="offcanvas-navigation" role="navigation">
 			<div class="menu-main-menu-container">
 				<ul id="menu-main-menu-1" class="menu">
-					<li class="menu-item menu-item-home"><a href="index.html">Home</a></li>
+					<li class="menu-item menu-item-home"><a href="index.html">Accueil</a></li>
 					<li class="menu-item menu-item-has-children dropdown">
 						<a href="service.html" class="dropdown-toggle">Services
 							<b class="caret"><svg width="9" height="5" viewBox="0 0 9 5" fill="none"><path d="M0.75 0.625L4.5 4.375L8.25 0.625" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg></b>
 						</a>
 						<ul class="dropdown-menu depth_0">
-							<li class="menu-item"><a href="service.html">All Services</a></li>
-							<li class="menu-item"><a href="air-freight.html">Air Freight</a></li>
-							<li class="menu-item"><a href="road-transport.html">Road Transport</a></li>
-							<li class="menu-item"><a href="ocean-transport.html">Ocean Transport</a></li>
-							<li class="menu-item"><a href="railway-transport.html">Railway Transport</a></li>
-							<li class="menu-item"><a href="warehousing.html">Warehousing</a></li>
+							<li class="menu-item"><a href="service.html">Tous les Services</a></li>
+							<li class="menu-item"><a href="air-freight.html">Fret Aérien</a></li>
+							<li class="menu-item"><a href="road-transport.html">Transport Routier</a></li>
+							<li class="menu-item"><a href="ocean-transport.html">Transport Maritime</a></li>
+							<li class="menu-item"><a href="railway-transport.html">Transport Ferroviaire</a></li>
+							<li class="menu-item"><a href="warehousing.html">Entreposage</a></li>
 							<li class="menu-item"><a href="distribution.html">Distribution</a></li>
 						</ul>
 					</li>
-					<li class="menu-item current-menu-item"><a href="about.php">About Us</a></li>
-					<li class="menu-item"><a href="track.php">Track Consignment</a></li>
+					<li class="menu-item current-menu-item"><a href="about.php">À Propos</a></li>
+					<li class="menu-item"><a href="track.php">Suivre un Colis</a></li>
 					<li class="menu-item"><a href="contact.php">Contact</a></li>
 				</ul>
 			</div>
 		</nav>
 		<div class="offcanvas-address">
-			<label>Contact Info</label>
+			<label>Coordonnées</label>
 			<ul class="offcanvas-info">
-				<li><i class="fa-solid fa-location-dot"></i>USA, UK, Canada, Europe, Australia, Asia.</li>
+				<li><i class="fa-solid fa-location-dot"></i>USA, Royaume-Uni, Canada, Europe, Australie, Asie.</li>
 				<li><i class="fa-solid fa-phone"></i><a href="tel:+16788563229">+1 (678) 856-3229</a></li>
 				<li><i class="fa-regular fa-envelope"></i><a href="mailto:info@thunderboltcarriers.com">info@thunderboltcarriers.com</a></li>
 				<li><i class="fa-regular fa-clock"></i>24/7</li>
@@ -1137,12 +1189,12 @@ form.track-contact-form button:hover .track-submit-icon {
 		<div class="kariez-breadcrumb-wrapper has-bg no-color banner-light">
 			<span class="banner-image" style="background-image:url(https://thunderboltcarriers.com/wp-content/uploads/2025/02/breadcrumb-1-scaled-1.jpg);background-position:center center;background-repeat:no-repeat;background-size:cover;"></span>
 			<div class="container default">
-				<h1 class="entry-title">About Us</h1>
+				<h1 class="entry-title">À Propos</h1>
 				<div class="breadcrumb-area">
 					<div class="entry-breadcrumb">
 						<span><a href="index.html" class="home"><span>Thunderboltcarriers</span></a></span>
 						<span class="dvdr"></span>
-						<span><span class="post post-page current-item">About Us</span></span>
+						<span><span class="post post-page current-item">À Propos</span></span>
 					</div>
 				</div>
 			</div>
@@ -1169,32 +1221,32 @@ form.track-contact-form button:hover .track-submit-icon {
 										<div class="process-wrap">
 											<div class="process-item odd center elementor-repeater-item-565767a wow-off fadeInUp" data-wow-delay="200ms" data-wow-duration="1200ms">
 												<div class="process-content">
-													<h3 class="rt-title"><a class="title-link">2016 Awards</a></h3>
-													<div class="rt-content">New strategy<br>Visualisation</div>
+													<h3 class="rt-title"><a class="title-link">Récompenses 2016</a></h3>
+													<div class="rt-content">Nouvelle stratégie<br>Visualisation</div>
 												</div>
 											</div>
 											<div class="process-item even center elementor-repeater-item-89679fb wow-off fadeInUp" data-wow-delay="400ms" data-wow-duration="1200ms">
 												<div class="process-content">
-													<h3 class="rt-title"><a class="title-link">2018 Awards</a></h3>
-													<div class="rt-content">Animation quality<br>Mobile excellence</div>
+													<h3 class="rt-title"><a class="title-link">Récompenses 2018</a></h3>
+													<div class="rt-content">Qualité d'animation<br>Excellence mobile</div>
 												</div>
 											</div>
 											<div class="process-item odd center elementor-repeater-item-22bacdf wow-off fadeInUp" data-wow-delay="600ms" data-wow-duration="1200ms">
 												<div class="process-content">
-													<h3 class="rt-title"><a class="title-link">2020 Awards</a></h3>
-													<div class="rt-content">New strategy<br>Visualisation</div>
+													<h3 class="rt-title"><a class="title-link">Récompenses 2020</a></h3>
+													<div class="rt-content">Nouvelle stratégie<br>Visualisation</div>
 												</div>
 											</div>
 											<div class="process-item even center elementor-repeater-item-4125bdd wow-off fadeInUp" data-wow-delay="800ms" data-wow-duration="1200ms">
 												<div class="process-content">
-													<h3 class="rt-title"><a class="title-link">2021 Awards</a></h3>
-													<div class="rt-content">Animation quality<br>Mobile excellence</div>
+													<h3 class="rt-title"><a class="title-link">Récompenses 2021</a></h3>
+													<div class="rt-content">Qualité d'animation<br>Excellence mobile</div>
 												</div>
 											</div>
 											<div class="process-item odd center elementor-repeater-item-0c48f46 wow-off fadeInUp" data-wow-delay="1000ms" data-wow-duration="1200ms">
 												<div class="process-content">
-													<h3 class="rt-title"><a class="title-link">2022 Awards</a></h3>
-													<div class="rt-content">New strategy<br>Visualisation</div>
+													<h3 class="rt-title"><a class="title-link">Récompenses 2022</a></h3>
+													<div class="rt-content">Nouvelle stratégie<br>Visualisation</div>
 												</div>
 											</div>
 										</div>
@@ -1250,7 +1302,7 @@ form.track-contact-form button:hover .track-submit-icon {
 								</div>
 							</div>
 						</div>
-						<div class="elementor-element elementor-element-e395981 e-con-full e-flex rt-parallax-bg-no e-con e-child">
+<div class="elementor-element elementor-element-e395981 e-con-full e-flex rt-parallax-bg-no e-con e-child">
 							<div class="elementor-element elementor-element-2701eeb elementor-invisible elementor-widget elementor-widget-rt-title">
 								<div class="elementor-widget-container">
 									<div class="section-title-wrapper section-title-wrapper-layout-1">
@@ -1258,17 +1310,17 @@ form.track-contact-form button:hover .track-submit-icon {
 											<div class="top-sub-title-wrap wow-off fadeInUp" data-wow-delay="200ms" data-wow-duration="1200ms">
 												<div class="top-sub-title has-animation default">
 													<span class="round-subtitle-shape"></span>
-													About Us
+													À Propos
 												</div>
 											</div>
 											<div class="wow-off fadeInUp" data-wow-delay="400ms" data-wow-duration="1200ms">
-												<h2 class="main-title">Reliable &amp; Express Logistic &amp; Transport Solutions That Saves Your Time!</h2>
+												<h2 class="main-title">Des Solutions Logistiques et de Transport Fiables et Express qui Vous Font Gagner du Temps !</h2>
 											</div>
-											<div class="description wow-off fadeInUp" data-wow-delay="600ms" data-wow-duration="1200ms">At Thunderbolt Carriers, we deliver fast, reliable, and efficient transport and logistics solutions tailored to meet the demands of modern businesses.</div>
+											<div class="description wow-off fadeInUp" data-wow-delay="600ms" data-wow-duration="1200ms">Chez Thunderbolt Carriers, nous fournissons des solutions de transport et de logistique rapides, fiables et efficaces, adaptées aux exigences des entreprises modernes.</div>
 											<ul class="feature-list list-layout-1 default">
-												<li class="wow-off fadeInUp" data-wow-delay="200ms" data-wow-duration="1200ms"><span class="icon"><i class="fa-solid fa-check"></i></span>Thunderbolt Carriers is a representative logistics company.</li>
-												<li class="wow-off fadeInUp" data-wow-delay="400ms" data-wow-duration="1200ms"><span class="icon"><i class="fa-solid fa-check"></i></span>clearance and transportation worldwide.</li>
-												<li class="wow-off fadeInUp" data-wow-delay="600ms" data-wow-duration="1200ms"><span class="icon"><i class="fa-solid fa-check"></i></span>Digital Freight ThatSaves Your Time!</li>
+												<li class="wow-off fadeInUp" data-wow-delay="200ms" data-wow-duration="1200ms"><span class="icon"><i class="fa-solid fa-check"></i></span>Thunderbolt Carriers est une société logistique de référence.</li>
+												<li class="wow-off fadeInUp" data-wow-delay="400ms" data-wow-duration="1200ms"><span class="icon"><i class="fa-solid fa-check"></i></span>Dédouanement et transport dans le monde entier.</li>
+												<li class="wow-off fadeInUp" data-wow-delay="600ms" data-wow-duration="1200ms"><span class="icon"><i class="fa-solid fa-check"></i></span>Fret Numérique qui Vous Fait Gagner du Temps !</li>
 											</ul>
 										</div>
 									</div>
@@ -1278,7 +1330,7 @@ form.track-contact-form button:hover .track-submit-icon {
 								<div class="elementor-widget-container">
 									<div class="rt-button wow-off fadeInUp" data-wow-delay="200ms" data-wow-duration="1200ms">
 										<a class="btn button-3" href="contact.php" aria-label="button link">
-											<span class="button-text">get in touch</span>
+											<span class="button-text">Contactez-nous</span>
 											<span class="btn-round-shape"><i class="fa-solid fa-arrow-right"></i></span>
 										</a>
 									</div>
@@ -1299,9 +1351,9 @@ form.track-contact-form button:hover .track-submit-icon {
 									<div class="section-title-wrapper section-title-wrapper-layout-1">
 										<div class="title-inner-wrapper">
 											<div class="wow-off fadeInUp" data-wow-delay="400ms" data-wow-duration="1200ms">
-												<h2 class="main-title">Optimising logistics chain from A to Z to increase your business competitive ness</h2>
+												<h2 class="main-title">Optimisation de la chaîne logistique de A à Z pour accroître votre compétitivité</h2>
 											</div>
-											<div class="description wow-off fadeInUp" data-wow-delay="600ms" data-wow-duration="1200ms">With a commitment to safety, punctuality, and exceptional customer service, we ensure every shipment reaches its destination on time and in perfect condition.</div>
+											<div class="description wow-off fadeInUp" data-wow-delay="600ms" data-wow-duration="1200ms">Avec un engagement envers la sécurité, la ponctualité et un service client exceptionnel, nous veillons à ce que chaque envoi atteigne sa destination à temps et en parfait état.</div>
 										</div>
 									</div>
 								</div>
@@ -1313,7 +1365,7 @@ form.track-contact-form button:hover .track-submit-icon {
 									<div class="rt-progress-bar progress-appear">
 										<div class="single-skill-wrapper wow-off fadeInUp" data-wow-delay="200ms" data-wow-duration="1200ms">
 											<div class="single-skill is-percentage">
-												<div class="title-bar"><h3 class="title">Air Freight</h3></div>
+												<div class="title-bar"><h3 class="title">Fret Aérien</h3></div>
 												<div class="skill-bar"><div class="skill-per" data-per="92"></div></div>
 											</div>
 										</div>
@@ -1325,7 +1377,7 @@ form.track-contact-form button:hover .track-submit-icon {
 									<div class="rt-progress-bar progress-appear">
 										<div class="single-skill-wrapper wow-off fadeInUp" data-wow-delay="200ms" data-wow-duration="1200ms">
 											<div class="single-skill is-percentage">
-												<div class="title-bar"><h3 class="title">Ocean Freight</h3></div>
+												<div class="title-bar"><h3 class="title">Fret Maritime</h3></div>
 												<div class="skill-bar"><div class="skill-per" data-per="96"></div></div>
 											</div>
 										</div>
@@ -1337,7 +1389,7 @@ form.track-contact-form button:hover .track-submit-icon {
 									<div class="rt-progress-bar progress-appear">
 										<div class="single-skill-wrapper wow-off fadeInUp" data-wow-delay="200ms" data-wow-duration="1200ms">
 											<div class="single-skill is-percentage">
-												<div class="title-bar"><h3 class="title">Railway Freight</h3></div>
+												<div class="title-bar"><h3 class="title">Fret Ferroviaire</h3></div>
 												<div class="skill-bar"><div class="skill-per" data-per="94"></div></div>
 											</div>
 										</div>
@@ -1414,17 +1466,17 @@ form.track-contact-form button:hover .track-submit-icon {
                         <div class="e-n-tabs-heading" role="tablist">
                             <button id="e-n-tab-title-1505065531" class="e-n-tab-title" aria-selected="true" data-tab-index="1" role="tab" tabindex="0" aria-controls="e-n-tab-content-1505065531">
                                 <span class="e-n-tab-icon"><i class="fa-solid fa-file-invoice-dollar"></i></span>
-                                <span class="e-n-tab-title-text">Request A Quote</span>
+                                <span class="e-n-tab-title-text">Demander un Devis</span>
                             </button>
                             <button id="e-n-tab-title-1505065532" class="e-n-tab-title" aria-selected="false" data-tab-index="2" role="tab" tabindex="-1" aria-controls="e-n-tab-content-1505065532">
                                 <span class="e-n-tab-icon"><i class="fa-solid fa-truck-fast"></i></span>
-                                <span class="e-n-tab-title-text">Track &amp; Trace</span>
+                                <span class="e-n-tab-title-text">Suivi du Colis</span>
                             </button>
                         </div>
                         <div class="e-n-tabs-content">
 
                             <!-- =====================================================
-                                 TAB 1: REQUEST A QUOTE (Success message updated)
+                                 TAB 1: REQUEST A QUOTE
                                  ===================================================== -->
                             <div id="e-n-tab-content-1505065531" role="tabpanel" aria-labelledby="e-n-tab-title-1505065531" data-tab-index="1" class="e-active elementor-element elementor-element-c79addb e-con-full e-flex rt-parallax-bg-no e-con e-child">
                                 <div class="elementor-element elementor-element-08c7168 e-flex e-con-boxed rt-parallax-bg-no e-con e-child">
@@ -1441,7 +1493,7 @@ form.track-contact-form button:hover .track-submit-icon {
                                                     <?php endif; ?>
 
                                                     <div class="fluentform-widget-heading">
-                                                        <h3 class="fluentform-widget-title">Personal Data</h3>
+                                                        <h3 class="fluentform-widget-title">Données Personnelles</h3>
                                                     </div>
                                                     <div class="fluentform ff-default fluentform_wrapper_4 ffs_default_wrap">
                                                         <form method="POST" action="about.php" class="frm-fluent-form">
@@ -1450,34 +1502,34 @@ form.track-contact-form button:hover .track-submit-icon {
 
                                                                 <div class="ff-t-container ff-column-container ff_columns_total_3">
                                                                     <div class="ff-t-cell ff-t-column-1" style="flex-basis:33.33%;">
-                                                                        <div class="ff-el-group"><div class="ff-el-input--content"><input type="text" name="customer_name" class="ff-el-form-control" placeholder="Name *" required></div></div>
+                                                                        <div class="ff-el-group"><div class="ff-el-input--content"><input type="text" name="customer_name" class="ff-el-form-control" placeholder="Nom *" required></div></div>
                                                                     </div>
                                                                     <div class="ff-t-cell ff-t-column-2" style="flex-basis:33.33%;">
-                                                                        <div class="ff-el-group"><div class="ff-el-input--content"><input type="email" name="email" class="ff-el-form-control" placeholder="Mail *" required></div></div>
+                                                                        <div class="ff-el-group"><div class="ff-el-input--content"><input type="email" name="email" class="ff-el-form-control" placeholder="Email *" required></div></div>
                                                                     </div>
                                                                     <div class="ff-t-cell ff-t-column-3" style="flex-basis:33.33%;">
-                                                                        <div class="ff-el-group"><div class="ff-el-input--content"><input type="text" name="phone" class="ff-el-form-control" placeholder="Phone *"></div></div>
+                                                                        <div class="ff-el-group"><div class="ff-el-input--content"><input type="text" name="phone" class="ff-el-form-control" placeholder="Téléphone *"></div></div>
                                                                     </div>
                                                                 </div>
 
-                                                                <div class="ff-el-group ff-custom_html" tabindex="-1"><p>Shipment Data</p></div>
+                                                                <div class="ff-el-group ff-custom_html" tabindex="-1"><p>Données d'Expédition</p></div>
 
                                                                 <div class="ff-t-container ff-column-container ff_columns_total_3">
                                                                     <div class="ff-t-cell ff-t-column-1" style="flex-basis:33.33%;">
                                                                         <div class="ff-el-group"><div class="ff-el-input--content">
                                                                             <select name="freight_type" class="ff-el-form-control">
-                                                                                <option value="">Freight Type</option>
-                                                                                <option value="Air Type">Air Type</option>
-                                                                                <option value="Sea Type">Sea Type</option>
-                                                                                <option value="Road Type">Road Type</option>
+                                                                                <option value="">Type de Fret</option>
+                                                                                <option value="Air Type">Aérien</option>
+                                                                                <option value="Sea Type">Maritime</option>
+                                                                                <option value="Road Type">Routier</option>
                                                                             </select>
                                                                         </div></div>
                                                                     </div>
                                                                     <div class="ff-t-cell ff-t-column-2" style="flex-basis:33.33%;">
-                                                                        <div class="ff-el-group"><div class="ff-el-input--content"><input type="text" name="origin_city" class="ff-el-form-control" placeholder="City of Departure *" required></div></div>
+                                                                        <div class="ff-el-group"><div class="ff-el-input--content"><input type="text" name="origin_city" class="ff-el-form-control" placeholder="Ville de Départ *" required></div></div>
                                                                     </div>
                                                                     <div class="ff-t-cell ff-t-column-3" style="flex-basis:33.33%;">
-                                                                        <div class="ff-el-group"><div class="ff-el-input--content"><input type="text" name="destination_city" class="ff-el-form-control" placeholder="Delivery City *" required></div></div>
+                                                                        <div class="ff-el-group"><div class="ff-el-input--content"><input type="text" name="destination_city" class="ff-el-form-control" placeholder="Ville de Livraison *" required></div></div>
                                                                     </div>
                                                                 </div>
 
@@ -1493,24 +1545,24 @@ form.track-contact-form button:hover .track-submit-icon {
                                                                         </div></div>
                                                                     </div>
                                                                     <div class="ff-t-cell ff-t-column-2" style="flex-basis:33.33%;">
-                                                                        <div class="ff-el-group"><div class="ff-el-input--content"><input type="text" name="height" class="ff-el-form-control" placeholder="Height"></div></div>
+                                                                        <div class="ff-el-group"><div class="ff-el-input--content"><input type="text" name="height" class="ff-el-form-control" placeholder="Hauteur"></div></div>
                                                                     </div>
                                                                     <div class="ff-t-cell ff-t-column-3" style="flex-basis:33.33%;">
-                                                                        <div class="ff-el-group"><div class="ff-el-input--content"><input type="text" name="weight" class="ff-el-form-control" placeholder="Weight"></div></div>
+                                                                        <div class="ff-el-group"><div class="ff-el-input--content"><input type="text" name="weight" class="ff-el-form-control" placeholder="Poids"></div></div>
                                                                     </div>
                                                                 </div>
 
                                                                 <div class="ff-el-group">
                                                                     <div class="ff-el-input--content">
                                                                         <div class="ff-el-form-check"><label class="ff-el-form-check-label"><input type="checkbox" name="opt_fragile" value="Fragile"> <span>Fragile</span></label></div>
-                                                                        <div class="ff-el-form-check"><label class="ff-el-form-check-label"><input type="checkbox" name="opt_express" value="Express Delivery"> <span>Express Delivery</span></label></div>
-                                                                        <div class="ff-el-form-check"><label class="ff-el-form-check-label"><input type="checkbox" name="opt_insurance" value="Insurance"> <span>Insurance</span></label></div>
-                                                                        <div class="ff-el-form-check"><label class="ff-el-form-check-label"><input type="checkbox" name="opt_packaging" value="Packaging"> <span>Packaging</span></label></div>
+                                                                        <div class="ff-el-form-check"><label class="ff-el-form-check-label"><input type="checkbox" name="opt_express" value="Express Delivery"> <span>Livraison Express</span></label></div>
+                                                                        <div class="ff-el-form-check"><label class="ff-el-form-check-label"><input type="checkbox" name="opt_insurance" value="Insurance"> <span>Assurance</span></label></div>
+                                                                        <div class="ff-el-form-check"><label class="ff-el-form-check-label"><input type="checkbox" name="opt_packaging" value="Packaging"> <span>Emballage</span></label></div>
                                                                     </div>
                                                                 </div>
 
                                                                 <div class="ff-el-group ff-text-left ff_submit_btn_wrapper">
-                                                                    <button type="submit" name="request_quote" class="ff-btn ff-btn-submit ff-btn-md ff_btn_style" aria-label="Request A Quote">Request A Quote <i class="fa-solid fa-paper-plane"></i></button>
+                                                                    <button type="submit" name="request_quote" class="ff-btn ff-btn-submit ff-btn-md ff_btn_style" aria-label="Request A Quote">Demander un Devis <i class="fa-solid fa-paper-plane"></i></button>
                                                                 </div>
 
                                                             </fieldset>
@@ -1540,9 +1592,9 @@ form.track-contact-form button:hover .track-submit-icon {
 
                                 // Basic validation
                                 if (empty($track_name) || empty($track_phone) || empty($track_email) || empty($track_message)) {
-                                    $track_error = "Please complete all fields.";
+                                    $track_error = "Veuillez remplir tous les champs.";
                                 } elseif (!filter_var($track_email, FILTER_VALIDATE_EMAIL)) {
-                                    $track_error = "Please enter a valid email address.";
+                                    $track_error = "Veuillez saisir une adresse email valide.";
                                 } else {
                                     // Check if the customer pasted a tracking number into the message box
                                     $search_term = strtoupper($track_message);
@@ -1554,14 +1606,14 @@ form.track-contact-form button:hover .track-submit-icon {
                                         exit;
                                     } else {
                                         // Normal contact message
-                                        $track_success = "Your message has been received.";
+                                        $track_success = "Votre message a bien été reçu.";
                                     }
                                 }
                             }
                             ?>
 
                             <!-- =====================================================
-                                 TAB 2: TRACK & TRACE (Exact 4-field form preserved)
+                                 TAB 2: TRACK & TRACE
                                  ===================================================== -->
                             <div id="e-n-tab-content-1505065532"
                                  role="tabpanel"
@@ -1588,27 +1640,27 @@ form.track-contact-form button:hover .track-submit-icon {
                                         <!-- Name and Phone -->
                                         <div class="track-contact-row">
                                             <div class="track-contact-field">
-                                                <input type="text" name="name" placeholder="Your name" value="<?= htmlspecialchars($track_name, ENT_QUOTES, 'UTF-8') ?>" required>
+                                                <input type="text" name="name" placeholder="Votre nom" value="<?= htmlspecialchars($track_name, ENT_QUOTES, 'UTF-8') ?>" required>
                                             </div>
                                             <div class="track-contact-field">
-                                                <input type="tel" name="phone" placeholder="Phone number" value="<?= htmlspecialchars($track_phone, ENT_QUOTES, 'UTF-8') ?>" required>
+                                                <input type="tel" name="phone" placeholder="Numéro de téléphone" value="<?= htmlspecialchars($track_phone, ENT_QUOTES, 'UTF-8') ?>" required>
                                             </div>
                                         </div>
 
                                         <!-- Email -->
                                         <div class="track-contact-field">
-                                            <input type="email" name="email" placeholder="Your email" value="<?= htmlspecialchars($track_email, ENT_QUOTES, 'UTF-8') ?>" required>
+                                            <input type="email" name="email" placeholder="Votre email" value="<?= htmlspecialchars($track_email, ENT_QUOTES, 'UTF-8') ?>" required>
                                         </div>
 
                                         <!-- Message -->
                                         <div class="track-contact-field">
-                                            <textarea name="message" placeholder="Message (or paste your Tracking Number here)" required><?= htmlspecialchars($track_message, ENT_QUOTES, 'UTF-8') ?></textarea>
+                                            <textarea name="message" placeholder="Message (ou collez votre Numéro de Suivi ici)" required><?= htmlspecialchars($track_message, ENT_QUOTES, 'UTF-8') ?></textarea>
                                         </div>
 
                                         <!-- Submit Button -->
                                         <div class="track-contact-submit">
                                             <button type="submit" name="track_contact_submit">
-                                                <span>Submit Form</span>
+                                                <span>Envoyer</span>
                                                 <span class="track-submit-icon">
                                                     <i class="fa-solid fa-paper-plane"></i>
                                                 </span>
@@ -1626,7 +1678,7 @@ form.track-contact-form button:hover .track-submit-icon {
                                         <!-- Fallback in case no result is found -->
                                     <?php elseif ($not_found): ?>
                                         <div class="track-error" style="margin-top: 20px;">
-                                            No record found for "<strong><?= esc($search_query) ?></strong>". Please check the number and try again.
+                                            Aucun enregistrement trouvé pour "<strong><?= esc($search_query) ?></strong>". Veuillez vérifier le numéro et réessayer.
                                         </div>
                                     <?php endif; ?>
 
@@ -1670,7 +1722,7 @@ document.addEventListener("DOMContentLoaded", function() {
 													<span class="counter" data-num="32" data-rtspeed="5000" data-rtsteps="10" data-hover="32">32</span>
 													<span class="counter-unit" data-hover="K+">K+</span>
 												</div>
-												<p class="counter-label">Clients Worldwide</p>
+												<p class="counter-label">Clients dans le Monde</p>
 											</div>
 										</div>
 									</div>
@@ -1687,7 +1739,7 @@ document.addEventListener("DOMContentLoaded", function() {
 													<span class="counter" data-num="154" data-rtspeed="5000" data-rtsteps="10" data-hover="154">154</span>
 													<span class="counter-unit" data-hover="+">+</span>
 												</div>
-												<p class="counter-label">Countries covered</p>
+												<p class="counter-label">Pays Couverts</p>
 											</div>
 										</div>
 									</div>
@@ -1703,7 +1755,7 @@ document.addEventListener("DOMContentLoaded", function() {
 												<div class="counter-number">
 													<span class="counter" data-num="8845" data-rtspeed="5000" data-rtsteps="10" data-hover="8845">8845</span>
 												</div>
-												<p class="counter-label">Delivered packages</p>
+												<p class="counter-label">Colis Livrés</p>
 											</div>
 										</div>
 									</div>
@@ -1728,11 +1780,11 @@ document.addEventListener("DOMContentLoaded", function() {
 													<div class="top-sub-title-wrap wow-off fadeInUp" data-wow-delay="200ms" data-wow-duration="1200ms">
 														<div class="top-sub-title has-animation default">
 															<span class="round-subtitle-shape"></span>
-															our team
+															Notre Équipe
 														</div>
 													</div>
 													<div class="wow-off fadeInUp" data-wow-delay="400ms" data-wow-duration="1200ms">
-														<h2 class="main-title">Everything you Need we have..</h2>
+														<h2 class="main-title">Tout ce dont vous avez besoin, nous l'avons..</h2>
 													</div>
 												</div>
 											</div>
@@ -1759,13 +1811,13 @@ document.addEventListener("DOMContentLoaded", function() {
 														<div class="team-content team-hover-effect">
 															<div class="team-info">
 																<h3 class="team-title"><a href="#">Alex Hales</a></h3>
-																<div class="team-designation">Analysist</div>
+																<div class="team-designation">Analyste</div>
 															</div>
 														</div>
 													</div>
 												</div>
 											</div>
-											<div class="col-xl-4 col-lg-4 col-md-6 col-sm-6 col-xs-12 wow-off fadeInUp" data-wow-delay="400ms" data-wow-duration="1200ms">
+<div class="col-xl-4 col-lg-4 col-md-6 col-sm-6 col-xs-12 wow-off fadeInUp" data-wow-delay="400ms" data-wow-duration="1200ms">
 												<div class="team-item">
 													<div class="team-content-wrap">
 														<div class="team-thumbs">
@@ -1797,7 +1849,7 @@ document.addEventListener("DOMContentLoaded", function() {
 														<div class="team-content team-hover-effect">
 															<div class="team-info">
 																<h3 class="team-title"><a href="#">Hasem Kaka</a></h3>
-																<div class="team-designation">Accounts</div>
+																<div class="team-designation">Comptabilité</div>
 															</div>
 														</div>
 													</div>
@@ -1841,9 +1893,9 @@ document.addEventListener("DOMContentLoaded", function() {
 							<div class="section-title-wrapper section-title-wrapper-layout-1">
 								<div class="title-inner-wrapper">
 									<div class="wow-off fadeInUp" data-wow-delay="400ms" data-wow-duration="1200ms">
-										<h2 class="main-title">Have a Project in Mind?</h2>
+										<h2 class="main-title">Vous avez un Projet en Tête ?</h2>
 									</div>
-									<div class="description wow-off fadeInUp" data-wow-delay="600ms" data-wow-duration="1200ms"><p>As a app web crawler expert, We will help to organise.</p></div>
+									<div class="description wow-off fadeInUp" data-wow-delay="600ms" data-wow-duration="1200ms"><p>En tant qu'experts, nous vous aiderons à organiser.</p></div>
 								</div>
 							</div>
 						</div>
@@ -1852,7 +1904,7 @@ document.addEventListener("DOMContentLoaded", function() {
 						<div class="elementor-widget-container">
 							<div class="rt-button wow-off fadeInUp" data-wow-delay="200ms" data-wow-duration="1200ms">
 								<a class="btn button-4" href="contact.php" aria-label="button link">
-									<span class="button-text">Get In Touch</span>
+									<span class="button-text">Contactez-nous</span>
 									<span class="btn-round-shape"><i class="fa-solid fa-arrow-right"></i></span>
 								</a>
 							</div>
@@ -1870,7 +1922,7 @@ document.addEventListener("DOMContentLoaded", function() {
 			<div class="rt-footer-grid">
 				<div>
 					<a href="index.html" class="rt-logo" style="color:#fff; font-family:'Outfit',sans-serif; font-weight:700;">Thunderboltcarriers</a>
-					<p style="margin-top:18px;">At Thunderbolt Carriers, we deliver fast, reliable, and efficient transport and logistics solutions tailored to meet the demands of modern businesses.</p>
+					<p style="margin-top:18px;">Chez Thunderbolt Carriers, nous fournissons des solutions de transport et de logistique rapides, fiables et efficaces, adaptées aux exigences des entreprises modernes.</p>
 					<div class="rt-footer-social">
 						<a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
 						<a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
@@ -1879,38 +1931,38 @@ document.addEventListener("DOMContentLoaded", function() {
 					</div>
 				</div>
 				<div>
-					<h4>Company Links</h4>
+					<h4>Liens de l'Entreprise</h4>
 					<ul>
 						<li><a href="service.html">Services</a></li>
-						<li><a href="contact.php">Contact Us</a></li>
-						<li><a href="disclaimer.html">Disclaimer</a></li>
-						<li><a href="job-application.html">Careers</a></li>
-						<li><a href="privacy-policy.html">Privacy Policy</a></li>
-						<li><a href="contact.php">Location</a></li>
+						<li><a href="contact.php">Contactez-nous</a></li>
+						<li><a href="disclaimer.html">Avertissement</a></li>
+						<li><a href="job-application.html">Carrières</a></li>
+						<li><a href="privacy-policy.html">Politique de Confidentialité</a></li>
+						<li><a href="contact.php">Localisation</a></li>
 					</ul>
 				</div>
 				<div>
-					<h4>Company Service</h4>
+					<h4>Services de l'Entreprise</h4>
 					<ul>
-						<li><a href="service.html">What We Do</a></li>
-						<li><a href="contact.php">Request a Freight</a></li>
-						<li><a href="track.php">Track &amp; Trace</a></li>
-						<li><a href="air-freight.html">Air Freight</a></li>
-						<li><a href="railway-transport.html">Rail Freight</a></li>
-						<li><a href="ocean-transport.html">Maritime Transport</a></li>
+						<li><a href="service.html">Ce que Nous Faisons</a></li>
+						<li><a href="contact.php">Demander un Fret</a></li>
+						<li><a href="track.php">Suivi du Colis</a></li>
+						<li><a href="air-freight.html">Fret Aérien</a></li>
+						<li><a href="railway-transport.html">Fret Ferroviaire</a></li>
+						<li><a href="ocean-transport.html">Transport Maritime</a></li>
 					</ul>
 				</div>
 				<div>
-					<h4>Say Hello!</h4>
+					<h4>Dites Bonjour !</h4>
 					<ul class="rt-footer-contact">
-						<li><i class="fa-solid fa-phone"></i><div><strong style="color:#fff;">Support Centre 24/7</strong><br>+1 (442) 888-6223</div></li>
-						<li><i class="fa-regular fa-envelope"></i><div><strong style="color:#fff;">Get in touch with us:</strong><br><a href="mailto:info@thunderboltcarriers.com">info@thunderboltcarriers.com</a></div></li>
-						<li><i class="fa-solid fa-location-dot"></i><div><strong style="color:#fff;">Address:</strong><br>USA, Canada, UK, Europe, Australia, Asia.</div></li>
+						<li><i class="fa-solid fa-phone"></i><div><strong style="color:#fff;">Centre d'Assistance 24/7</strong><br>+1 (442) 888-6223</div></li>
+						<li><i class="fa-regular fa-envelope"></i><div><strong style="color:#fff;">Contactez-nous :</strong><br><a href="mailto:info@thunderboltcarriers.com">info@thunderboltcarriers.com</a></div></li>
+						<li><i class="fa-solid fa-location-dot"></i><div><strong style="color:#fff;">Adresse :</strong><br>USA, Canada, Royaume-Uni, Europe, Australie, Asie.</div></li>
 					</ul>
 				</div>
 			</div>
 			<div class="rt-footer-bottom">
-				<div>© 2026 Thunderbolt Carriers. All Rights Reserved</div>
+				<div>© 2026 Thunderbolt Carriers. Tous Droits Réservés</div>
 
 			</div>
 		</div>
@@ -1966,6 +2018,31 @@ window.addEventListener('message', function(event) {
 	if (event.data && event.data.action === 'closeChatWidget') {
 		document.getElementById('chatIframe').style.display = 'none';
 	}
+});
+</script>
+
+<!-- ============================== PROGRESS BAR INITIALIZER ============================== -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    var bars = document.querySelectorAll('.rt-progress-bar .skill-per');
+    if (!bars.length) return;
+    if ('IntersectionObserver' in window) {
+        var obs = new IntersectionObserver(function(entries) {
+            entries.forEach(function(e) {
+                if (e.isIntersecting) {
+                    var per = e.target.getAttribute('data-per') || '0';
+                    e.target.style.width = per + '%';
+                    obs.unobserve(e.target);
+                }
+            });
+        }, { threshold: 0.2 });
+        bars.forEach(function(b) { obs.observe(b); });
+    } else {
+        bars.forEach(function(b) {
+            var per = b.getAttribute('data-per') || '0';
+            b.style.width = per + '%';
+        });
+    }
 });
 </script>
 
@@ -2025,163 +2102,5 @@ window.addEventListener('message', function(event) {
 <script src="https://thunderboltcarriers.com/wp-content/themes/kariez/assets/js/imagesloaded.min.js"></script>
 <script src="https://thunderboltcarriers.com/wp-content/themes/kariez/assets/js/magnific-popup.js"></script>
 <script src="https://thunderboltcarriers.com/wp-content/themes/kariez/assets/js/wow.min.js"></script>
-<script src="https://thunderboltcarriers.com/wp-content/themes/kariez/assets/js/swiper.min.js"></script>
-<script src="https://thunderboltcarriers.com/wp-content/themes/kariez/assets/js/scripts.js"></script>
-
-<!-- ============================== INIT SCRIPTS ============================== -->
-<script>
-(function(){
-	function initHeadroom(){
-		if (typeof Headroom === 'undefined'){
-			if (!initHeadroom.tries) initHeadroom.tries = 0;
-			if (initHeadroom.tries++ < 20) return setTimeout(initHeadroom, 150);
-			return;
-		}
-		var headerEl = document.querySelector('.site-header');
-		if (!headerEl) return;
-		new Headroom(headerEl, {
-			offset: 80,
-			tolerance: { up: 5, down: 5 },
-			classes: { initial:'headroom', pinned:'headroom--pinned', unpinned:'headroom--unpinned', top:'headroom--top', notTop:'headroom--not-top' }
-		}).init();
-	}
-
-	function initOffcanvas(){
-		var drawer = document.querySelector('.kariez-offcanvas-drawer');
-		var overlay = document.querySelector('.kariez-body-overlay');
-		var triggers = document.querySelectorAll('.trigger-off-canvas');
-		triggers.forEach(function(t){
-			t.addEventListener('click', function(e){
-				e.preventDefault();
-				if (drawer) drawer.classList.toggle('active');
-				if (overlay) overlay.classList.toggle('active');
-			});
-		});
-	}
-
-	function initBackToTop(){
-		var top = document.getElementById('bcTop');
-		if (!top) return;
-		top.addEventListener('click', function(e){
-			e.preventDefault();
-			window.scrollTo({top:0, behavior:'smooth'});
-		});
-	}
-
-	function initProgressBars(){
-		var bars = document.querySelectorAll('.rt-progress-bar .skill-per');
-		if (!bars.length) return;
-		bars.forEach(function(b){ b.style.width = '0%'; b.style.transition = 'width 1.5s ease-in-out'; });
-		var observer = new IntersectionObserver(function(entries){
-			entries.forEach(function(entry){
-				if (entry.isIntersecting){
-					var bar = entry.target;
-					bar.style.width = (bar.getAttribute('data-per') || 0) + '%';
-					observer.unobserve(bar);
-				}
-			});
-		}, { threshold: 0.5 });
-		bars.forEach(function(b){ observer.observe(b); });
-	}
-
-	function initCustomProgressBars(){
-		var bars = document.querySelectorAll('.custom-skill-per');
-		if (!bars.length) return;
-		var observer = new IntersectionObserver(function(entries){
-			entries.forEach(function(entry){
-				if (entry.isIntersecting){
-					var bar = entry.target;
-					bar.style.width = (bar.getAttribute('data-per') || 0) + '%';
-					observer.unobserve(bar);
-				}
-			});
-		}, { threshold: 0.5 });
-		bars.forEach(function(b){ observer.observe(b); });
-	}
-
-	function initCounters(){
-		var counters = document.querySelectorAll('.counter[data-num]');
-		if (!counters.length) return;
-		var observer = new IntersectionObserver(function(entries){
-			entries.forEach(function(entry){
-				if (!entry.isIntersecting) return;
-				var el = entry.target;
-				var target = parseInt(el.getAttribute('data-num'), 10) || 0;
-				var speed  = parseInt(el.getAttribute('data-rtspeed'), 10) || 2000;
-				var start  = 0;
-				var startTime = null;
-				function step(ts){
-					if (!startTime) startTime = ts;
-					var progress = Math.min((ts - startTime) / speed, 1);
-					el.textContent = Math.floor(progress * (target - start) + start);
-					if (progress < 1) requestAnimationFrame(step);
-					else el.textContent = target;
-				}
-				requestAnimationFrame(step);
-				observer.unobserve(el);
-			});
-		}, { threshold: 0.5 });
-		counters.forEach(function(c){ observer.observe(c); });
-	}
-
-	function initTabs(){
-		var tabWrap = document.querySelector('.e-n-tabs');
-		if (!tabWrap) return;
-		var titles   = tabWrap.querySelectorAll('.e-n-tab-title');
-		var contents = tabWrap.querySelectorAll('.e-n-tabs-content > [role="tabpanel"]');
-		titles.forEach(function(btn){
-			btn.addEventListener('click', function(){
-				var idx = this.getAttribute('data-tab-index');
-				titles.forEach(function(t){
-					var on = t.getAttribute('data-tab-index') === idx;
-					t.setAttribute('aria-selected', on ? 'true' : 'false');
-					t.classList.toggle('e-active', on);
-				});
-				contents.forEach(function(c){
-					c.classList.toggle('e-active', c.getAttribute('data-tab-index') === idx);
-				});
-			});
-		});
-	}
-
-	function initLogoSlider(){
-		var el = document.querySelector('.rt-logo-brand .rt-swiper-slider');
-		if (!el || typeof Swiper === 'undefined') return;
-		var cfg = {};
-		try { cfg = JSON.parse(el.getAttribute('data-xld') || '{}'); } catch(e) {}
-		new Swiper(el, cfg);
-	}
-
-	/* After a tracking search (GET reload), open the Track & Trace tab and scroll to it */
-	function openTrackTabIfSearched(){
-		<?php if ($search_query !== ''): ?>
-		var trackTab = document.querySelector('.e-n-tab-title[data-tab-index="2"]');
-		if (trackTab) {
-			trackTab.click();
-			setTimeout(function(){
-				var sec = document.getElementById('quote-section');
-				if (sec) sec.scrollIntoView({behavior:'smooth', block:'start'});
-			}, 400);
-		}
-		<?php endif; ?>
-	}
-
-	function boot(){
-		initHeadroom();
-		initOffcanvas();
-		initBackToTop();
-		initProgressBars();
-		initCustomProgressBars();
-		initCounters();
-		initTabs();
-		openTrackTabIfSearched();
-		initLogoSlider();
-		/* initForms() removed: forms now submit to PHP */
-	}
-	if (document.readyState === 'loading'){ document.addEventListener('DOMContentLoaded', boot); } else { boot(); }
-})();
-
-<script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
-
 </body>
 </html>

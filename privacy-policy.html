@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en-US">
+<html lang="fr">
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>Privacy Policy - Thunderboltcarriers</title>
-	<meta name="description" content="Privacy Policy - Thunderbolt Carriers. Learn how we collect, use, and protect your personal information.">
+	<title>Politique de Confidentialité - Thunderboltcarriers</title>
+	<meta name="description" content="Politique de Confidentialité - Thunderbolt Carriers. Découvrez comment nous collectons, utilisons et protégeons vos informations personnelles.">
 	<link rel="icon" href="https://thunderboltcarriers.com/wp-content/uploads/2026/08/cropped-Designer-32x32.png" sizes="32x32">
 
 	<!-- FONTS -->
@@ -78,21 +78,7 @@
 	.site-header .menu-bar span{ background:#fff; }
 	.site-header .main-header-section{ padding-top:20px; padding-bottom:20px; background:transparent; }
 
-	/* Google Translate */
-	#google_translate_element{ display:inline-block; margin-left:20px; }
-	@media (max-width:1024px){ #google_translate_element{ display:none !important; } }
-	@media (min-width:1025px){
-		.goog-te-gadget-simple{ background:transparent !important; border:1px solid rgba(255,255,255,.4) !important;
-			padding:8px 15px !important; border-radius:30px !important;
-			display:inline-flex !important; align-items:center !important; justify-content:center !important; }
-		.goog-te-gadget-simple span,
-		.goog-te-gadget-simple a,
-		.goog-te-gadget-simple div{ color:#fff !important; font-family:'DM Sans',sans-serif !important; font-size:14px !important; }
-		.goog-te-gadget-icon{ display:none !important; }
-		.goog-te-menu-frame{ box-shadow:0 4px 15px rgba(0,0,0,.2) !important; border-radius:8px !important; }
-	}
 	body{ top:0 !important; }
-	.skiptranslate iframe{ display:none !important; }
 
 	/* Breadcrumb */
 	.kariez-breadcrumb-wrapper{
@@ -120,6 +106,20 @@
 	}
 	.rt-disclaimer-content p:last-child {
 		margin-bottom: 0;
+	}
+	.rt-disclaimer-content h2 {
+		font-family: 'Outfit', sans-serif;
+		font-size: 24px;
+		font-weight: 700;
+		color: #000;
+		margin: 40px 0 15px;
+	}
+	.rt-disclaimer-content ul {
+		line-height: 1.9;
+		color: #555;
+		margin-bottom: 25px;
+		padding-left: 22px;
+		font-size: 16px;
 	}
 
 	/* =========================================================
@@ -258,6 +258,20 @@
 		.rt-footer-bottom ul{ gap:16px; flex-wrap:wrap; justify-content:center; }
 		.kariez-breadcrumb-wrapper .entry-title { font-size: 32px !important; }
 	}
+
+	/* Floating widget buttons */
+	.clone-cookie-widget{position:fixed;bottom:20px;left:20px;width:50px;height:50px;background-color:#1863dc;border-radius:50%;display:flex;justify-content:center;align-items:center;z-index:9999999;cursor:pointer;border:2px solid #fff;box-shadow:0 4px 15px rgba(0,0,0,.15);transition:transform .3s ease}
+	.clone-cookie-widget:hover{transform:scale(1.1)}
+	.clone-chatway-widget{position:fixed;bottom:20px;right:20px;z-index:9999999}
+	.clone-chat-bubble{width:60px;height:60px;background-color:#0056FF;border-radius:50%;display:flex;justify-content:center;align-items:center;box-shadow:0 4px 15px rgba(0,0,0,.2);cursor:pointer;position:relative;border:2px solid #fff;transition:transform .3s ease}
+	.clone-chat-bubble:hover{transform:scale(1.1)}
+	.clone-chat-bubble svg{width:30px;height:30px;fill:#fff;margin-top:4px}
+	@media (max-width:767px){
+		.clone-cookie-widget{bottom:15px;left:15px;width:42px;height:42px}
+		.clone-chatway-widget{bottom:15px;right:15px}
+		.clone-chat-bubble{width:50px;height:50px}
+		.clone-chat-bubble svg{width:26px;height:26px}
+	}
 	</style>
 </head>
 
@@ -280,42 +294,39 @@
 					<nav class="kariez-navigation pl-15 pr-15 justify-content-center" role="navigation">
 						<div class="menu-main-menu-container">
 							<ul class="kariez-navbar">
-								<li class="menu-item"><a href="index.html">Home</a></li>
+								<li class="menu-item"><a href="index.html">Accueil</a></li>
 								<li class="menu-item menu-item-has-children dropdown">
 									<a href="service.html" class="dropdown-toggle">Services
 										<b class="caret"><svg width="9" height="5" viewBox="0 0 9 5" fill="none"><path d="M0.75 0.625L4.5 4.375L8.25 0.625" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg></b>
 									</a>
 									<ul class="dropdown-menu depth_0">
-										<li><a href="service.html">All Services</a></li>
-										<li><a href="air-freight.html">Air Freight</a></li>
-										<li><a href="road-transport.html">Road Transport</a></li>
-										<li><a href="ocean-transport.html">Ocean Transport</a></li>
-										<li><a href="railway-transport.html">Railway Transport</a></li>
-										<li><a href="warehousing.html">Warehousing</a></li>
+										<li><a href="service.html">Tous les Services</a></li>
+										<li><a href="air-freight.html">Fret Aérien</a></li>
+										<li><a href="road-transport.html">Transport Routier</a></li>
+										<li><a href="ocean-transport.html">Transport Maritime</a></li>
+										<li><a href="railway-transport.html">Transport Ferroviaire</a></li>
+										<li><a href="warehousing.html">Entreposage</a></li>
 										<li><a href="distribution.html">Distribution</a></li>
 									</ul>
 								</li>
-								<li class="menu-item"><a href="about.html">About Us</a></li>
-								<li class="menu-item"><a href="track.html">Track Consignment</a></li>
-								<li class="menu-item"><a href="contact.html">Contact</a></li>
+								<li class="menu-item"><a href="about.php">À Propos</a></li>
+								<li class="menu-item"><a href="track.php">Suivre un Colis</a></li>
+								<li class="menu-item"><a href="contact.php">Contact</a></li>
 							</ul>
 						</div>
 					</nav>
 					<div class="menu-icon-wrapper ml-auto">
 						<ul class="menu-icon-action">
-							<li style="display:flex; align-items:center;">
-								<div id="google_translate_element"></div>
-							</li>
 							<li class="ham-burger mobile-hamburg">
-								<button type="button" class="menu-bar trigger-off-canvas" aria-label="hamburger menu">
+								<button type="button" class="menu-bar trigger-off-canvas" aria-label="menu hamburger">
 									<i class="fa-solid fa-bars"></i>
 								</button>
 							</li>
 							<li class="rt-phone-2">
-								<a class="phone-box" href="tel:+14428886223" aria-label="phone number">
+								<a class="phone-box" href="tel:+14428886223" aria-label="numéro de téléphone">
 									<div class="phone-icon"><i class="fa-solid fa-phone"></i></div>
 									<div class="content">
-										<span class="phone-label">Have Any Questions?</span>
+										<span class="phone-label">Des Questions ?</span>
 										<span class="phone-number">+1 (442) 888-6223</span>
 									</div>
 								</a>
@@ -334,37 +345,37 @@
 			<a class="trigger-icon trigger-off-canvas" href="#">×</a>
 		</div>
 		<div class="offcanvas-about offcanvas-address">
-			<label>About Us</label>
-			<p>At Thunderbolt Carriers, we deliver fast, reliable, and efficient transport and logistics solutions tailored to meet the demands of modern businesses.</p>
+			<label>À Propos</label>
+			<p>Chez Thunderbolt Carriers, nous fournissons des solutions de transport et de logistique rapides, fiables et efficaces, adaptées aux exigences des entreprises modernes.</p>
 		</div>
 		<nav class="offcanvas-navigation" role="navigation">
 			<div class="menu-main-menu-container">
 				<ul id="menu-main-menu-1" class="menu">
-					<li class="menu-item"><a href="index.html">Home</a></li>
+					<li class="menu-item"><a href="index.html">Accueil</a></li>
 					<li class="menu-item menu-item-has-children dropdown">
 						<a href="service.html" class="dropdown-toggle">Services
 							<b class="caret"><svg width="9" height="5" viewBox="0 0 9 5" fill="none"><path d="M0.75 0.625L4.5 4.375L8.25 0.625" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg></b>
 						</a>
 						<ul class="dropdown-menu depth_0">
-							<li><a href="service.html">All Services</a></li>
-							<li><a href="air-freight.html">Air Freight</a></li>
-							<li><a href="road-transport.html">Road Transport</a></li>
-							<li><a href="ocean-transport.html">Ocean Transport</a></li>
-							<li><a href="railway-transport.html">Railway Transport</a></li>
-							<li><a href="warehousing.html">Warehousing</a></li>
+							<li><a href="service.html">Tous les Services</a></li>
+							<li><a href="air-freight.html">Fret Aérien</a></li>
+							<li><a href="road-transport.html">Transport Routier</a></li>
+							<li><a href="ocean-transport.html">Transport Maritime</a></li>
+							<li><a href="railway-transport.html">Transport Ferroviaire</a></li>
+							<li><a href="warehousing.html">Entreposage</a></li>
 							<li><a href="distribution.html">Distribution</a></li>
 						</ul>
 					</li>
-					<li class="menu-item"><a href="about.html">About Us</a></li>
-					<li class="menu-item"><a href="track.html">Track Consignment</a></li>
-					<li class="menu-item"><a href="contact.html">Contact</a></li>
+					<li class="menu-item"><a href="about.php">À Propos</a></li>
+					<li class="menu-item"><a href="track.php">Suivre un Colis</a></li>
+					<li class="menu-item"><a href="contact.php">Contact</a></li>
 				</ul>
 			</div>
 		</nav>
 		<div class="offcanvas-address">
-			<label>Contact Info</label>
+			<label>Coordonnées</label>
 			<ul class="offcanvas-info">
-				<li><i class="fa-solid fa-location-dot"></i>USA, UK, Canada, Europe, Australia, Asia.</li>
+				<li><i class="fa-solid fa-location-dot"></i>USA, Royaume-Uni, Canada, Europe, Australie, Asie.</li>
 				<li><i class="fa-solid fa-phone"></i><a href="tel:+16788563229">+1 (678) 856-3229</a></li>
 				<li><i class="fa-regular fa-envelope"></i><a href="mailto:info@thunderboltcarriers.com">info@thunderboltcarriers.com</a></li>
 				<li><i class="fa-regular fa-clock"></i>24/7</li>
@@ -385,12 +396,12 @@
 		<!-- Breadcrumb -->
 		<div class="kariez-breadcrumb-wrapper">
 			<div class="container default">
-				<h1 class="entry-title">Privacy Policy</h1>
+				<h1 class="entry-title">Politique de Confidentialité</h1>
 				<div class="breadcrumb-area">
 					<div class="entry-breadcrumb">
 						<span><a href="index.html" class="home"><span>Thunderboltcarriers</span></a></span>
 						<span class="dvdr"></span>
-						<span><span class="current-item">Privacy Policy</span></span>
+						<span><span class="current-item">Politique de Confidentialité</span></span>
 					</div>
 				</div>
 			</div>
@@ -400,8 +411,33 @@
 		<div class="content-area">
 			<div class="container">
 				<div class="rt-disclaimer-content">
-					<p>Lorem ipsum dolor sit amet consectetur adipiscing elit. Mauris nullam the as integer quam dolor nunc semper ready the Ornare non nulla faucibus pulvinar purus vulputate neque. Suscipit tristique nam enim mauris that consectetur platea is The Cras est arcu aliquet accumsan. Egestas ut eget egestas the ultrices diam. Lorem as ipsum dolor sit amet consectetur adipiscing elit. Mauris nullam the as integer quam dolor nunc semper ready the Ornare non nulla faucibus pulvinar purus vulputate neque. Suscipit tristique nam enim mauris consectetur platea is The Cras est arcu aliquet any more then ready nore accumsan.</p>
-					<p>Lorem ipsum dolor sit amet consectetur adipiscing elit. Mauris nullam the as integer quam dolor nunc semper ready the Ornare non nulla faucibus pulvinar purus vulputate neque. Suscipit tristique nam enim mauris that consectetur platea is The Cras est arcu aliquet accumsan. Egestas ut eget egestas the ultrices diam. Lorem as ipsum dolor sit amet consectetur adipiscing elit. Mauris nullam the as integer quam dolor nunc semper ready the Ornare non nulla faucibus pulvinar purus vulputate neque.</p>
+					<h2>1. Collecte des Informations</h2>
+					<p>Chez Thunderbolt Carriers, nous accordons une importance primordiale à la protection de vos données personnelles. Lorsque vous utilisez notre site web, que vous demandez un devis, que vous suivez une expédition ou que vous nous contactez, nous pouvons collecter les informations suivantes : nom et prénom, adresse email, numéro de téléphone, adresse postale, ainsi que toute information relative à votre expédition (nature des marchandises, origine, destination, poids, dimensions). Ces informations sont collectées uniquement dans le but de traiter votre demande et de vous fournir le meilleur service possible.</p>
+
+					<h2>2. Utilisation de Vos Informations</h2>
+					<p>Les données personnelles que vous nous communiquez sont utilisées pour : traiter et répondre à vos demandes de devis, gérer vos expéditions et vous fournir les informations de suivi, vous envoyer des communications relatives à nos services (uniquement avec votre consentement), améliorer la qualité de nos services et de notre site web, et respecter nos obligations légales et réglementaires. Nous ne partageons jamais vos données personnelles avec des tiers à des fins commerciales sans votre consentement explicite.</p>
+
+					<h2>3. Base Juridique du Traitement</h2>
+					<p>Conformément au Règlement Général sur la Protection des Données (RGPD), nous traitons vos données personnelles sur la base de : votre consentement explicite (pour les communications marketing), l'exécution d'un contrat (pour le traitement des devis et expéditions), et notre intérêt légitime (pour l'amélioration de nos services et la prévention de la fraude).</p>
+
+					<h2>4. Durée de Conservation</h2>
+					<p>Vos données personnelles sont conservées pendant la durée strictement nécessaire à la réalisation des finalités pour lesquelles elles ont été collectées, dans le respect des obligations légales applicables. Les données relatives aux expéditions sont conservées pendant la durée légale de conservation des documents commerciaux. Les données marketing sont conservées jusqu'à votre désinscription.</p>
+
+					<h2>5. Vos Droits</h2>
+					<p>Conformément à la réglementation en vigueur, vous disposez des droits suivants concernant vos données personnelles :</p>
+					<ul>
+						<li><strong>Droit d'accès</strong> : vous pouvez à tout moment demander une copie des données que nous détenons sur vous.</li>
+						<li><strong>Droit de rectification</strong> : vous pouvez demander la correction de données inexactes ou incomplètes.</li>
+						<li><strong>Droit à l'effacement</strong> : vous pouvez demander la suppression de vos données, sous réserve de nos obligations légales.</li>
+						<li><strong>Droit à la portabilité</strong> : vous pouvez demander à recevoir vos données dans un format structuré et lisible.</li>
+						<li><strong>Droit d'opposition</strong> : vous pouvez vous opposer au traitement de vos données pour des motifs légitimes.</li>
+					</ul>
+
+					<h2>6. Cookies</h2>
+					<p>Notre site web utilise des cookies pour améliorer votre expérience de navigation, analyser le trafic et personnaliser le contenu. Vous pouvez gérer vos préférences en matière de cookies à tout moment via notre panneau de préférences accessible en bas de page. Les cookies strictement nécessaires au fonctionnement du site ne requièrent pas votre consentement.</p>
+
+					<h2>7. Contact</h2>
+					<p>Pour toute question relative à cette politique de confidentialité ou pour exercer vos droits, veuillez nous contacter à l'adresse suivante : <a href="mailto:info@thunderboltcarriers.com">info@thunderboltcarriers.com</a>. Nous nous engageons à traiter votre demande dans les meilleurs délais et à vous répondre dans un délai maximum de 30 jours.</p>
 				</div>
 			</div>
 		</div>
@@ -409,10 +445,10 @@
 		<!-- CTA SECTION -->
 		<div class="rt-cta-section">
 			<div class="container">
-				<h2>Have a Project in Mind?</h2>
-				<p>As a app web crawler expert, We will help to organise.</p>
-				<a class="btn button-4" href="contact.html" aria-label="Contact us">
-					<span class="button-text">Get In Touch</span>
+				<h2>Vous avez un Projet en Tête ?</h2>
+				<p>Notre équipe d'experts vous accompagne dans l'organisation et la réussite de vos opérations logistiques.</p>
+				<a class="btn button-4" href="contact.php" aria-label="Contactez-nous">
+					<span class="button-text">Contactez-nous</span>
 					<span class="btn-round-shape"><i class="fa-solid fa-arrow-right"></i></span>
 				</a>
 			</div>
@@ -425,7 +461,7 @@
 			<div class="rt-footer-grid">
 				<div>
 					<a href="index.html" class="rt-logo" style="color:#000; font-family:'Outfit',sans-serif; font-weight:700;">Thunderboltcarriers</a>
-					<p style="margin-top:18px;">At Thunderbolt Carriers, we deliver fast, reliable, and efficient transport and logistics solutions tailored to meet the demands of modern businesses.</p>
+					<p style="margin-top:18px;">Chez Thunderbolt Carriers, nous fournissons des solutions de transport et de logistique rapides, fiables et efficaces, adaptées aux exigences des entreprises modernes.</p>
 					<div class="rt-footer-social">
 						<a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
 						<a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
@@ -434,39 +470,38 @@
 					</div>
 				</div>
 				<div>
-					<h4>Company Links</h4>
+					<h4>Liens de l'Entreprise</h4>
 					<ul>
 						<li><a href="service.html">Services</a></li>
-						<li><a href="contact.html">Contact Us</a></li>
-						<li><a href="disclaimer.html">Disclaimer</a></li>
-						<li><a href="job-application.html">Careers</a></li>
-						<li><a href="privacy-policy.html">Privacy Policy</a></li>
-						<li><a href="contact.html">Location</a></li>
+						<li><a href="contact.php">Contactez-nous</a></li>
+						<li><a href="disclaimer.html">Avertissement</a></li>
+						<li><a href="job-application.html">Carrières</a></li>
+						<li><a href="privacy-policy.html">Politique de Confidentialité</a></li>
+						<li><a href="contact.php">Localisation</a></li>
 					</ul>
 				</div>
 				<div>
-					<h4>Company Service</h4>
+					<h4>Services de l'Entreprise</h4>
 					<ul>
-						<li><a href="service.html">What We Do</a></li>
-						<li><a href="contact.html">Request a Freight</a></li>
-						<li><a href="track.html">Track &amp; Trace</a></li>
-						<li><a href="air-freight.html">Air Freight</a></li>
-						<li><a href="railway-transport.html">Rail Freight</a></li>
-						<li><a href="ocean-transport.html">Maritime Transport</a></li>
+						<li><a href="service.html">Ce que Nous Faisons</a></li>
+						<li><a href="contact.php#quote-section">Demander un Fret</a></li>
+						<li><a href="track.php">Suivi du Colis</a></li>
+						<li><a href="air-freight.html">Fret Aérien</a></li>
+						<li><a href="railway-transport.html">Fret Ferroviaire</a></li>
+						<li><a href="ocean-transport.html">Transport Maritime</a></li>
 					</ul>
 				</div>
 				<div>
-					<h4>Say Hello!</h4>
+					<h4>Dites Bonjour !</h4>
 					<ul class="rt-footer-contact">
-						<li><i class="fa-solid fa-phone"></i><div><strong style="color:#000;">Support Centre 24/7</strong><br>+1 (442) 888-6223</div></li>
-						<li><i class="fa-regular fa-envelope"></i><div><strong style="color:#000;">Get in touch with us:</strong><br><a href="mailto:info@thunderboltcarriers.com">info@thunderboltcarriers.com</a></div></li>
-						<li><i class="fa-solid fa-location-dot"></i><div><strong style="color:#000;">Address:</strong><br>USA, Canada, UK, Europe, Australia, Asia.</div></li>
+						<li><i class="fa-solid fa-phone"></i><div><strong style="color:#000;">Centre d'Assistance 24/7</strong><br>+1 (442) 888-6223</div></li>
+						<li><i class="fa-regular fa-envelope"></i><div><strong style="color:#000;">Contactez-nous :</strong><br><a href="mailto:info@thunderboltcarriers.com">info@thunderboltcarriers.com</a></div></li>
+						<li><i class="fa-solid fa-location-dot"></i><div><strong style="color:#000;">Adresse :</strong><br>USA, Canada, Royaume-Uni, Europe, Australie, Asie.</div></li>
 					</ul>
 				</div>
 			</div>
 			<div class="rt-footer-bottom">
-				<div>© 2026 Thunderbolt Carriers. All Rights Reserved</div>
-				
+				<div>© 2026 Thunderbolt Carriers. Tous Droits Réservés</div>
 			</div>
 		</div>
 	</footer>
@@ -503,7 +538,7 @@
 <script src="https://thunderboltcarriers.com/wp-content/themes/kariez/assets/js/headroom.js"></script>
 <script src="https://thunderboltcarriers.com/wp-content/themes/kariez/assets/js/scripts.js"></script>
 
-<!-- ================= HEADROOM & GOOGLE TRANSLATE INIT ================= -->
+<!-- ================= HEADROOM INIT ================= -->
 <script>
 (function(){
 	function initHeadroom(){
@@ -524,9 +559,10 @@
 	if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initHeadroom);
 	else initHeadroom();
 })();
+</script>
 
-
-
+<!-- ================= CLOSE LISTENER ================= -->
+<script>
 window.addEventListener('message', function(event) {
 	if (event.data && event.data.action === 'closeCookieWidget') {
 		document.getElementById('cookieIframe').style.display = 'none';
@@ -539,7 +575,6 @@ window.addEventListener('message', function(event) {
 	}
 });
 </script>
-<script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 
 </body>
 </html>

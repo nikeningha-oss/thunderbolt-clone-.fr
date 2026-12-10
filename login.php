@@ -19,7 +19,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['login'])) {
     $pass  = trim($_POST['password'] ?? '');
 
     if (!hash_equals($_SESSION['csrf'], $_POST['csrf'] ?? '')) {
-        $error = 'Session expired. Please try again.';
+        $error = 'Session expirée. Veuillez réessayer.';
     } elseif (hash_equals(ADMIN_EMAIL, $email) && hash_equals(ADMIN_PASSWORD, $pass)) {
         session_regenerate_id(true);
         $_SESSION['admin'] = true;
@@ -27,16 +27,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['login'])) {
         exit;
     } else {
         usleep(600000); // small delay slows down password guessing
-        $error = 'Invalid email or password.';
+        $error = 'Email ou mot de passe incorrect.';
     }
 }
 ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Admin Login - Thunderbolt Carriers</title>
+    <title>Connexion Admin - Thunderbolt Carriers</title>
     <meta name="robots" content="noindex, nofollow">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
@@ -73,18 +73,38 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['login'])) {
 
         .alert-error { background: #ffe0e0; color: #b00020; border-left: 4px solid #b00020; padding: 12px 16px; border-radius: 8px; margin-bottom: 20px; font-size: 14px; display: flex; gap: 10px; align-items: center; }
 
+        /* Back link — was unstyled */
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            background: #000;
+            color: #fff;
+            border-radius: 50%;
+            text-decoration: none;
+            font-size: 16px;
+            transition: background .3s, color .3s;
+            z-index: 10;
+        }
+        .back-btn:hover { background: var(--primary); color: #000; }
+
         @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
     </style>
 </head>
 <body>
 
-<div id="preloader"><img width="200" height="200" src="https://thunderboltcarriers.com/wp-content/uploads/2024/12/preloader.gif" alt="Loading..."></div>
+<div id="preloader"><img width="200" height="200" src="https://thunderboltcarriers.com/wp-content/uploads/2024/12/preloader.gif" alt="Chargement..."></div>
 
 <div class="card">
     <div class="card-head">
         <div class="bolt"><i class="fa-solid fa-bolt"></i></div>
-        <h1>Admin Login</h1>
-        <p>Sign in to manage consignments</p>
+        <h1>Connexion Admin</h1>
+        <p>Connectez-vous pour gérer les expéditions</p>
     </div>
 
     <form method="POST" autocomplete="off">
@@ -96,21 +116,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['login'])) {
 
         <label for="email">Email</label>
         <div class="field">
-            <input id="email" type="email" name="email" placeholder="you@thunderboltcarriers.com" required autofocus>
+            <input id="email" type="email" name="email" placeholder="vous@thunderboltcarriers.com" required autofocus>
             <i class="fa-solid fa-envelope lead"></i>
         </div>
 
-        <label for="password">Password</label>
+        <label for="password">Mot de passe</label>
         <div class="field pw">
-            <input id="password" type="password" name="password" placeholder="Enter your password" required>
+            <input id="password" type="password" name="password" placeholder="Entrez votre mot de passe" required>
             <i class="fa-solid fa-lock lead"></i>
-            <button type="button" class="eye" id="eye" aria-label="Show password"><i class="fa-solid fa-eye"></i></button>
+            <button type="button" class="eye" id="eye" aria-label="Afficher le mot de passe"><i class="fa-solid fa-eye"></i></button>
         </div>
 
-        <button class="btn" type="submit" name="login"><i class="fa-solid fa-right-to-bracket"></i> Sign in</button>
+        <button class="btn" type="submit" name="login"><i class="fa-solid fa-right-to-bracket"></i> Se connecter</button>
     </form>
 </div>
-<a href="index.html" class="back-btn">
+<a href="index.html" class="back-btn" aria-label="Retour à l'accueil">
     <i class="fa-solid fa-arrow-left"></i>
 </a>
 
@@ -125,7 +145,7 @@ document.getElementById('eye').addEventListener('click', function () {
     var show = input.type === 'password';
     input.type = show ? 'text' : 'password';
     this.innerHTML = '<i class="fa-solid ' + (show ? 'fa-eye-slash' : 'fa-eye') + '"></i>';
-    this.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+    this.setAttribute('aria-label', show ? 'Masquer le mot de passe' : 'Afficher le mot de passe');
 });
 </script>
 

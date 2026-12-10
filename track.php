@@ -1,7 +1,6 @@
 <?php
 // ============================================================
 // PHP LOGIC FOR TRACKING + CUSTOMER QUOTE RESPONSE
-// (replaces the PHP block at the very top of track.php; the HTML below it does not change)
 // ============================================================
 session_start();
 
@@ -12,6 +11,21 @@ if (is_file(__DIR__ . '/config/mail.php')) {
 
 // Escapes anything coming from the database or the visitor before it is printed in HTML
 function h($v) { return htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8'); }
+
+// French display labels for statuses (DB values stay in English)
+function track_status_label($s) {
+    $map = [
+        'New'             => 'Demande reçue',
+        'Quoted'          => 'Devis prêt',
+        'Accepted'        => 'Accepté',
+        'Rejected'        => 'Refusé',
+        'Pending'         => 'En attente',
+        'In Transit'      => 'En transit',
+        'Out for Delivery'=> 'En cours de livraison',
+        'Delivered'       => 'Livré'
+    ];
+    return $map[$s] ?? $s;
+}
 
 // Security token for the Accept / Decline form
 if (empty($_SESSION['track_csrf'])) {
@@ -36,10 +50,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['customer_quote_action
 
     if ($quote_ref === '' || !in_array($action, ['accept_quote', 'reject_quote'], true)
         || !hash_equals($_SESSION['track_csrf'], (string)($_POST['csrf'] ?? ''))) {
-        track_flash('error', 'Your session expired. Please try again.', $quote_ref);
+        track_flash('error', 'Votre session a expiré. Veuillez réessayer.', $quote_ref);
     }
     if (($_SESSION['resp_fail'] ?? 0) >= 5) {
-        track_flash('error', 'Too many failed attempts. Please contact our support team.', $quote_ref);
+        track_flash('error', "Trop de tentatives échouées. Veuillez contacter notre équipe d'assistance.", $quote_ref);
     }
 
     try {
@@ -51,18 +65,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['customer_quote_action
 
         if (!$q) {
             $_SESSION['resp_fail'] = ($_SESSION['resp_fail'] ?? 0) + 1;
-            track_flash('error', 'Quotation not found.', $quote_ref);
+            track_flash('error', 'Devis introuvable.', $quote_ref);
         }
 
         // The customer proves who they are with the email used for the request
         if ($email === '' || strcasecmp($email, (string)$q['email']) !== 0) {
             $_SESSION['resp_fail'] = ($_SESSION['resp_fail'] ?? 0) + 1;
-            track_flash('error', 'The email address does not match this quotation request.', $quote_ref);
+            track_flash('error', "L'adresse email ne correspond pas à cette demande de devis.", $quote_ref);
         }
 
         // Only a quote that is waiting for the customer can be answered
         if ($q['status'] !== 'Quoted' || empty($q['quoted_price']) || !empty($q['consignment_tracking'])) {
-            track_flash('error', 'This quotation is no longer awaiting a response.', $quote_ref);
+            track_flash('error', "Ce devis n'attend plus de réponse.", $quote_ref);
         }
 
         $new_status = ($action === 'accept_quote') ? 'Accepted' : 'Rejected';
@@ -73,16 +87,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['customer_quote_action
         $up->close();
 
         if ($changed !== 1) {
-            track_flash('error', 'Your response could not be recorded. Please refresh the page.', $quote_ref);
+            track_flash('error', "Votre réponse n'a pas pu être enregistrée. Veuillez rafraîchir la page.", $quote_ref);
         }
     } catch (Throwable $t) {
-        track_flash('error', 'Something went wrong. Please try again.', $quote_ref);
+        track_flash('error', 'Une erreur est survenue. Veuillez réessayer.', $quote_ref);
     }
 
     $_SESSION['resp_fail'] = 0;
     track_flash('success', $new_status === 'Accepted'
-        ? 'Thank you! You accepted this quotation. Our team will now confirm your shipment and your tracking number will appear on this page.'
-        : 'You declined this quotation. If you change your mind, please contact our support team.', $quote_ref);
+        ? "Merci ! Vous avez accepté ce devis. Notre équipe va maintenant confirmer votre expédition et votre numéro de suivi apparaîtra sur cette page."
+        : "Vous avez refusé ce devis. Si vous changez d'avis, veuillez contacter notre équipe d'assistance.", $quote_ref);
 }
 
 // ============================================================
@@ -134,15 +148,15 @@ if ($raw_query !== '') {
             if ($status === 'Accepted') { $status_color = '#0f5132'; $status_bg = '#D1E7DD'; }
             if ($status === 'Rejected') { $status_color = '#b00020'; $status_bg = '#FFE0E0'; }
 
-            // Wording shown to the customer
-            $status_label = ['New' => 'Request received', 'Quoted' => 'Quotation ready', 'Accepted' => 'Accepted', 'Rejected' => 'Declined'][$status] ?? $status;
+            // French label shown to the customer
+            $status_label = track_status_label($status);
 
             // Quote card
             $result_html = $flash_html . "
             <div style='background: #fff; padding: 30px; border-radius: 12px; box-shadow: 0 5px 20px rgba(0,0,0,0.05); margin-top: 30px;'>
                 <div style='display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px;'>
                     <div>
-                        <span style='font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: #888;'>Quotation Reference</span>
+                        <span style='font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: #888;'>Référence du Devis</span>
                         <h3 style='margin: 5px 0 0 0; font-family: Outfit, sans-serif; font-size: 28px; color: #000;'>" . h($quote['quote_ref']) . "</h3>
                     </div>
                     <div style='display: inline-block; padding: 6px 16px; border-radius: 20px; font-weight: bold; font-size: 14px; background: {$status_bg}; color: {$status_color};'>
@@ -154,11 +168,11 @@ if ($raw_query !== '') {
 
                 <div style='display: grid; grid-template-columns: 1fr 1fr; gap: 20px;'>
                     <div>
-                        <span style='font-size: 12px; text-transform: uppercase; color: #888;'>Customer</span>
+                        <span style='font-size: 12px; text-transform: uppercase; color: #888;'>Client</span>
                         <p style='margin: 5px 0 0 0; font-weight: 600; font-size: 16px;'>" . h($quote['customer_name']) . "</p>
                     </div>
                     <div>
-                        <span style='font-size: 12px; text-transform: uppercase; color: #888;'>Route</span>
+                        <span style='font-size: 12px; text-transform: uppercase; color: #888;'>Itinéraire</span>
                         <p style='margin: 5px 0 0 0; font-weight: 600; font-size: 16px;'>" . h($quote['origin_city']) . " &rarr; " . h($quote['destination_city']) . "</p>
                     </div>
                 </div>";
@@ -166,31 +180,31 @@ if ($raw_query !== '') {
             if ($status === 'New') {
                 $result_html .= "
                 <div style='background: #FFFCEE; padding: 20px; border-radius: 8px; margin-top: 25px; border-left: 4px solid #FFCC00;'>
-                    <p style='margin: 0;'>We received your request and our team is preparing your quotation. You will be contacted shortly.</p>
+                    <p style='margin: 0;'>Nous avons bien reçu votre demande et notre équipe prépare votre devis. Vous serez contacté sous peu.</p>
                 </div>";
             }
 
             // Price, note and delivery: only once quoted / accepted
             if ($status === 'Quoted' || $status === 'Accepted') {
-                $price_txt = !empty($quote['quoted_price']) ? $quote['quoted_price'] : 'TBD';
+                $price_txt = !empty($quote['quoted_price']) ? $quote['quoted_price'] : 'À définir';
                 if (!empty($quote['currency']) && !empty($quote['quoted_price'])) { $price_txt = $quote['currency'] . $price_txt; }
-                $delivery = !empty($quote['estimated_delivery']) ? $quote['estimated_delivery'] : 'To be confirmed';
-                $note     = !empty($quote['admin_note']) ? $quote['admin_note'] : 'No additional notes.';
+                $delivery = !empty($quote['estimated_delivery']) ? $quote['estimated_delivery'] : 'À confirmer';
+                $note     = !empty($quote['admin_note']) ? $quote['admin_note'] : 'Aucune note supplémentaire.';
 
                 $result_html .= "
                 <div style='background: #f9f9f9; padding: 25px; border-radius: 8px; margin-top: 25px; border-left: 4px solid #FFCC00;'>
                     <div style='display: grid; grid-template-columns: 1fr 1fr; gap: 20px;'>
                         <div>
-                            <span style='font-size: 12px; text-transform: uppercase; color: #888;'>Quoted Shipping Price</span>
+                            <span style='font-size: 12px; text-transform: uppercase; color: #888;'>Prix d'Expédition Devisé</span>
                             <p style='margin: 5px 0 0 0; font-size: 24px; font-weight: 700; color: #000;'>" . h($price_txt) . "</p>
                         </div>
                         <div>
-                            <span style='font-size: 12px; text-transform: uppercase; color: #888;'>Estimated Delivery</span>
+                            <span style='font-size: 12px; text-transform: uppercase; color: #888;'>Livraison Estimée</span>
                             <p style='margin: 5px 0 0 0; font-size: 16px; font-weight: 600; color: #000;'>" . h($delivery) . "</p>
                         </div>
                     </div>
                     <div style='margin-top: 20px;'>
-                        <span style='font-size: 12px; text-transform: uppercase; color: #888;'>Note from our team</span>
+                        <span style='font-size: 12px; text-transform: uppercase; color: #888;'>Note de notre équipe</span>
                         <p style='margin: 5px 0 0 0; font-size: 15px; color: #555; line-height: 1.6;'>" . nl2br(h($note)) . "</p>
                     </div>
                 </div>";
@@ -203,24 +217,24 @@ if ($raw_query !== '') {
 
                 $result_html .= "
                 <form method='POST' action='track.php?ref={$e_ref}' style='margin-top: 30px; padding: 25px; background: #FFFCEE; border: 1px solid #eee; border-radius: 12px;'>
-                    <h3 style='margin: 0 0 8px; font-size: 22px;'>Your Response</h3>
-                    <p style='margin: 0 0 18px; font-size: 14px; color: #666; line-height: 1.6;'>To accept or decline, confirm the email address you used for this request.</p>
+                    <h3 style='margin: 0 0 8px; font-size: 22px;'>Votre Réponse</h3>
+                    <p style='margin: 0 0 18px; font-size: 14px; color: #666; line-height: 1.6;'>Pour accepter ou refuser, confirmez l'adresse email utilisée pour cette demande.</p>
 
                     <input type='hidden' name='csrf' value='{$e_csrf}'>
                     <input type='hidden' name='quote_ref' value='{$e_ref}'>
 
-                    <input type='email' name='email' required placeholder='Your email address' autocomplete='email'
+                    <input type='email' name='email' required placeholder='Votre adresse email' autocomplete='email'
                            style='width: 100%; padding: 14px 16px; border: 1px solid #ddd; border-radius: 8px; font-size: 15px; margin-bottom: 15px; box-sizing: border-box;'>
 
                     <button type='submit' name='customer_quote_action' value='accept_quote'
                             style='width: 100%; padding: 16px; background: #000; color: #fff; border: 0; border-radius: 50px; font-size: 16px; font-weight: 700; cursor: pointer; margin-bottom: 12px;'>
-                        <i class='fa-solid fa-check'></i> Accept Quote
+                        <i class='fa-solid fa-check'></i> Accepter le Devis
                     </button>
 
                     <button type='submit' name='customer_quote_action' value='reject_quote'
-                            onclick=\"return confirm('Are you sure you want to decline this quotation?');\"
+                            onclick=\"return confirm('Êtes-vous sûr de vouloir refuser ce devis ?');\"
                             style='width: 100%; padding: 16px; background: #fff; color: #b00020; border: 1px solid #f2a5ae; border-radius: 50px; font-size: 16px; font-weight: 700; cursor: pointer;'>
-                        <i class='fa-solid fa-xmark'></i> Decline Quote
+                        <i class='fa-solid fa-xmark'></i> Refuser le Devis
                     </button>
                 </form>";
             }
@@ -229,8 +243,8 @@ if ($raw_query !== '') {
             if ($status === 'Rejected') {
                 $result_html .= "
                 <div style='background: #FFE0E0; padding: 20px; border-radius: 8px; margin-top: 25px; color: #b00020; border-left: 4px solid #b00020;'>
-                    <p style='margin: 0; font-weight: 600;'>This quotation request is closed.</p>
-                    <p style='margin: 5px 0 0 0; font-size: 14px;'>Please contact our support team if you would like a new quotation.</p>
+                    <p style='margin: 0; font-weight: 600;'>Cette demande de devis est clôturée.</p>
+                    <p style='margin: 5px 0 0 0; font-size: 14px;'>Veuillez contacter notre équipe d'assistance si vous souhaitez un nouveau devis.</p>
                 </div>";
             }
 
@@ -238,17 +252,17 @@ if ($raw_query !== '') {
             if ($status === 'Accepted' && empty($quote['consignment_tracking'])) {
                 $result_html .= "
                 <div style='background: #FFFCEE; padding: 20px; border-radius: 8px; margin-top: 25px; border-left: 4px solid #FFCC00;'>
-                    <p style='margin: 0; font-weight: 600;'><i class='fa-solid fa-circle-check'></i> You accepted this quotation.</p>
-                    <p style='margin: 5px 0 0 0; font-size: 14px;'>Our team is preparing your shipment. Your tracking number will appear on this page as soon as it is confirmed.</p>
+                    <p style='margin: 0; font-weight: 600;'><i class='fa-solid fa-circle-check'></i> Vous avez accepté ce devis.</p>
+                    <p style='margin: 5px 0 0 0; font-size: 14px;'>Notre équipe prépare votre expédition. Votre numéro de suivi apparaîtra sur cette page dès qu'il sera confirmé.</p>
                 </div>";
             }
             if ($status === 'Accepted' && !empty($quote['consignment_tracking'])) {
                 $result_html .= "
                 <div style='background: #D1E7DD; padding: 20px; border-radius: 8px; margin-top: 25px; color: #0f5132; border-left: 4px solid #0f5132;'>
-                    <p style='margin: 0 0 10px 0; font-weight: bold;'><i class='fa-solid fa-circle-check'></i> Your shipment has been confirmed!</p>
-                    <p style='margin: 0;'>Tracking Number: <strong style='font-size: 20px; color: #000;'>" . h($quote['consignment_tracking']) . "</strong></p>
+                    <p style='margin: 0 0 10px 0; font-weight: bold;'><i class='fa-solid fa-circle-check'></i> Votre expédition a été confirmée !</p>
+                    <p style='margin: 0;'>Numéro de Suivi : <strong style='font-size: 20px; color: #000;'>" . h($quote['consignment_tracking']) . "</strong></p>
                     <a href='track.php?ref=" . urlencode($quote['consignment_tracking']) . "' style='display: inline-block; margin-top: 15px; background: #000; color: #fff; padding: 10px 25px; text-decoration: none; border-radius: 6px; font-weight: 600;'>
-                        Track Shipment Now <i class='fa-solid fa-arrow-right' style='margin-left: 5px;'></i>
+                        Suivre l'Expédition Maintenant <i class='fa-solid fa-arrow-right' style='margin-left: 5px;'></i>
                     </a>
                 </div>";
             }
@@ -275,33 +289,35 @@ if ($raw_query !== '') {
             $timeline->execute();
             $updates = $timeline->get_result();
 
+            $shipment_status_label = track_status_label($shipment['status']);
+
             $result_html = "
             <div style='background: #fff; padding: 30px; border-radius: 12px; box-shadow: 0 5px 20px rgba(0,0,0,0.05); margin-top: 30px;'>
                 <div style='display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px;'>
                     <div>
-                        <span style='font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: #888;'>Tracking Number</span>
+                        <span style='font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: #888;'>Numéro de Suivi</span>
                         <h3 style='margin: 5px 0 0 0; font-family: Outfit, sans-serif; font-size: 28px; color: #000;'>" . h($shipment['tracking_number']) . "</h3>
                     </div>
                     <div style='background: #FFCC00; color: #000; padding: 6px 16px; border-radius: 20px; font-weight: bold; font-size: 14px;'>
-                        " . h($shipment['status']) . "
+                        " . h($shipment_status_label) . "
                     </div>
                 </div>
 
                 <div style='display: grid; grid-template-columns: 1fr 1fr; gap: 15px; background: #f9f9f9; padding: 20px; border-radius: 8px; margin: 25px 0;'>
-                    <div><strong>Sender:</strong><br>" . h($shipment['sender_name']) . "</div>
-                    <div><strong>Receiver:</strong><br>" . h($shipment['receiver_name']) . "</div>
-                    <div><strong>Origin:</strong><br>" . h($shipment['origin']) . "</div>
-                    <div><strong>Destination:</strong><br>" . h($shipment['destination']) . "</div>
-                    <div><strong>Weight:</strong><br>" . h($shipment['weight']) . "</div>
-                    <div><strong>Est. Delivery:</strong><br>" . h($shipment['estimated_delivery']) . "</div>
+                    <div><strong>Expéditeur :</strong><br>" . h($shipment['sender_name']) . "</div>
+                    <div><strong>Destinataire :</strong><br>" . h($shipment['receiver_name']) . "</div>
+                    <div><strong>Origine :</strong><br>" . h($shipment['origin']) . "</div>
+                    <div><strong>Destination :</strong><br>" . h($shipment['destination']) . "</div>
+                    <div><strong>Poids :</strong><br>" . h($shipment['weight']) . "</div>
+                    <div><strong>Livraison Est. :</strong><br>" . h($shipment['estimated_delivery']) . "</div>
                 </div>
 
-                <h4 style='margin-top: 0;'>Shipment Timeline</h4>
+                <h4 style='margin-top: 0;'>Chronologie de l'Expédition</h4>
                 <ul style='list-style: none; padding: 0; margin-top: 15px;'>";
 
             if ($updates->num_rows > 0) {
                 while ($row = $updates->fetch_assoc()) {
-                    $date = date('M d, Y - H:i', strtotime($row['update_time']));
+                    $date = date('d M Y - H:i', strtotime($row['update_time']));
                     $result_html .= "
                     <li style='border-left: 3px solid #FFCC00; padding-left: 15px; margin-bottom: 20px; position: relative;'>
                         <div style='font-size: 12px; color: #888; margin-bottom: 5px;'>" . h($date) . "</div>
@@ -310,7 +326,7 @@ if ($raw_query !== '') {
                     </li>";
                 }
             } else {
-                $result_html .= "<li>No updates yet. Please check back later.</li>";
+                $result_html .= "<li>Aucune mise à jour pour le moment. Veuillez revenir plus tard.</li>";
             }
 
             $timeline->close();
@@ -322,11 +338,11 @@ if ($raw_query !== '') {
 }
 ?>
 <!DOCTYPE html>
-<html lang="en-US">
+<html lang="fr">
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>Track Consignment - Thunderboltcarriers</title>
+	<title>Suivre un Colis - Thunderboltcarriers</title>
 	<meta name="robots" content="index, follow" />
 
 	<!-- =========================================================
@@ -728,42 +744,39 @@ if ($raw_query !== '') {
 					<nav class="kariez-navigation pl-15 pr-15 justify-content-center" role="navigation">
 						<div class="menu-main-menu-container">
 							<ul class="kariez-navbar">
-								<li class="menu-item menu-item-home"><a href="index.html">Home</a></li>
+								<li class="menu-item menu-item-home"><a href="index.html">Accueil</a></li>
 								<li class="menu-item menu-item-has-children dropdown">
 									<a href="service.html" class="dropdown-toggle">Services
 										<b class="caret"><svg width="9" height="5" viewBox="0 0 9 5" fill="none"><path d="M0.75 0.625L4.5 4.375L8.25 0.625" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg></b>
 									</a>
 									<ul class="dropdown-menu depth_0">
-										<li class="menu-item"><a href="service.html">All Services</a></li>
-										<li class="menu-item"><a href="air-freight.html">Air Freight</a></li>
-										<li class="menu-item"><a href="road-transport.html">Road Transport</a></li>
-										<li class="menu-item"><a href="ocean-transport.html">Ocean Transport</a></li>
-										<li class="menu-item"><a href="railway-transport.html">Railway Transport</a></li>
-										<li class="menu-item"><a href="warehousing.html">Warehousing</a></li>
+										<li class="menu-item"><a href="service.html">Tous les Services</a></li>
+										<li class="menu-item"><a href="air-freight.html">Fret Aérien</a></li>
+										<li class="menu-item"><a href="road-transport.html">Transport Routier</a></li>
+										<li class="menu-item"><a href="ocean-transport.html">Transport Maritime</a></li>
+										<li class="menu-item"><a href="railway-transport.html">Transport Ferroviaire</a></li>
+										<li class="menu-item"><a href="warehousing.html">Entreposage</a></li>
 										<li class="menu-item"><a href="distribution.html">Distribution</a></li>
 									</ul>
 								</li>
-								<li class="menu-item"><a href="about.php">About Us</a></li>
-								<li class="menu-item current-menu-item"><a href="track.php">Track Consignment</a></li>
+								<li class="menu-item"><a href="about.php">À Propos</a></li>
+								<li class="menu-item current-menu-item"><a href="track.php">Suivre un Colis</a></li>
 								<li class="menu-item"><a href="contact.php">Contact</a></li>
 							</ul>
 						</div>
 					</nav>
 					<div class="menu-icon-wrapper ml-auto">
 						<ul class="menu-icon-action">
-							<li style="display:flex; align-items:center;">
-								<div id="google_translate_element"></div>
-							</li>
 							<li class="ham-burger mobile-hamburg">
-								<button type="button" class="menu-bar trigger-off-canvas" aria-label="hamburger menu">
+								<button type="button" class="menu-bar trigger-off-canvas" aria-label="menu hamburger">
 									<i class="fa-solid fa-bars"></i>
 								</button>
 							</li>
 							<li class="rt-phone-2">
-								<a class="phone-box" href="tel:+16788563229" aria-label="phone number">
+								<a class="phone-box" href="tel:+16788563229" aria-label="numéro de téléphone">
 									<div class="phone-icon"><i class="fa-solid fa-phone"></i></div>
 									<div class="content">
-										<span class="phone-label">Have Any Questions?</span>
+										<span class="phone-label">Des Questions ?</span>
 										<span class="phone-number">+1 (442) 888-6223</span>
 									</div>
 								</a>
@@ -782,37 +795,37 @@ if ($raw_query !== '') {
 			<a class="trigger-icon trigger-off-canvas" href="#">×</a>
 		</div>
 		<div class="offcanvas-about offcanvas-address">
-			<label>About Us</label>
-			<p>At Thunderbolt Carriers, we deliver fast, reliable, and efficient transport and logistics solutions tailored to meet the demands of modern businesses.</p>
+			<label>À Propos</label>
+			<p>Chez Thunderbolt Carriers, nous fournissons des solutions de transport et de logistique rapides, fiables et efficaces, adaptées aux exigences des entreprises modernes.</p>
 		</div>
 		<nav class="offcanvas-navigation" role="navigation">
 			<div class="menu-main-menu-container">
 				<ul id="menu-main-menu-1" class="menu">
-					<li class="menu-item menu-item-home"><a href="index.html">Home</a></li>
+					<li class="menu-item menu-item-home"><a href="index.html">Accueil</a></li>
 					<li class="menu-item menu-item-has-children dropdown">
 						<a href="service.html" class="dropdown-toggle">Services
 							<b class="caret"><svg width="9" height="5" viewBox="0 0 9 5" fill="none"><path d="M0.75 0.625L4.5 4.375L8.25 0.625" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg></b>
 						</a>
 						<ul class="dropdown-menu depth_0">
-							<li class="menu-item"><a href="service.html">All Services</a></li>
-							<li class="menu-item"><a href="air-freight.html">Air Freight</a></li>
-							<li class="menu-item"><a href="road-transport.html">Road Transport</a></li>
-							<li class="menu-item"><a href="ocean-transport.html">Ocean Transport</a></li>
-							<li class="menu-item"><a href="railway-transport.html">Railway Transport</a></li>
-							<li class="menu-item"><a href="warehousing.html">Warehousing</a></li>
+							<li class="menu-item"><a href="service.html">Tous les Services</a></li>
+							<li class="menu-item"><a href="air-freight.html">Fret Aérien</a></li>
+							<li class="menu-item"><a href="road-transport.html">Transport Routier</a></li>
+							<li class="menu-item"><a href="ocean-transport.html">Transport Maritime</a></li>
+							<li class="menu-item"><a href="railway-transport.html">Transport Ferroviaire</a></li>
+							<li class="menu-item"><a href="warehousing.html">Entreposage</a></li>
 							<li class="menu-item"><a href="distribution.html">Distribution</a></li>
 						</ul>
 					</li>
-					<li class="menu-item"><a href="about.html">About Us</a></li>
-					<li class="menu-item current-menu-item"><a href="track.php">Track Consignment</a></li>
-					<li class="menu-item"><a href="contact.html">Contact</a></li>
+					<li class="menu-item"><a href="about.php">À Propos</a></li>
+					<li class="menu-item current-menu-item"><a href="track.php">Suivre un Colis</a></li>
+					<li class="menu-item"><a href="contact.php">Contact</a></li>
 				</ul>
 			</div>
 		</nav>
 		<div class="offcanvas-address">
-			<label>Contact Info</label>
+			<label>Coordonnées</label>
 			<ul class="offcanvas-info">
-				<li><i class="fa-solid fa-location-dot"></i>USA, UK, Canada, Europe, Australia, Asia.</li>
+				<li><i class="fa-solid fa-location-dot"></i>USA, Royaume-Uni, Canada, Europe, Australie, Asie.</li>
 				<li><i class="fa-solid fa-phone"></i><a href="tel:+16788563229">+1 (678) 856-3229</a></li>
 				<li><i class="fa-regular fa-envelope"></i><a href="mailto:info@thunderboltcarriers.com">info@thunderboltcarriers.com</a></li>
 				<li><i class="fa-regular fa-clock"></i>24/7</li>
@@ -832,12 +845,12 @@ if ($raw_query !== '') {
 		<div class="kariez-breadcrumb-wrapper has-bg no-color banner-light">
 			<span class="banner-image" style="background-image:url(https://thunderboltcarriers.com/wp-content/uploads/2025/02/breadcrumb-1-scaled-1.jpg);background-position:center center;background-repeat:no-repeat;background-size:cover;"></span>
 			<div class="container default">
-				<h1 class="entry-title">Track Consignment</h1>
+				<h1 class="entry-title">Suivre un Colis</h1>
 				<div class="breadcrumb-area">
 					<div class="entry-breadcrumb">
 						<span><a href="index.html" class="home"><span>Thunderboltcarriers</span></a></span>
 						<span class="dvdr"></span>
-						<span><span class="post post-page current-item">Track Consignment</span></span>
+						<span><span class="post post-page current-item">Suivre un Colis</span></span>
 					</div>
 				</div>
 			</div>
@@ -857,18 +870,18 @@ if ($raw_query !== '') {
 										<form method="GET" action="track.php">
 											<table id="wpcargo-track-table" class="track_form_table">
 												<tr class="track_form_tr">
-													<th class="track_form_th" colspan="2"><h4>Enter the Consignment No.</h4></th>
+													<th class="track_form_th" colspan="2"><h4>Entrez le Numéro de Colis</h4></th>
 												</tr>
 												<tr class="track_form_tr">
 													<td class="track_form_td">
-                                                        <input class="input_track_num" type="text" name="tracking_number" value="<?= htmlspecialchars($search_query) ?>" autocomplete="off" placeholder="Enter Tracking Number (e.g. TRK-123 or QT-2026-XXXX)" required>
+                                                        <input class="input_track_num" type="text" name="tracking_number" value="<?= htmlspecialchars($search_query) ?>" autocomplete="off" placeholder="Entrez le Numéro de Suivi (ex. TRK-123 ou QT-2026-XXXX)" required>
                                                     </td>
 													<td class="track_form_td submit-track">
-                                                        <input id="submit_wpcargo" class="wpcargo-btn wpcargo-btn-primary" type="submit" value="TRACK RESULT">
+                                                        <input id="submit_wpcargo" class="wpcargo-btn wpcargo-btn-primary" type="submit" value="SUIVRE LE COLIS">
                                                     </td>
 												</tr>
 												<tr class="track_form_tr">
-													<td class="track_form_td" colspan="2"><h4>Ex: TRK-8921-A</h4></td>
+													<td class="track_form_td" colspan="2"><h4>Ex : TRK-8921-A</h4></td>
 												</tr>
 											</table>
 										</form>
@@ -877,8 +890,8 @@ if ($raw_query !== '') {
                                         <?php if ($not_found): ?>
                                             <div style="background: #ffe0e0; color: #b00020; padding: 20px; border-radius: 8px; border-left: 4px solid #b00020; margin-top: 30px; text-align: center;">
                                                 <i class="fa-solid fa-circle-exclamation" style="font-size: 24px; margin-bottom: 10px;"></i>
-                                                <h3 style="margin: 0; font-size: 20px;">Not Found</h3>
-                                                <p style="margin: 5px 0 0 0;">We could not find any record for "<strong><?= htmlspecialchars($search_query) ?></strong>". Please check the number and try again.</p>
+                                                <h3 style="margin: 0; font-size: 20px;">Introuvable</h3>
+                                                <p style="margin: 5px 0 0 0;">Nous n'avons trouvé aucun enregistrement pour « <strong><?= htmlspecialchars($search_query) ?></strong> ». Veuillez vérifier le numéro et réessayer.</p>
                                             </div>
                                         <?php endif; ?>
 
@@ -896,22 +909,22 @@ if ($raw_query !== '') {
 								<div class="wp-block-group">
 									<h2 class="wp-block-heading">Archives</h2>
 									<ul class="wp-block-archives-list">
-										<li><a href="#">January 2025</a> <span class="list-arrow"><i class="fa-solid fa-arrow-right"></i></span></li>
-										<li><a href="#">December 2024</a> <span class="list-arrow"><i class="fa-solid fa-arrow-right"></i></span></li>
-										<li><a href="#">October 2024</a> <span class="list-arrow"><i class="fa-solid fa-arrow-right"></i></span></li>
+										<li><a href="#">Janvier 2025</a> <span class="list-arrow"><i class="fa-solid fa-arrow-right"></i></span></li>
+										<li><a href="#">Décembre 2024</a> <span class="list-arrow"><i class="fa-solid fa-arrow-right"></i></span></li>
+										<li><a href="#">Octobre 2024</a> <span class="list-arrow"><i class="fa-solid fa-arrow-right"></i></span></li>
 									</ul>
 								</div>
 							</section>
 							<section id="block-6" class="widget rt-single-sidebar widget_block">
 								<div class="wp-block-group">
-									<h2 class="wp-block-heading">Categories</h2>
+									<h2 class="wp-block-heading">Catégories</h2>
 									<ul class="wp-block-categories-list">
-										<li class="cat-item"><a href="#">Airways</a> <span class="list-arrow"><i class="fa-solid fa-arrow-right"></i></span></li>
-										<li class="cat-item"><a href="#">Cargo</a> <span class="list-arrow"><i class="fa-solid fa-arrow-right"></i></span></li>
-										<li class="cat-item"><a href="#">Check</a> <span class="list-arrow"><i class="fa-solid fa-arrow-right"></i></span></li>
+										<li class="cat-item"><a href="#">Voies Aériennes</a> <span class="list-arrow"><i class="fa-solid fa-arrow-right"></i></span></li>
+										<li class="cat-item"><a href="#">Fret</a> <span class="list-arrow"><i class="fa-solid fa-arrow-right"></i></span></li>
+										<li class="cat-item"><a href="#">Vérification</a> <span class="list-arrow"><i class="fa-solid fa-arrow-right"></i></span></li>
 										<li class="cat-item"><a href="#">Commercial</a> <span class="list-arrow"><i class="fa-solid fa-arrow-right"></i></span></li>
-										<li class="cat-item"><a href="#">Packaging</a> <span class="list-arrow"><i class="fa-solid fa-arrow-right"></i></span></li>
-										<li class="cat-item"><a href="#">Track</a> <span class="list-arrow"><i class="fa-solid fa-arrow-right"></i></span></li>
+										<li class="cat-item"><a href="#">Emballage</a> <span class="list-arrow"><i class="fa-solid fa-arrow-right"></i></span></li>
+										<li class="cat-item"><a href="#">Suivi</a> <span class="list-arrow"><i class="fa-solid fa-arrow-right"></i></span></li>
 									</ul>
 								</div>
 							</section>
@@ -928,7 +941,7 @@ if ($raw_query !== '') {
 			<div class="rt-footer-grid">
 				<div>
 					<a href="index.html" class="rt-logo" style="color:#fff; font-family:'Outfit',sans-serif; font-weight:700;">Thunderboltcarriers</a>
-					<p style="margin-top:18px;">At Thunderbolt Carriers, we deliver fast, reliable, and efficient transport and logistics solutions tailored to meet the demands of modern businesses.</p>
+					<p style="margin-top:18px;">Chez Thunderbolt Carriers, nous fournissons des solutions de transport et de logistique rapides, fiables et efficaces, adaptées aux exigences des entreprises modernes.</p>
 					<div class="rt-footer-social">
 						<a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
 						<a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
@@ -937,38 +950,38 @@ if ($raw_query !== '') {
 					</div>
 				</div>
 				<div>
-					<h4>Company Links</h4>
+					<h4>Liens de l'Entreprise</h4>
 					<ul>
 						<li><a href="service.html">Services</a></li>
-						<li><a href="contact.html">Contact Us</a></li>
-						<li><a href="disclaimer.html">Disclaimer</a></li>
-						<li><a href="job-application.html">Careers</a></li>
-						<li><a href="privacy-policy.html">Privacy Policy</a></li>
-						<li><a href="contact.html">Location</a></li>
+						<li><a href="contact.php">Contactez-nous</a></li>
+						<li><a href="disclaimer.html">Avertissement</a></li>
+						<li><a href="job-application.html">Carrières</a></li>
+						<li><a href="privacy-policy.html">Politique de Confidentialité</a></li>
+						<li><a href="contact.php">Localisation</a></li>
 					</ul>
 				</div>
 				<div>
-					<h4>Company Service</h4>
+					<h4>Services de l'Entreprise</h4>
 					<ul>
-						<li><a href="service.html">What We Do</a></li>
-						<li><a href="request-freight.html">Request a Freight</a></li>
-						<li><a href="track.php">Track &amp; Trace</a></li>
-						<li><a href="air-freight.html">Air Freight</a></li>
-						<li><a href="rail-freight.html">Rail Freight</a></li>
-						<li><a href="maritime-transport.html">Maritime Transport</a></li>
+						<li><a href="service.html">Ce que Nous Faisons</a></li>
+						<li><a href="contact.php#quote-section">Demander un Fret</a></li>
+						<li><a href="track.php">Suivi du Colis</a></li>
+						<li><a href="air-freight.html">Fret Aérien</a></li>
+						<li><a href="railway-transport.html">Fret Ferroviaire</a></li>
+						<li><a href="ocean-transport.html">Transport Maritime</a></li>
 					</ul>
 				</div>
 				<div>
-					<h4>Say Hello!</h4>
+					<h4>Dites Bonjour !</h4>
 					<ul class="rt-footer-contact">
-						<li><i class="fa-solid fa-phone"></i><div><strong style="color:#fff;">Support Centre 24/7</strong><br>+1 (442) 888-6223</div></li>
-						<li><i class="fa-regular fa-envelope"></i><div><strong style="color:#fff;">Get in touch with us:</strong><br><a href="mailto:info@thunderboltcarriers.com">info@thunderboltcarriers.com</a></div></li>
-						<li><i class="fa-solid fa-location-dot"></i><div><strong style="color:#fff;">Address:</strong><br>USA, Canada, UK, Europe, Australia, Asia.</div></li>
+						<li><i class="fa-solid fa-phone"></i><div><strong style="color:#fff;">Centre d'Assistance 24/7</strong><br>+1 (442) 888-6223</div></li>
+						<li><i class="fa-regular fa-envelope"></i><div><strong style="color:#fff;">Contactez-nous :</strong><br><a href="mailto:info@thunderboltcarriers.com">info@thunderboltcarriers.com</a></div></li>
+						<li><i class="fa-solid fa-location-dot"></i><div><strong style="color:#fff;">Adresse :</strong><br>USA, Canada, Royaume-Uni, Europe, Australie, Asie.</div></li>
 					</ul>
 				</div>
 			</div>
 			<div class="rt-footer-bottom">
-				<div>© 2026 Thunderbolt Carriers. All Rights Reserved</div>
+				<div>© 2026 Thunderbolt Carriers. Tous Droits Réservés</div>
 			</div>
 		</div>
 	</footer>
@@ -1091,7 +1104,6 @@ window.addEventListener('message', function(event) {
 	if (document.readyState === 'loading'){ document.addEventListener('DOMContentLoaded', boot); } else { boot(); }
 })();
 </script>
-
 
 </body>
 </html>

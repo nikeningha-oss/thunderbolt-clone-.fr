@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en-US">
+<html lang="fr">
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>Home 06 - Thunderboltcarriers</title>
+	<title>Accueil - Thunderboltcarriers</title>
 	<link rel="icon" href="https://thunderboltcarriers.com/wp-content/uploads/2026/08/cropped-Designer-32x32.png" sizes="32x32">
 
 	<!-- =========================================================
@@ -180,7 +180,7 @@
 	}
 
 	/* =========================================================
-	   Fixed header, Google Translate, Footer
+	   Fixed header, Footer
 	   ========================================================= */
 	.site-header{
 		position:fixed !important; top:0; left:0; width:100%; z-index:999;
@@ -294,20 +294,7 @@
 		margin: 0;
 	}
 
-	#google_translate_element{ display:inline-block; margin-left:20px; }
-	@media (max-width:1024px){ #google_translate_element{ display:none !important; } }
-	@media (min-width:1025px){
-		.goog-te-gadget-simple{ background:transparent !important; border:1px solid rgba(255,255,255,.4) !important;
-			padding:8px 15px !important; border-radius:30px !important;
-			display:inline-flex !important; align-items:center !important; justify-content:center !important; }
-		.goog-te-gadget-simple span,
-		.goog-te-gadget-simple a,
-		.goog-te-gadget-simple div{ color:#fff !important; font-family:'DM Sans',sans-serif !important; font-size:14px !important; }
-		.goog-te-gadget-icon{ display:none !important; }
-		.goog-te-menu-frame{ box-shadow:0 4px 15px rgba(0,0,0,.2) !important; border-radius:8px !important; }
-	}
 	body{ top:0 !important; }
-	.skiptranslate iframe{ display:none !important; }
 
 	/* ========= Footer ========= */
 	.rt-footer{ background:#0a0a0a !important; color:#aaa !important; padding:80px 0 0; }
@@ -470,7 +457,7 @@
 	/* The yellow line under the numbers */
 	.tb-counter-line {
 		pointer-events:none;
-		transform: translateX(-50%) scaleX(0) !important; /* Hidden default */
+		transform: translateX(-50%) scaleX(0) !important;
 		transition: transform .35s ease !important;
 	}
 
@@ -500,43 +487,40 @@
 					<nav class="kariez-navigation pl-15 pr-15 justify-content-center" role="navigation">
 						<div class="menu-main-menu-container">
 							<ul class="kariez-navbar">
-								<li class="menu-item menu-item-home current-menu-item"><a href="index.html">Home</a></li>
+								<li class="menu-item menu-item-home current-menu-item"><a href="index.html">Accueil</a></li>
 								<li class="menu-item menu-item-has-children dropdown">
 									<a href="service.html" class="dropdown-toggle">Services
 										<b class="caret"><svg width="9" height="5" viewBox="0 0 9 5" fill="none"><path d="M0.75 0.625L4.5 4.375L8.25 0.625" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg></b>
 									</a>
 									<ul class="dropdown-menu depth_0">
-										<li><a href="service.html">All Services</a></li>
-										<li><a href="air-freight.html">Air Freight</a></li>
-										<li><a href="road-transport.html">Road Transport</a></li>
-										<li><a href="ocean-transport.html">Ocean Transport</a></li>
-										<li><a href="railway-transport.html">Railway Transport</a></li>
-										<li><a href="warehousing.html">Warehousing</a></li>
+										<li><a href="service.html">Tous les Services</a></li>
+										<li><a href="air-freight.html">Fret Aérien</a></li>
+										<li><a href="road-transport.html">Transport Routier</a></li>
+										<li><a href="ocean-transport.html">Transport Maritime</a></li>
+										<li><a href="railway-transport.html">Transport Ferroviaire</a></li>
+										<li><a href="warehousing.html">Entreposage</a></li>
 										<li><a href="distribution.html">Distribution</a></li>
 									</ul>
 								</li>
-								<li class="menu-item"><a href="about.php">About Us</a></li>
-								<li class="menu-item"><a href="track.php">Track Consignment</a></li>
+								<li class="menu-item"><a href="about.php">À Propos</a></li>
+								<li class="menu-item"><a href="track.php">Suivre un Colis</a></li>
 								<li class="menu-item"><a href="contact.php">Contact</a></li>
 							</ul>
 						</div>
 					</nav>
 					<div class="menu-icon-wrapper ml-auto">
 						<ul class="menu-icon-action">
-							<li style="display:flex; align-items:center;">
-								<div id="google_translate_element"></div>
-							</li>
 							<!-- Font Awesome mobile hamburger menu -->
 							<li class="ham-burger mobile-hamburg">
-								<button type="button" class="menu-bar trigger-off-canvas" aria-label="hamburger menu">
+								<button type="button" class="menu-bar trigger-off-canvas" aria-label="menu hamburger">
 									<i class="fa-solid fa-bars"></i>
 								</button>
 							</li>
 							<li class="rt-phone-2">
-								<a class="phone-box" href="tel:+14428886223" aria-label="phone number">
+								<a class="phone-box" href="tel:+14428886223" aria-label="numéro de téléphone">
 									<div class="phone-icon"><i class="fa-solid fa-phone"></i></div>
 									<div class="content">
-										<span class="phone-label">Have Any Questions?</span>
+										<span class="phone-label">Des Questions ?</span>
 										<span class="phone-number">+1 (442) 888-6223</span>
 									</div>
 								</a>
@@ -555,37 +539,37 @@
 			<a class="trigger-icon trigger-off-canvas" href="#">×</a>
 		</div>
 		<div class="offcanvas-about offcanvas-address">
-			<label>About Us</label>
-			<p>At Thunderbolt Carriers, we deliver fast, reliable, and efficient transport and logistics solutions tailored to meet the demands of modern businesses.</p>
+			<label>À Propos</label>
+			<p>Chez Thunderbolt Carriers, nous fournissons des solutions de transport et de logistique rapides, fiables et efficaces, adaptées aux exigences des entreprises modernes.</p>
 		</div>
 		<nav class="offcanvas-navigation" role="navigation">
 			<div class="menu-main-menu-container">
 				<ul id="menu-main-menu-1" class="menu">
-					<li class="menu-item menu-item-home"><a href="index.html">Home</a></li>
+					<li class="menu-item menu-item-home"><a href="index.html">Accueil</a></li>
 					<li class="menu-item menu-item-has-children dropdown">
 						<a href="service.html" class="dropdown-toggle">Services
 							<b class="caret"><svg width="9" height="5" viewBox="0 0 9 5" fill="none"><path d="M0.75 0.625L4.5 4.375L8.25 0.625" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg></b>
 						</a>
 						<ul class="dropdown-menu depth_0">
-							<li><a href="service.html">All Services</a></li>
-							<li><a href="air-freight.html">Air Freight</a></li>
-							<li><a href="road-transport.html">Road Transport</a></li>
-							<li><a href="ocean-transport.html">Ocean Transport</a></li>
-							<li><a href="railway-transport.html">Railway Transport</a></li>
-							<li><a href="warehousing.html">Warehousing</a></li>
+							<li><a href="service.html">Tous les Services</a></li>
+							<li><a href="air-freight.html">Fret Aérien</a></li>
+							<li><a href="road-transport.html">Transport Routier</a></li>
+							<li><a href="ocean-transport.html">Transport Maritime</a></li>
+							<li><a href="railway-transport.html">Transport Ferroviaire</a></li>
+							<li><a href="warehousing.html">Entreposage</a></li>
 							<li><a href="distribution.html">Distribution</a></li>
 						</ul>
 					</li>
-					<li class="menu-item"><a href="about.php">About Us</a></li>
-					<li class="menu-item"><a href="track.<?php ?>">Track Consignment</a></li>
+					<li class="menu-item"><a href="about.php">À Propos</a></li>
+					<li class="menu-item"><a href="track.php">Suivre un Colis</a></li>
 					<li class="menu-item"><a href="contact.php">Contact</a></li>
 				</ul>
 			</div>
 		</nav>
 		<div class="offcanvas-address">
-			<label>Contact Info</label>
+			<label>Coordonnées</label>
 			<ul class="offcanvas-info">
-				<li><i class="fa-solid fa-location-dot"></i> USA, UK, Canada, Europe, Australia, Asia.</li>
+				<li><i class="fa-solid fa-location-dot"></i> USA, Royaume-Uni, Canada, Europe, Australie, Asie.</li>
 				<li><i class="fa-solid fa-phone"></i><a href="tel:+16788563229">+1 (678) 856-3229</a></li>
 				<li><i class="fa-regular fa-envelope"></i><a href="mailto:info@thunderboltcarriers.com">info@thunderboltcarriers.com</a></li>
 				<li><i class="fa-regular fa-clock"></i> 24/7</li>
@@ -621,11 +605,11 @@
 														Thunderbolt Carriers.
 													</div>
 													<h1 class="slider-title" style="color: #fff; font-size: 60px; line-height: 70px; margin-bottom: 30px; font-weight: 100;">
-														Moving Your Products Across All Borders
+														Transportez Vos Produits au-delà de Toutes les Frontières
 													</h1>
 													<div class="slider-btn-area rt-button">
-														<a class="btn button-1" href="about.html" style="display: inline-flex; align-items: center; gap: 15px; background: #F9F9F9; color: #000; padding: 10px 10px 10px 30px; height: 60px; border-radius: 30px; text-decoration: none; font-weight: 600; font-size: 15px;">
-															<span class="button-text">Who We Are</span>
+														<a class="btn button-1" href="about.php" style="display: inline-flex; align-items: center; gap: 15px; background: #F9F9F9; color: #000; padding: 10px 10px 10px 30px; height: 60px; border-radius: 30px; text-decoration: none; font-weight: 600; font-size: 15px;">
+															<span class="button-text">Qui Sommes-Nous</span>
 															<span class="btn-round-shape" style="width: 45px; height: 45px; background: var(--rt-primary-color); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #000;">
 																<i class="fa-solid fa-arrow-right"></i>
 															</span>
@@ -647,11 +631,11 @@
 														Thunderbolt Carriers.
 													</div>
 													<h1 class="slider-title" style="color: #fff; font-size: 60px; line-height: 70px; margin-bottom: 30px; font-weight: 100;">
-														Moving Your Products Across All Borders
+														Transportez Vos Produits au-delà de Toutes les Frontières
 													</h1>
 													<div class="slider-btn-area rt-button">
 														<a class="btn button-1" href="service.html" style="display: inline-flex; align-items: center; gap: 15px; background: #F9F9F9; color: #000; padding: 10px 10px 10px 30px; height: 60px; border-radius: 30px; text-decoration: none; font-weight: 600; font-size: 15px;">
-															<span class="button-text">Who We Are</span>
+															<span class="button-text">Qui Sommes-Nous</span>
 															<span class="btn-round-shape" style="width: 45px; height: 45px; background: var(--rt-primary-color); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #000;">
 																<i class="fa-solid fa-arrow-right"></i>
 															</span>
@@ -673,11 +657,11 @@
 														Thunderbolt Carriers.
 													</div>
 													<h1 class="slider-title" style="color: #fff; font-size: 60px; line-height: 70px; margin-bottom: 30px; font-weight: 100;">
-														Moving Your Products Across All Borders
+														Transportez Vos Produits au-delà de Toutes les Frontières
 													</h1>
 													<div class="slider-btn-area rt-button">
 														<a class="btn button-1" href="service.html" style="display: inline-flex; align-items: center; gap: 15px; background: #F9F9F9; color: #000; padding: 10px 10px 10px 30px; height: 60px; border-radius: 30px; text-decoration: none; font-weight: 600; font-size: 15px;">
-															<span class="button-text">Who We Are</span>
+															<span class="button-text">Qui Sommes-Nous</span>
 															<span class="btn-round-shape" style="width: 45px; height: 45px; background: var(--rt-primary-color); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #000;">
 																<i class="fa-solid fa-arrow-right"></i>
 															</span>
@@ -713,14 +697,14 @@
 														<div class="content-wrap">
 															<div class="slider-content">
 																<div class="sub-title" style="color: var(--rt-primary-color); font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 15px;">
-																	kariez Logistics & Transport Co.
+																	Thunderbolt Carriers Logistique & Transport
 																</div>
 																<h1 class="slider-title" style="color: #fff; font-size: 40px; line-height: 50px; margin-bottom: 30px; font-weight: 100;">
-																	Moving Your Products Across All Borders
+																	Transportez Vos Produits au-delà de Toutes les Frontières
 																</h1>
 																<div class="slider-btn-area rt-button">
-																	<a class="btn button-1" href="#" style="display: inline-flex; align-items: center; gap: 15px; background: #F9F9F9; color: #000; padding: 8px 8px 8px 24px; border-radius: 30px; text-decoration: none; font-weight: 600; font-size: 14px; height: 55px;">
-																		<span class="button-text">Who We Are</span>
+																	<a class="btn button-1" href="about.php" style="display: inline-flex; align-items: center; gap: 15px; background: #F9F9F9; color: #000; padding: 8px 8px 8px 24px; border-radius: 30px; text-decoration: none; font-weight: 600; font-size: 14px; height: 55px;">
+																		<span class="button-text">Qui Sommes-Nous</span>
 																		<span class="btn-round-shape" style="width: 40px; height: 40px; background: var(--rt-primary-color); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #000;">
 																			<i class="fa-solid fa-arrow-right"></i>
 																		</span>
@@ -738,14 +722,14 @@
 														<div class="content-wrap">
 															<div class="slider-content">
 																<div class="sub-title" style="color: var(--rt-primary-color); font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 15px;">
-																	kariez Logistics & Transport Co.
+																	Thunderbolt Carriers Logistique & Transport
 																</div>
 																<h1 class="slider-title" style="color: #fff; font-size: 40px; line-height: 50px; margin-bottom: 30px; font-weight: 100;">
-																	Moving Your Products Across All Borders
+																	Transportez Vos Produits au-delà de Toutes les Frontières
 																</h1>
 																<div class="slider-btn-area rt-button">
-																	<a class="btn button-1" href="#" style="display: inline-flex; align-items: center; gap: 15px; background: #F9F9F9; color: #000; padding: 8px 8px 8px 24px; border-radius: 30px; text-decoration: none; font-weight: 600; font-size: 14px; height: 55px;">
-																		<span class="button-text">Who We Are</span>
+																	<a class="btn button-1" href="about.php" style="display: inline-flex; align-items: center; gap: 15px; background: #F9F9F9; color: #000; padding: 8px 8px 8px 24px; border-radius: 30px; text-decoration: none; font-weight: 600; font-size: 14px; height: 55px;">
+																		<span class="button-text">Qui Sommes-Nous</span>
 																		<span class="btn-round-shape" style="width: 40px; height: 40px; background: var(--rt-primary-color); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #000;">
 																			<i class="fa-solid fa-arrow-right"></i>
 																		</span>
@@ -763,14 +747,14 @@
 														<div class="content-wrap">
 															<div class="slider-content">
 																<div class="sub-title" style="color: var(--rt-primary-color); font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 15px;">
-																	kariez Logistics & Transport Co.
+																	Thunderbolt Carriers Logistique & Transport
 																</div>
 																<h1 class="slider-title" style="color: #fff; font-size: 40px; line-height: 50px; margin-bottom: 30px; font-weight: 100;">
-																	Moving Your Products Across All Borders
+																	Transportez Vos Produits au-delà de Toutes les Frontières
 																</h1>
 																<div class="slider-btn-area rt-button">
-																	<a class="btn button-1" href="#" style="display: inline-flex; align-items: center; gap: 15px; background: #F9F9F9; color: #000; padding: 8px 8px 8px 24px; border-radius: 30px; text-decoration: none; font-weight: 600; font-size: 14px; height: 55px;">
-																		<span class="button-text">Who We Are</span>
+																	<a class="btn button-1" href="about.php" style="display: inline-flex; align-items: center; gap: 15px; background: #F9F9F9; color: #000; padding: 8px 8px 8px 24px; border-radius: 30px; text-decoration: none; font-weight: 600; font-size: 14px; height: 55px;">
+																		<span class="button-text">Qui Sommes-Nous</span>
 																		<span class="btn-round-shape" style="width: 40px; height: 40px; background: var(--rt-primary-color); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #000;">
 																			<i class="fa-solid fa-arrow-right"></i>
 																		</span>
@@ -797,21 +781,21 @@
 					<div class="row" style="display: flex; align-items: center; flex-wrap: wrap;">
 						<div class="col-lg-6 d-none d-lg-block" style="flex: 0 0 50%; max-width: 50%;">
 							<div style="border-radius: 10px; overflow: hidden;">
-								<img src="https://thunderboltcarriers.com/wp-content/uploads/2025/03/about-12.jpg" style="width: 100%; height: auto; display: block;" alt="About Us">
+								<img src="https://thunderboltcarriers.com/wp-content/uploads/2025/03/about-12.jpg" style="width: 100%; height: auto; display: block;" alt="À Propos">
 							</div>
 						</div>
 						<div class="col-lg-6 col-12" style="flex: 0 0 50%; max-width: 50%; padding-left: 40px;">
 							<div>
 								<div style="color: var(--rt-primary-color); font-size: 14px; font-weight: 700; text-transform: capitalize; margin-bottom: 15px; display: flex; align-items: center; gap: 8px;">
-									<span style="width: 6px; height: 6px; background: var(--rt-primary-color); border-radius: 50%;"></span> About Us
+									<span style="width: 6px; height: 6px; background: var(--rt-primary-color); border-radius: 50%;"></span> À Propos
 								</div>
-								<h2 style="font-size: 40px; line-height: 1.2; margin-bottom: 20px; color: #000; font-weight: 100;">We Have a Wide Range of Solutions for Business</h2>
-								<p style="margin-bottom: 30px; color: #484848; font-size: 16px; line-height: 1.7;">At Thunderbolt Carriers, we deliver fast, reliable, and efficient transport and logistics solutions tailored to meet the demands of modern businesses. With a commitment to safety, punctuality, and exceptional customer service, we ensure every shipment reaches its destination on time and in perfect condition.</p>
+								<h2 style="font-size: 40px; line-height: 1.2; margin-bottom: 20px; color: #000; font-weight: 100;">Nous Proposons une Large Gamme de Solutions pour les Entreprises</h2>
+								<p style="margin-bottom: 30px; color: #484848; font-size: 16px; line-height: 1.7;">Chez Thunderbolt Carriers, nous fournissons des solutions de transport et de logistique rapides, fiables et efficaces, adaptées aux exigences des entreprises modernes. Avec un engagement envers la sécurité, la ponctualité et un service client exceptionnel, nous veillons à ce que chaque envoi atteigne sa destination à temps et en parfait état.</p>
 								<ul style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; padding: 0; list-style: none;">
-									<li style="display: flex; align-items: center; font-size: 16px; font-weight: 500;"><span style="background: var(--rt-primary-color); color: #000; border-radius: 50%; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; margin-right: 10px; font-size: 10px;"><i class="fa-solid fa-plus"></i></span> Intermodal Shipping</li>
-									<li style="display: flex; align-items: center; font-size: 16px; font-weight: 500;"><span style="background: var(--rt-primary-color); color: #000; border-radius: 50%; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; margin-right: 10px; font-size: 10px;"><i class="fa-solid fa-plus"></i></span> Container Freight</li>
-									<li style="display: flex; align-items: center; font-size: 16px; font-weight: 500;"><span style="background: var(--rt-primary-color); color: #000; border-radius: 50%; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; margin-right: 10px; font-size: 10px;"><i class="fa-solid fa-plus"></i></span> Freeze product Shipping</li>
-									<li style="display: flex; align-items: center; font-size: 16px; font-weight: 500;"><span style="background: var(--rt-primary-color); color: #000; border-radius: 50%; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; margin-right: 10px; font-size: 10px;"><i class="fa-solid fa-plus"></i></span> Hot Shot Trucking</li>
+									<li style="display: flex; align-items: center; font-size: 16px; font-weight: 500;"><span style="background: var(--rt-primary-color); color: #000; border-radius: 50%; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; margin-right: 10px; font-size: 10px;"><i class="fa-solid fa-plus"></i></span> Transport Intermodal</li>
+									<li style="display: flex; align-items: center; font-size: 16px; font-weight: 500;"><span style="background: var(--rt-primary-color); color: #000; border-radius: 50%; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; margin-right: 10px; font-size: 10px;"><i class="fa-solid fa-plus"></i></span> Fret Conteneurisé</li>
+									<li style="display: flex; align-items: center; font-size: 16px; font-weight: 500;"><span style="background: var(--rt-primary-color); color: #000; border-radius: 50%; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; margin-right: 10px; font-size: 10px;"><i class="fa-solid fa-plus"></i></span> Transport de Produits Congelés</li>
+									<li style="display: flex; align-items: center; font-size: 16px; font-weight: 500;"><span style="background: var(--rt-primary-color); color: #000; border-radius: 50%; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; margin-right: 10px; font-size: 10px;"><i class="fa-solid fa-plus"></i></span> Transport Express par Camion</li>
 								</ul>
 							</div>
 						</div>
@@ -830,7 +814,7 @@
 										<div class="rt-counter-box wow fadeIn">
 											<div class="counter-wrap">
 												<div class="counter-number"><span class="counter" data-num="32">32</span><span class="counter-unit">K+</span></div>
-												<p class="counter-label">Clients Worldwide</p>
+												<p class="counter-label">Clients dans le Monde</p>
 											</div>
 										</div>
 									</div>
@@ -844,7 +828,7 @@
 										<div class="rt-counter-box wow fadeIn">
 											<div class="counter-wrap">
 												<div class="counter-number"><span class="counter" data-num="154">154</span><span class="counter-unit">+</span></div>
-												<p class="counter-label">Countries covered</p>
+												<p class="counter-label">Pays Couverts</p>
 											</div>
 										</div>
 									</div>
@@ -858,7 +842,7 @@
 										<div class="rt-counter-box wow fadeIn">
 											<div class="counter-wrap">
 												<div class="counter-number"><span class="counter" data-num="8845">8845</span></div>
-												<p class="counter-label">Delivered packages</p>
+												<p class="counter-label">Colis Livrés</p>
 											</div>
 										</div>
 									</div>
@@ -899,34 +883,34 @@
 					<div class="service-items rt-creative-services-container" style="position: relative; z-index: 2; display: flex; height: 100%; width: 100%;">
 						<!-- Item 1 -->
 						<div class="service-item mobile-service-card item-active" data-tab="bg-1" style="flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; padding: 40px 30px; border-right: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.6); transition: background 0.4s ease; cursor: pointer;">
-							<img src="https://www.radiustheme.com/demo/wordpress/themes/kariez/wp-content/uploads/2025/03/service-big-5-scaled.jpg" class="d-lg-none" alt="Boxes Transportation">
+							<img src="https://www.radiustheme.com/demo/wordpress/themes/kariez/wp-content/uploads/2025/03/service-big-5-scaled.jpg" class="d-lg-none" alt="Transport de Cartons">
 							<div class="info-content-holder" style="width: 100%; transform: translateY(0); transition: transform 0.4s ease;">
-								<h3 style="color: #fff; font-size: 24px; font-weight: 600; margin-bottom: 15px; line-height: 1.2;">Boxes Transportation</h3>
-								<a href="#" style="display: inline-flex; align-items: center; gap: 8px; color: #fff; text-decoration: none; font-size: 14px; opacity: 0; transition: opacity 0.3s;">View More <i class="fa-solid fa-arrow-right"></i></a>
+								<h3 style="color: #fff; font-size: 24px; font-weight: 600; margin-bottom: 15px; line-height: 1.2;">Transport de Cartons</h3>
+								<a href="#" style="display: inline-flex; align-items: center; gap: 8px; color: #fff; text-decoration: none; font-size: 14px; opacity: 0; transition: opacity 0.3s;">Voir Plus <i class="fa-solid fa-arrow-right"></i></a>
 							</div>
 						</div>
 						<!-- Item 2 -->
 						<div class="service-item mobile-service-card" data-tab="bg-2" style="flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; padding: 40px 30px; border-right: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.6); transition: background 0.4s ease; cursor: pointer;">
-							<img src="https://www.radiustheme.com/demo/wordpress/themes/kariez/wp-content/uploads/2025/03/service-big-6-scaled.jpg" class="d-lg-none" alt="Furniture Transportation">
+							<img src="https://www.radiustheme.com/demo/wordpress/themes/kariez/wp-content/uploads/2025/03/service-big-6-scaled.jpg" class="d-lg-none" alt="Transport de Meubles">
 							<div class="info-content-holder" style="width: 100%; transform: translateY(20px); transition: transform 0.4s ease;">
-								<h3 style="color: #fff; font-size: 24px; font-weight: 600; margin-bottom: 15px; line-height: 1.2;">Furniture Transportation</h3>
-								<a href="#" style="display: inline-flex; align-items: center; gap: 8px; color: #fff; text-decoration: none; font-size: 14px; opacity: 0; transition: opacity 0.3s;">View More <i class="fa-solid fa-arrow-right"></i></a>
+								<h3 style="color: #fff; font-size: 24px; font-weight: 600; margin-bottom: 15px; line-height: 1.2;">Transport de Meubles</h3>
+								<a href="#" style="display: inline-flex; align-items: center; gap: 8px; color: #fff; text-decoration: none; font-size: 14px; opacity: 0; transition: opacity 0.3s;">Voir Plus <i class="fa-solid fa-arrow-right"></i></a>
 							</div>
 						</div>
 						<!-- Item 3 -->
 						<div class="service-item mobile-service-card" data-tab="bg-3" style="flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; padding: 40px 30px; border-right: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.6); transition: background 0.4s ease; cursor: pointer;">
-							<img src="https://www.radiustheme.com/demo/wordpress/themes/kariez/wp-content/uploads/2025/03/service-big-7-scaled.jpg" class="d-lg-none" alt="Inland Transportation">
+							<img src="https://www.radiustheme.com/demo/wordpress/themes/kariez/wp-content/uploads/2025/03/service-big-7-scaled.jpg" class="d-lg-none" alt="Transport Terrestre">
 							<div class="info-content-holder" style="width: 100%; transform: translateY(20px); transition: transform 0.4s ease;">
-								<h3 style="color: #fff; font-size: 24px; font-weight: 600; margin-bottom: 15px; line-height: 1.2;">Inland Transportation</h3>
-								<a href="#" style="display: inline-flex; align-items: center; gap: 8px; color: #fff; text-decoration: none; font-size: 14px; opacity: 0; transition: opacity 0.3s;">View More <i class="fa-solid fa-arrow-right"></i></a>
+								<h3 style="color: #fff; font-size: 24px; font-weight: 600; margin-bottom: 15px; line-height: 1.2;">Transport Terrestre</h3>
+								<a href="#" style="display: inline-flex; align-items: center; gap: 8px; color: #fff; text-decoration: none; font-size: 14px; opacity: 0; transition: opacity 0.3s;">Voir Plus <i class="fa-solid fa-arrow-right"></i></a>
 							</div>
 						</div>
 						<!-- Item 4 -->
 						<div class="service-item mobile-service-card" data-tab="bg-4" style="flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; padding: 40px 30px; background: rgba(0,0,0,0.6); transition: background 0.4s ease; cursor: pointer;">
-							<img src="https://www.radiustheme.com/demo/wordpress/themes/kariez/wp-content/uploads/2025/03/service-big-8-scaled.jpg" class="d-lg-none" alt="Cargo Transportation">
+							<img src="https://www.radiustheme.com/demo/wordpress/themes/kariez/wp-content/uploads/2025/03/service-big-8-scaled.jpg" class="d-lg-none" alt="Transport de Fret">
 							<div class="info-content-holder" style="width: 100%; transform: translateY(20px); transition: transform 0.4s ease;">
-								<h3 style="color: #fff; font-size: 24px; font-weight: 600; margin-bottom: 15px; line-height: 1.2;">Cargo Transportation</h3>
-								<a href="#" style="display: inline-flex; align-items: center; gap: 8px; color: #fff; text-decoration: none; font-size: 14px; opacity: 0; transition: opacity 0.3s;">View More <i class="fa-solid fa-arrow-right"></i></a>
+								<h3 style="color: #fff; font-size: 24px; font-weight: 600; margin-bottom: 15px; line-height: 1.2;">Transport de Fret</h3>
+								<a href="#" style="display: inline-flex; align-items: center; gap: 8px; color: #fff; text-decoration: none; font-size: 14px; opacity: 0; transition: opacity 0.3s;">Voir Plus <i class="fa-solid fa-arrow-right"></i></a>
 							</div>
 						</div>
 					</div>
@@ -940,20 +924,20 @@
 						<div class="rt-marquee-slider">
 							<div class="rt-marquee marquee-left">
 								<div class="rt-marquee-item">
-									<h3 class="entry-title"><a href="#">Real-time Tracking</a><span class="icon-holder spin"></span></h3>
-									<h3 class="entry-title"><a href="#">Transparent Pricing</a><span class="icon-holder spin"></span></h3>
-									<h3 class="entry-title"><a href="#">Warehouse</a><span class="icon-holder spin"></span></h3>
-									<h3 class="entry-title"><a href="#">Moving &amp; Relocation</a><span class="icon-holder spin"></span></h3>
-									<h3 class="entry-title"><a href="#">Delivery Services</a><span class="icon-holder spin"></span></h3>
-									<h3 class="entry-title"><a href="#">Global Logistics</a><span class="icon-holder spin"></span></h3>
+									<h3 class="entry-title"><a href="#">Suivi en Temps Réel</a><span class="icon-holder spin"></span></h3>
+									<h3 class="entry-title"><a href="#">Tarification Transparente</a><span class="icon-holder spin"></span></h3>
+									<h3 class="entry-title"><a href="#">Entrepôt</a><span class="icon-holder spin"></span></h3>
+									<h3 class="entry-title"><a href="#">Déménagement &amp; Relocalisation</a><span class="icon-holder spin"></span></h3>
+									<h3 class="entry-title"><a href="#">Services de Livraison</a><span class="icon-holder spin"></span></h3>
+									<h3 class="entry-title"><a href="#">Logistique Mondiale</a><span class="icon-holder spin"></span></h3>
 								</div>
 								<div class="rt-marquee-item">
-									<h3 class="entry-title"><a href="#">Real-time Tracking</a><span class="icon-holder spin"></span></h3>
-									<h3 class="entry-title"><a href="#">Transparent Pricing</a><span class="icon-holder spin"></span></h3>
-									<h3 class="entry-title"><a href="#">Warehouse</a><span class="icon-holder spin"></span></h3>
-									<h3 class="entry-title"><a href="#">Moving &amp; Relocation</a><span class="icon-holder spin"></span></h3>
-									<h3 class="entry-title"><a href="#">Delivery Services</a><span class="icon-holder spin"></span></h3>
-									<h3 class="entry-title"><a href="#">Global Logistics</a><span class="icon-holder spin"></span></h3>
+									<h3 class="entry-title"><a href="#">Suivi en Temps Réel</a><span class="icon-holder spin"></span></h3>
+									<h3 class="entry-title"><a href="#">Tarification Transparente</a><span class="icon-holder spin"></span></h3>
+									<h3 class="entry-title"><a href="#">Entrepôt</a><span class="icon-holder spin"></span></h3>
+									<h3 class="entry-title"><a href="#">Déménagement &amp; Relocalisation</a><span class="icon-holder spin"></span></h3>
+									<h3 class="entry-title"><a href="#">Services de Livraison</a><span class="icon-holder spin"></span></h3>
+									<h3 class="entry-title"><a href="#">Logistique Mondiale</a><span class="icon-holder spin"></span></h3>
 								</div>
 							</div>
 						</div>
@@ -967,20 +951,20 @@
 			<!-- ================= WHY CHOOSE US ================= -->
 			<div class="elementor-element elementor-element-aa5a330 rt-service-wrap-1 e-flex e-con-boxed e-con e-parent section-why" style="padding: 120px 0; position: relative; overflow: hidden;">
 				<div class="e-con-inner" style="max-width: 1320px; margin: 0 auto; padding: 0 20px; position: relative; z-index: 1;">
-					<img class="d-none d-lg-block" src="https://thunderboltcarriers.com/wp-content/uploads/2025/02/service-1.png" alt="Truck" style="position: absolute; right: -5%; top: 50%; transform: translateY(-50%); width: 60%; max-width: 1100px; height: auto; z-index: 0; pointer-events: none;">
+					<img class="d-none d-lg-block" src="https://thunderboltcarriers.com/wp-content/uploads/2025/02/service-1.png" alt="Camion" style="position: absolute; right: -5%; top: 50%; transform: translateY(-50%); width: 60%; max-width: 1100px; height: auto; z-index: 0; pointer-events: none;">
 					
 					<div class="row" style="display: flex; align-items: center; flex-wrap: wrap;">
 						<div class="col-lg-6 col-12" style="flex: 0 0 50%; max-width: 50%; position: relative; z-index: 2; padding-right: 40px;">
 							<div style="color: var(--rt-primary-color); font-size: 14px; font-weight: 700; text-transform: capitalize; margin-bottom: 15px; display: flex; align-items: center; gap: 8px;">
-								<span style="width: 6px; height: 6px; background: var(--rt-primary-color); border-radius: 50%;"></span> why choose us
+								<span style="width: 6px; height: 6px; background: var(--rt-primary-color); border-radius: 50%;"></span> pourquoi nous choisir
 							</div>
-							<h2 style="font-size: 40px; line-height: 1.2; margin-bottom: 20px; color: #000; font-weight: 100;">Trusted Experience Since 1992, Delivering Reliable</h2>
-							<p style="margin-bottom: 40px; color: #484848; font-size: 16px; line-height: 1.7;">Whether it's local distribution, regional freight, or nationwide logistics, Thunderbolt Carriers is your trusted partner for seamless transportation and supply chain support. Driving success through dependable logistics—that's the Thunderbolt difference.</p>
+							<h2 style="font-size: 40px; line-height: 1.2; margin-bottom: 20px; color: #000; font-weight: 100;">Une Expérience de Confiance Depuis 1992, une Livraison Fiable</h2>
+							<p style="margin-bottom: 40px; color: #484848; font-size: 16px; line-height: 1.7;">Qu'il s'agisse de distribution locale, de fret régional ou de logistique nationale, Thunderbolt Carriers est votre partenaire de confiance pour un transport fluide et un soutien complet de votre chaîne d'approvisionnement. Faire la différence par une logistique fiable, c'est ce qui distingue Thunderbolt.</p>
 							
 							<div class="custom-progress-wrapper">
 								<div style="margin-bottom: 25px;">
 									<div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
-										<h3 style="font-size: 18px; font-weight: 600; margin: 0;">Intermodal Shipping</h3>
+										<h3 style="font-size: 18px; font-weight: 600; margin: 0;">Transport Intermodal</h3>
 										<span class="custom-digit" style="font-size: 14px; font-weight: 500;">89%</span>
 									</div>
 									<div style="background: #eee; height: 10px; border-radius: 0; position: relative; width: 100%;">
@@ -989,7 +973,7 @@
 								</div>
 								<div style="margin-bottom: 25px;">
 									<div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
-										<h3 style="font-size: 18px; font-weight: 600; margin: 0;">Warehousing</h3>
+										<h3 style="font-size: 18px; font-weight: 600; margin: 0;">Entreposage</h3>
 										<span class="custom-digit" style="font-size: 14px; font-weight: 500;">94%</span>
 									</div>
 									<div style="background: #eee; height: 10px; border-radius: 0; position: relative; width: 100%;">
@@ -998,7 +982,7 @@
 								</div>
 								<div style="margin-bottom: 25px;">
 									<div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
-										<h3 style="font-size: 18px; font-weight: 600; margin: 0;">Intermodal Shipping</h3>
+										<h3 style="font-size: 18px; font-weight: 600; margin: 0;">Transport Intermodal</h3>
 										<span class="custom-digit" style="font-size: 14px; font-weight: 500;">97%</span>
 									</div>
 									<div style="background: #eee; height: 10px; border-radius: 0; position: relative; width: 100%;">
@@ -1019,8 +1003,8 @@
 							<div class="elementor-widget-container">
 								<div class="section-title-wrapper section-title-wrapper-layout-5">
 									<div class="title-inner-wrapper">
-										<div class="top-sub-title-wrap"><div class="top-sub-title has-animation default"><span class="double-round-subtitle-shape"></span> our work process</div></div>
-										<div><h2 class="main-title">We always follow the best ways of logistics</h2></div>
+										<div class="top-sub-title-wrap"><div class="top-sub-title has-animation default"><span class="double-round-subtitle-shape"></span> notre processus de travail</div></div>
+										<div><h2 class="main-title">Nous Suivons Toujours les Meilleures Pratiques Logistiques</h2></div>
 									</div>
 								</div>
 							</div>
@@ -1034,19 +1018,19 @@
 										<div class="col-xl-4 col-lg-4 col-md-4 col-sm-6 col-xs-12">
 											<div class="process-item odd center wow fadeIn">
 												<div class="process-info-img"><img width="360" height="360" src="https://thunderboltcarriers.com/wp-content/uploads/2025/02/process-1.jpg" alt=""></div>
-												<div class="process-content"><h3 class="rt-title"><a class="title-link" href="#">Step 1: Receive Package</a></h3><div class="rt-content"></div><div class="rt-number">01</div></div>
+												<div class="process-content"><h3 class="rt-title"><a class="title-link" href="#">Étape 1 : Réception du Colis</a></h3><div class="rt-content"></div><div class="rt-number">01</div></div>
 											</div>
 										</div>
 										<div class="col-xl-4 col-lg-4 col-md-4 col-sm-6 col-xs-12">
 											<div class="process-item even center wow fadeIn">
 												<div class="process-info-img"><img width="360" height="360" src="https://thunderboltcarriers.com/wp-content/uploads/2025/02/process-2.jpg" alt=""></div>
-												<div class="process-content"><h3 class="rt-title"><a class="title-link" href="#">Step 2: Transport Packages</a></h3><div class="rt-content"></div><div class="rt-number">02</div></div>
+												<div class="process-content"><h3 class="rt-title"><a class="title-link" href="#">Étape 2 : Transport des Colis</a></h3><div class="rt-content"></div><div class="rt-number">02</div></div>
 											</div>
 										</div>
 										<div class="col-xl-4 col-lg-4 col-md-4 col-sm-6 col-xs-12">
 											<div class="process-item odd center wow fadeIn">
 												<div class="process-info-img"><img width="360" height="360" src="https://thunderboltcarriers.com/wp-content/uploads/2025/02/process-3.jpg" alt=""></div>
-												<div class="process-content"><h3 class="rt-title"><a class="title-link" href="#">Step 3: Deliver Packages</a></h3><div class="rt-content"></div><div class="rt-number">03</div></div>
+												<div class="process-content"><h3 class="rt-title"><a class="title-link" href="#">Étape 3 : Livraison des Colis</a></h3><div class="rt-content"></div><div class="rt-number">03</div></div>
 											</div>
 										</div>
 									</div>
@@ -1068,7 +1052,7 @@
 						<i class="fa-solid fa-star" style="color: #FFCC00; font-size: 18px;"></i>
 					</div>
 					<p style="color: #ffffff; font-size: 22px; line-height: 1.6; font-weight: 300; margin: 0 0 60px 0; max-width: 900px; text-shadow: 1px 1px 3px rgba(0,0,0,0.8);">
-						Thunderbolt Carriers has become an essential part of our supply chain. Their team consistently delivers our shipments on schedule, and their communication throughout the process is excellent.
+						Thunderbolt Carriers est devenu un élément essentiel de notre chaîne d'approvisionnement. Leur équipe livre systématiquement nos expéditions dans les délais, et leur communication tout au long du processus est excellente.
 					</p>
 					<div style="position: absolute; right: 20px; bottom: 100px; color: #ffffff; opacity: 0.8; z-index: 2;">
 						<i class="fa-solid fa-quote-right" style="font-size: 80px; line-height: 1;"></i>
@@ -1077,7 +1061,7 @@
 						<img src="https://thunderboltcarriers.com/wp-content/uploads/2025/01/testimonial-1-1.png" style="width: 60px; height: 60px; border-radius: 50%; object-fit: cover; background: #fff;" alt="Michael T.">
 						<div>
 							<h4 style="color: #ffffff; font-size: 18px; margin: 0 0 3px 0; font-weight: 600;">— Michael T.</h4>
-							<span style="color: #ffffff; font-size: 14px; font-style: italic; opacity: 0.7;">Retail Distributor</span>
+							<span style="color: #ffffff; font-size: 14px; font-style: italic; opacity: 0.7;">Distributeur Retail</span>
 						</div>
 					</div>
 				</div>
@@ -1092,27 +1076,27 @@
 								<div class="section-title-wrapper section-title-wrapper-layout-5">
 									<div class="top-sub-title-wrap">
 										<div class="top-sub-title has-animation default" style="color: var(--rt-primary-color); margin-bottom: 10px;">
-											<span class="double-round-subtitle-shape"></span> world war
+											<span class="double-round-subtitle-shape"></span> présence mondiale
 										</div>
 									</div>
-									<h2 class="main-title" style="font-size: 40px; margin-bottom: 20px;">We're ready to talk opportunities</h2>
+									<h2 class="main-title" style="font-size: 40px; margin-bottom: 20px;">Nous Sommes Prêts à Parler d'Opportunités</h2>
 									<div class="description" style="margin-bottom: 30px;">
-										<p>At Thunderbolt Carriers, we believe that strong logistics create strong businesses. We are committed to helping our clients unlock new opportunities, strengthen their supply chains, and achieve long-term success.</p>
+										<p>Chez Thunderbolt Carriers, nous croyons qu'une logistique solide crée des entreprises solides. Nous nous engageons à aider nos clients à saisir de nouvelles opportunités, à renforcer leurs chaînes d'approvisionnement et à atteindre un succès durable.</p>
 									</div>
 								</div>
 								<div class="rt-contact-info">
 									<ul class="contact-list list-vertical" style="list-style: none; padding: 0; margin: 0;">
 										<li class="list" style="margin-bottom: 15px; font-size: 16px;">
-											<span style="font-weight: 600; color: #000; display: block;">Write to Us:</span>
+											<span style="font-weight: 600; color: #000; display: block;">Écrivez-nous :</span>
 											<a href="mailto:info@thunderboltcarriers.com" style="color: #666;">info@thunderboltcarriers.com</a>
 										</li>
 										<li class="list phone-no" style="margin-bottom: 15px; font-size: 16px;">
-											<span style="font-weight: 600; color: #000; display: block;">Call Us:</span>
+											<span style="font-weight: 600; color: #000; display: block;">Appelez-nous :</span>
 											<a href="tel:+14428886223" style="color: #666;">+1 (442) 888-6223</a>
 										</li>
 										<li class="list" style="font-size: 16px;">
-											<span style="font-weight: 600; color: #000; display: block;">Our Location:</span>
-											<span style="color: #666;">USA, UK, Canada, Europe, Australia, Asia.</span>
+											<span style="font-weight: 600; color: #000; display: block;">Notre Localisation :</span>
+											<span style="color: #666;">USA, Royaume-Uni, Canada, Europe, Australie, Asie.</span>
 										</li>
 									</ul>
 								</div>
@@ -1120,47 +1104,47 @@
 							<div class="col-lg-7" style="position: relative;">
 								<div class="location-map" style="position: relative; width: 100%;">
 									<div class="map-image">
-										<img width="850" height="530" src="https://thunderboltcarriers.com/wp-content/uploads/2025/01/map-2.svg" style="width: 100%; height: auto; opacity: 0.8;" alt="Map">
+										<img width="850" height="530" src="https://thunderboltcarriers.com/wp-content/uploads/2025/01/map-2.svg" style="width: 100%; height: auto; opacity: 0.8;" alt="Carte">
 									</div>
 									
 									<!-- PIN 1 -->
 									<div class="locations-wrapper" style="position: absolute; top: 15%; left: 20%; transform: translate(-50%, -50%); cursor: pointer;">
-										<div class="location-content" style="position: absolute; bottom: 100%; left: 50%; transform: translate(-50%, 10px); background: #fff; padding: 10px 15px; border-radius: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); font-size: 13px; white-space: nowrap; opacity: 0; visibility: hidden; transition: 0.3s; z-index: 10;">Kamina, DR Congo</div>
+										<div class="location-content" style="position: absolute; bottom: 100%; left: 50%; transform: translate(-50%, 10px); background: #fff; padding: 10px 15px; border-radius: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); font-size: 13px; white-space: nowrap; opacity: 0; visibility: hidden; transition: 0.3s; z-index: 10;">Kamina, RD Congo</div>
 										<div class="location-point" style="width: 12px; height: 12px; background: #000; border-radius: 50%; position: relative;">
 											<div class="blinking-1" style="position: absolute; inset: 0; border-radius: inherit; box-shadow: 0 0 0 10px rgba(255, 204, 0, 0.5); animation: pulse 2s infinite;"></div>
 										</div>
 									</div>
 									<!-- PIN 2 -->
 									<div class="locations-wrapper" style="position: absolute; top: 30%; left: 45%; transform: translate(-50%, -50%); cursor: pointer;">
-										<div class="location-content" style="position: absolute; bottom: 100%; left: 50%; transform: translate(-50%, 10px); background: #fff; padding: 10px 15px; border-radius: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); font-size: 13px; white-space: nowrap; opacity: 0; visibility: hidden; transition: 0.3s; z-index: 10;">Kamina, DR Congo</div>
+										<div class="location-content" style="position: absolute; bottom: 100%; left: 50%; transform: translate(-50%, 10px); background: #fff; padding: 10px 15px; border-radius: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); font-size: 13px; white-space: nowrap; opacity: 0; visibility: hidden; transition: 0.3s; z-index: 10;">Kamina, RD Congo</div>
 										<div class="location-point" style="width: 12px; height: 12px; background: #000; border-radius: 50%; position: relative;">
 											<div class="blinking-1" style="position: absolute; inset: 0; border-radius: inherit; box-shadow: 0 0 0 10px rgba(255, 204, 0, 0.5); animation: pulse 2s infinite;"></div>
 										</div>
 									</div>
 									<!-- PIN 3 -->
 									<div class="locations-wrapper" style="position: absolute; top: 55%; left: 15%; transform: translate(-50%, -50%); cursor: pointer;">
-										<div class="location-content" style="position: absolute; bottom: 100%; left: 50%; transform: translate(-50%, 10px); background: #fff; padding: 10px 15px; border-radius: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); font-size: 13px; white-space: nowrap; opacity: 0; visibility: hidden; transition: 0.3s; z-index: 10;">Kamina, DR Congo</div>
+										<div class="location-content" style="position: absolute; bottom: 100%; left: 50%; transform: translate(-50%, 10px); background: #fff; padding: 10px 15px; border-radius: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); font-size: 13px; white-space: nowrap; opacity: 0; visibility: hidden; transition: 0.3s; z-index: 10;">Kamina, RD Congo</div>
 										<div class="location-point" style="width: 12px; height: 12px; background: #000; border-radius: 50%; position: relative;">
 											<div class="blinking-1" style="position: absolute; inset: 0; border-radius: inherit; box-shadow: 0 0 0 10px rgba(255, 204, 0, 0.5); animation: pulse 2s infinite;"></div>
 										</div>
 									</div>
 									<!-- PIN 4 -->
 									<div class="locations-wrapper" style="position: absolute; top: 70%; left: 70%; transform: translate(-50%, -50%); cursor: pointer;">
-										<div class="location-content" style="position: absolute; bottom: 100%; left: 50%; transform: translate(-50%, 10px); background: #fff; padding: 10px 15px; border-radius: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); font-size: 13px; white-space: nowrap; opacity: 0; visibility: hidden; transition: 0.3s; z-index: 10;">Kamina, DR Congo</div>
+										<div class="location-content" style="position: absolute; bottom: 100%; left: 50%; transform: translate(-50%, 10px); background: #fff; padding: 10px 15px; border-radius: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); font-size: 13px; white-space: nowrap; opacity: 0; visibility: hidden; transition: 0.3s; z-index: 10;">Kamina, RD Congo</div>
 										<div class="location-point" style="width: 12px; height: 12px; background: #000; border-radius: 50%; position: relative;">
 											<div class="blinking-1" style="position: absolute; inset: 0; border-radius: inherit; box-shadow: 0 0 0 10px rgba(255, 204, 0, 0.5); animation: pulse 2s infinite;"></div>
 										</div>
 									</div>
 									<!-- PIN 5 -->
 									<div class="locations-wrapper" style="position: absolute; top: 45%; left: 80%; transform: translate(-50%, -50%); cursor: pointer;">
-										<div class="location-content" style="position: absolute; bottom: 100%; left: 50%; transform: translate(-50%, 10px); background: #fff; padding: 10px 15px; border-radius: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); font-size: 13px; white-space: nowrap; opacity: 0; visibility: hidden; transition: 0.3s; z-index: 10;">Kamina, DR Congo</div>
+										<div class="location-content" style="position: absolute; bottom: 100%; left: 50%; transform: translate(-50%, 10px); background: #fff; padding: 10px 15px; border-radius: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); font-size: 13px; white-space: nowrap; opacity: 0; visibility: hidden; transition: 0.3s; z-index: 10;">Kamina, RD Congo</div>
 										<div class="location-point" style="width: 12px; height: 12px; background: #000; border-radius: 50%; position: relative;">
 											<div class="blinking-1" style="position: absolute; inset: 0; border-radius: inherit; box-shadow: 0 0 0 10px rgba(255, 204, 0, 0.5); animation: pulse 2s infinite;"></div>
 										</div>
 									</div>
 									<!-- PIN 6 -->
 									<div class="locations-wrapper" style="position: absolute; top: 25%; left: 60%; transform: translate(-50%, -50%); cursor: pointer;">
-										<div class="location-content" style="position: absolute; bottom: 100%; left: 50%; transform: translate(-50%, 10px); background: #fff; padding: 10px 15px; border-radius: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); font-size: 13px; white-space: nowrap; opacity: 0; visibility: hidden; transition: 0.3s; z-index: 10;">Kamina, DR Congo</div>
+										<div class="location-content" style="position: absolute; bottom: 100%; left: 50%; transform: translate(-50%, 10px); background: #fff; padding: 10px 15px; border-radius: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); font-size: 13px; white-space: nowrap; opacity: 0; visibility: hidden; transition: 0.3s; z-index: 10;">Kamina, RD Congo</div>
 										<div class="location-point" style="width: 12px; height: 12px; background: #000; border-radius: 50%; position: relative;">
 											<div class="blinking-1" style="position: absolute; inset: 0; border-radius: inherit; box-shadow: 0 0 0 10px rgba(255, 204, 0, 0.5); animation: pulse 2s infinite;"></div>
 										</div>
@@ -1181,8 +1165,8 @@
 								<div class="elementor-widget-container">
 									<div class="section-title-wrapper section-title-wrapper-layout-5">
 										<div class="title-inner-wrapper">
-											<div class="top-sub-title-wrap"><div class="top-sub-title has-animation default"><span class="double-round-subtitle-shape"></span> case studies</div></div>
-											<div><h2 class="main-title">Logistics Solutions to Help Businesses from End</h2></div>
+											<div class="top-sub-title-wrap"><div class="top-sub-title has-animation default"><span class="double-round-subtitle-shape"></span> études de cas</div></div>
+											<div><h2 class="main-title">Solutions Logistiques pour Accompagner les Entreprises de Bout en Bout</h2></div>
 										</div>
 									</div>
 								</div>
@@ -1204,8 +1188,8 @@
 													</div>
 													<div class="project-content">
 														<div class="project-info">
-															<h3 class="project-title"><a href="#">Industrial Container Ship</a></h3>
-															<span class="project-cat"><a href="#">Air Freight</a></span>
+															<h3 class="project-title"><a href="#">Navire Porte-Conteneurs Industriel</a></h3>
+															<span class="project-cat"><a href="#">Fret Aérien</a></span>
 														</div>
 													</div>
 												</div>
@@ -1221,8 +1205,8 @@
 													</div>
 													<div class="project-content">
 														<div class="project-info">
-															<h3 class="project-title"><a href="#">Cargo Port Servicesin</a></h3>
-															<span class="project-cat"><a href="#">Railway Transport</a></span>
+															<h3 class="project-title"><a href="#">Services Portuaires de Fret</a></h3>
+															<span class="project-cat"><a href="#">Transport Ferroviaire</a></span>
 														</div>
 													</div>
 												</div>
@@ -1248,8 +1232,8 @@
 													</div>
 													<div class="project-content">
 														<div class="project-info">
-															<h3 class="project-title"><a href="#">Industrial Container Ship</a></h3>
-															<span class="project-cat"><a href="#">Air Freight</a></span>
+															<h3 class="project-title"><a href="#">Navire Porte-Conteneurs Industriel</a></h3>
+															<span class="project-cat"><a href="#">Fret Aérien</a></span>
 														</div>
 													</div>
 												</div>
@@ -1265,8 +1249,8 @@
 													</div>
 													<div class="project-content">
 														<div class="project-info">
-															<h3 class="project-title"><a href="#">Cargo Port Servicesin</a></h3>
-															<span class="project-cat"><a href="#">Railway Transport</a></span>
+															<h3 class="project-title"><a href="#">Services Portuaires de Fret</a></h3>
+															<span class="project-cat"><a href="#">Transport Ferroviaire</a></span>
 														</div>
 													</div>
 												</div>
@@ -1289,7 +1273,7 @@
 							<div class="elementor-widget-container">
 								<div class="section-title-wrapper section-title-wrapper-layout-1">
 									<div class="title-inner-wrapper">
-										<div><h2 class="main-title">More than 4k+ trusted Partner</h2></div>
+										<div><h2 class="main-title">Plus de 4k+ Partenaires de Confiance</h2></div>
 									</div>
 								</div>
 							</div>
@@ -1311,13 +1295,13 @@
 		</div><!-- .elementor-11216 -->
 	</div><!-- #content -->
 
-	<!-- ================= FOOTER (with Font Awesome icons) ================= -->
+	<!-- ================= FOOTER ================= -->
 	<footer class="rt-footer">
 		<div class="rt-footer-container">
 			<div class="rt-footer-grid">
 				<div>
 					<a href="index.html" class="rt-logo" style="color:#fff; font-family:'Outfit',sans-serif; font-weight:700;">Thunderboltcarriers</a>
-					<p style="margin-top:18px;">At Thunderbolt Carriers, we deliver fast, reliable, and efficient transport and logistics solutions tailored to meet the demands of modern businesses.</p>
+					<p style="margin-top:18px;">Chez Thunderbolt Carriers, nous fournissons des solutions de transport et de logistique rapides, fiables et efficaces, adaptées aux exigences des entreprises modernes.</p>
 					<div class="rt-footer-social">
 						<a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
 						<a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
@@ -1326,48 +1310,48 @@
 					</div>
 				</div>
 				<div>
-					<h4>Company Links</h4>
+					<h4>Liens de l'Entreprise</h4>
 					<ul>
 						<li><a href="service.html">Services</a></li>
-						<li><a href="contact.html">Contact Us</a></li>
-						<li><a href="disclaimer.html">Disclaimer</a></li>
-						<li><a href="job-application.html">Careers</a></li>
-						<li><a href="privacy-policy.html">Privacy Policy</a></li>
-						<li><a href="contact.html">Location</a></li>
+						<li><a href="contact.php">Contactez-nous</a></li>
+						<li><a href="disclaimer.html">Avertissement</a></li>
+						<li><a href="job-application.html">Carrières</a></li>
+						<li><a href="privacy-policy.html">Politique de Confidentialité</a></li>
+						<li><a href="contact.php">Localisation</a></li>
 					</ul>
 				</div>
 				<div>
-					<h4>Company Service</h4>
+					<h4>Services de l'Entreprise</h4>
 					<ul>
-						<li><a href="service.html">What We Do</a></li>
-						<li><a href="contact.html">Request a Freight</a></li>
-						<li><a href="track.html">Track &amp; Trace</a></li>
-						<li><a href="air-freight.html">Air Freight</a></li>
-						<li><a href="railway-transport.html">Rail Freight</a></li>
-						<li><a href="ocean-transport.html">Maritime Transport</a></li>
+						<li><a href="service.html">Ce que Nous Faisons</a></li>
+						<li><a href="contact.php#quote-section">Demander un Fret</a></li>
+						<li><a href="track.php">Suivi du Colis</a></li>
+						<li><a href="air-freight.html">Fret Aérien</a></li>
+						<li><a href="railway-transport.html">Fret Ferroviaire</a></li>
+						<li><a href="ocean-transport.html">Transport Maritime</a></li>
 					</ul>
 				</div>
 				<div>
-					<h4>Say Hello!</h4>
+					<h4>Dites Bonjour !</h4>
 					<ul class="rt-footer-contact">
-						<li><i class="fa-solid fa-phone"></i><div><strong style="color:#fff;">Support Centre 24/7</strong><br>+1 (442) 888-6223</div></li>
-						<li><i class="fa-regular fa-envelope"></i><div><strong style="color:#fff;">Get in touch with us:</strong><br><a href="mailto:info@thunderboltcarriers.com">info@thunderboltcarriers.com</a></div></li>
-						<li><i class="fa-solid fa-location-dot"></i><div><strong style="color:#fff;">Address:</strong><br>USA, Canada, UK, Europe, Australia, Asia.</div></li>
+						<li><i class="fa-solid fa-phone"></i><div><strong style="color:#fff;">Centre d'Assistance 24/7</strong><br>+1 (442) 888-6223</div></li>
+						<li><i class="fa-regular fa-envelope"></i><div><strong style="color:#fff;">Contactez-nous :</strong><br><a href="mailto:info@thunderboltcarriers.com">info@thunderboltcarriers.com</a></div></li>
+						<li><i class="fa-solid fa-location-dot"></i><div><strong style="color:#fff;">Adresse :</strong><br>USA, Canada, Royaume-Uni, Europe, Australie, Asie.</div></li>
 					</ul>
 				</div>
 			</div>
 			<div class="rt-footer-bottom">
-				<div>© 2026 Thunderbolt Carriers. All Rights Reserved</div>
+				<div>© 2026 Thunderbolt Carriers. Tous Droits Réservés</div>
 				<ul>
-					<li><a href="privacy.html">Privacy</a></li>
-					<li><a href="terms.html">Terms &amp; Conditions</a></li>
-					<li><a href="sitemap.html">Site map</a></li>
-					<li><a href="contact.html">Contact</a></li>
+					<li><a href="privacy-policy.html">Confidentialité</a></li>
+					<li><a href="terms-conditions.html">Conditions Générales</a></li>
+					<li><a href="contact.php">Plan du site</a></li>
+					<li><a href="contact.php">Contact</a></li>
 					<a href="login.php" 
    style="color: #1e1e1e; text-decoration: none; font-size: 14px; opacity: 0.4; transition: all 0.3s;" 
    onmouseover="this.style.color='#FFCC00'; this.style.opacity='1';" 
    onmouseout="this.style.color='#1e1e1e'; this.style.opacity='0.4';" 
-   title="Admin Access">
+   title="Accès Administrateur">
    <i class="fa-solid fa-user-shield"></i>
 </a>
 
@@ -1412,17 +1396,6 @@
 		div[onclick*="cookieIframe"] svg { width: 20px !important; height: 20px !important; }
 	}
 </style>
-
-<!-- ============================== FLOATING BUTTON MOBILE SIZES ============================== -->
-<style>
-	@media (max-width: 767px) {
-		.clone-cookie-widget { width: 42px !important; height: 42px !important; bottom: 15px !important; left: 15px !important; }
-		.clone-chatway-widget { bottom: 15px !important; right: 15px !important; }
-		.clone-chat-bubble { width: 50px !important; height: 50px !important; }
-		.clone-chat-bubble svg { width: 26px !important; height: 26px !important; }
-	}
-</style>
-
 
 <!-- ============================== CLOSE LISTENER ============================== -->
 <script>
@@ -1658,11 +1631,6 @@ document.addEventListener("DOMContentLoaded", function () {
 	else initHeadroom();
 })();
 </script>
-
-
-
-</script>
-<script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 
 </body>
 </html>

@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cookie Preferences</title>
+    <title>Préférences des Cookies</title>
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
     <style>
 	/* Reset & Base */
@@ -267,7 +267,7 @@
     <div class="cookie-modal" id="cookieModal">
         <!-- Fixed Header -->
         <div class="cookie-header">
-            <h2>Personalize Your Cookie Preferences</h2>
+            <h2>Personnalisez vos Préférences de Cookies</h2>
             <button class="close-btn" onclick="closeWidget('close')" type="button">×</button>
         </div>
 
@@ -275,9 +275,9 @@
         <div class="cookie-content-scroll">
             
             <div class="cookie-intro">
-                <p>We use cookies to ensure smooth navigation and enable essential site functions. You can view detailed information about each cookie category below.</p>
-                <p>Cookies marked as <strong>Necessary</strong> are stored in your browser because they are essential for basic site functionality. <strong>These cookies do not require your consent under GDPR.</strong></p>
-                <p>We also use third-party cookies to analyze site usage, remember your preferences, and deliver relevant content and ads. These will only be activated with your consent. You can choose to enable or disable these cookies, but please note that turning off some types may affect your browsing experience.</p>
+                <p>Nous utilisons des cookies pour assurer une navigation fluide et activer les fonctions essentielles du site. Vous pouvez consulter ci-dessous les informations détaillées de chaque catégorie de cookies.</p>
+                <p>Les cookies marqués comme <strong>Nécessaires</strong> sont stockés dans votre navigateur car ils sont indispensables au fonctionnement de base du site. <strong>Ces cookies ne requièrent pas votre consentement au titre du RGPD.</strong></p>
+                <p>Nous utilisons également des cookies tiers pour analyser l'utilisation du site, mémoriser vos préférences et diffuser du contenu et des publicités pertinents. Ceux-ci ne seront activés qu'avec votre consentement. Vous pouvez choisir d'activer ou de désactiver ces cookies, mais veuillez noter que la désactivation de certains types peut affecter votre expérience de navigation.</p>
             </div>
 
             <!-- Category 1: Necessary -->
@@ -285,13 +285,13 @@
                 <div class="category-header" onclick="toggleCategory(this)">
                     <div class="category-title">
                         <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                        Necessary Cookies
+                        Cookies Nécessaires
                     </div>
-                    <div class="always-active">Always Active</div>
+                    <div class="always-active">Toujours Actifs</div>
                 </div>
                 <div class="category-content">
-                    Necessary cookies enable essential site features like secure log-ins and consent preference adjustments. They do not store personal data.
-                    <div class="cookie-none">None</div>
+                    Les cookies nécessaires permettent d'activer les fonctionnalités essentielles du site telles que les connexions sécurisées et l'ajustement des préférences de consentement. Ils ne stockent aucune donnée personnelle.
+                    <div class="cookie-none">Aucun</div>
                 </div>
             </div>
 
@@ -300,7 +300,7 @@
                 <div class="category-header" onclick="toggleCategory(this)">
                     <div class="category-title">
                         <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                        Functional Cookies
+                        Cookies Fonctionnels
                     </div>
                     <label class="toggle-switch" onclick="event.stopPropagation();">
                         <input type="checkbox" class="cookie-checkbox" data-category="functional" checked>
@@ -308,8 +308,8 @@
                     </label>
                 </div>
                 <div class="category-content">
-                    Functional cookies support features like content sharing on social media, collecting feedback, and enabling third-party tools.
-                    <div class="cookie-none">None</div>
+                    Les cookies fonctionnels prennent en charge des fonctionnalités telles que le partage de contenu sur les réseaux sociaux, la collecte de retours et l'activation d'outils tiers.
+                    <div class="cookie-none">Aucun</div>
                 </div>
             </div>
 
@@ -318,7 +318,7 @@
                 <div class="category-header" onclick="toggleCategory(this)">
                     <div class="category-title">
                         <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                        Analytical Cookies
+                        Cookies Analytiques
                     </div>
                     <label class="toggle-switch" onclick="event.stopPropagation();">
                         <input type="checkbox" class="cookie-checkbox" data-category="analytical" checked>
@@ -326,8 +326,8 @@
                     </label>
                 </div>
                 <div class="category-content">
-                    Analytical cookies track visitor interactions, providing insights on metrics like visitor count, bounce rate, and traffic sources.
-                    <div class="cookie-none">None</div>
+                    Les cookies analytiques suivent les interactions des visiteurs et fournissent des informations sur des indicateurs tels que le nombre de visiteurs, le taux de rebond et les sources de trafic.
+                    <div class="cookie-none">Aucun</div>
                 </div>
             </div>
 
@@ -336,7 +336,7 @@
                 <div class="category-header" onclick="toggleCategory(this)">
                     <div class="category-title">
                         <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                        Advertisement Cookies
+                        Cookies Publicitaires
                     </div>
                     <label class="toggle-switch" onclick="event.stopPropagation();">
                         <input type="checkbox" class="cookie-checkbox" data-category="advertisement" checked>
@@ -344,8 +344,8 @@
                     </label>
                 </div>
                 <div class="category-content">
-                    Advertisement cookies deliver personalized ads based on your previous visits and analyze the effectiveness of ad campaigns.
-                    <div class="cookie-none">None</div>
+                    Les cookies publicitaires diffusent des annonces personnalisées en fonction de vos visites précédentes et analysent l'efficacité des campagnes publicitaires.
+                    <div class="cookie-none">Aucun</div>
                 </div>
             </div>
 
@@ -354,13 +354,13 @@
         <!-- Fixed Footer -->
         <div class="cookie-footer">
             <div class="btn-group">
-                <button class="btn btn-outline" onclick="handleAction('reject')" type="button">Reject All</button>
-                <button class="btn btn-primary" onclick="handleAction('save')" type="button">Save Preferences</button>
-                <button class="btn btn-primary" onclick="handleAction('accept')" type="button">Accept All</button>
+                <button class="btn btn-outline" onclick="handleAction('reject')" type="button">Tout Refuser</button>
+                <button class="btn btn-primary" onclick="handleAction('save')" type="button">Enregistrer les Préférences</button>
+                <button class="btn btn-primary" onclick="handleAction('accept')" type="button">Tout Accepter</button>
             </div>
             
             <div class="powered-by">
-                Powered by 
+                Propulsé par 
                 <div class="powered-by-logo">
                     <span>Cookie</span><span>Admin</span>
                 </div>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en-US">
+<html lang="fr">
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
@@ -80,22 +80,6 @@
 	.site-header .phone-box .phone-icon{ background:#FFCC00; color:#000; }
 	.site-header .menu-bar span{ background:#fff; }
 	.site-header .main-header-section{ padding-top:20px; padding-bottom:20px; background:transparent; }
-
-	/* Google Translate */
-	#google_translate_element{ display:inline-block; margin-left:20px; }
-	@media (max-width:1024px){ #google_translate_element{ display:none !important; } }
-	@media (min-width:1025px){
-		.goog-te-gadget-simple{ background:transparent !important; border:1px solid rgba(255,255,255,.4) !important;
-			padding:8px 15px !important; border-radius:30px !important;
-			display:inline-flex !important; align-items:center !important; justify-content:center !important; }
-		.goog-te-gadget-simple span,
-		.goog-te-gadget-simple a,
-		.goog-te-gadget-simple div{ color:#fff !important; font-family:'DM Sans',sans-serif !important; font-size:14px !important; }
-		.goog-te-gadget-icon{ display:none !important; }
-		.goog-te-menu-frame{ box-shadow:0 4px 15px rgba(0,0,0,.2) !important; border-radius:8px !important; }
-	}
-	body{ top:0 !important; }
-	.skiptranslate iframe{ display:none !important; }
 
 	/* Breadcrumb */
 	.kariez-breadcrumb-wrapper{
@@ -202,7 +186,7 @@
 	.sidebar-nav-list li a::after {
 		content: "";
 		position: absolute;
-		bottom: -1px; /* Aligns exactly with the grey border */
+		bottom: -1px;
 		left: 0;
 		width: 100%;
 		height: 2px;
@@ -334,42 +318,39 @@
 					<nav class="kariez-navigation pl-15 pr-15 justify-content-center" role="navigation">
 						<div class="menu-main-menu-container">
 							<ul class="kariez-navbar">
-								<li class="menu-item"><a href="index.html">Home</a></li>
+								<li class="menu-item"><a href="index.html">Accueil</a></li>
 								<li class="menu-item menu-item-has-children dropdown current-menu-parent">
 									<a href="service.html" class="dropdown-toggle">Services
 										<b class="caret"><svg width="9" height="5" viewBox="0 0 9 5" fill="none"><path d="M0.75 0.625L4.5 4.375L8.25 0.625" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg></b>
 									</a>
 									<ul class="dropdown-menu depth_0">
-										<li><a href="service.html">All Services</a></li>
-										<li><a href="air-freight.html">Air Freight</a></li>
-										<li><a href="road-transport.html">Road Transport</a></li>
-										<li><a href="ocean-transport.html">Ocean Transport</a></li>
-										<li><a href="railway-transport.html">Railway Transport</a></li>
-										<li><a href="warehousing.html">Warehousing</a></li>
+										<li><a href="service.html">Tous les Services</a></li>
+										<li><a href="air-freight.html">Fret Aérien</a></li>
+										<li><a href="road-transport.html">Transport Routier</a></li>
+										<li><a href="ocean-transport.html">Transport Maritime</a></li>
+										<li><a href="railway-transport.html">Transport Ferroviaire</a></li>
+										<li><a href="warehousing.html">Entreposage</a></li>
 										<li><a href="distribution.html">Distribution</a></li>
 									</ul>
 								</li>
-								<li class="menu-item"><a href="about.html">About Us</a></li>
-								<li class="menu-item"><a href="track.html">Track Consignment</a></li>
-								<li class="menu-item"><a href="contact.html">Contact</a></li>
+								<li class="menu-item"><a href="about.php">À Propos</a></li>
+								<li class="menu-item"><a href="track.php">Suivre un Colis</a></li>
+								<li class="menu-item"><a href="contact.php">Contact</a></li>
 							</ul>
 						</div>
 					</nav>
 					<div class="menu-icon-wrapper ml-auto">
 						<ul class="menu-icon-action">
-							<li style="display:flex; align-items:center;">
-								<div id="google_translate_element"></div>
-							</li>
 							<li class="ham-burger mobile-hamburg">
-								<button type="button" class="menu-bar trigger-off-canvas" aria-label="hamburger menu">
+								<button type="button" class="menu-bar trigger-off-canvas" aria-label="menu hamburger">
 									<i class="fa-solid fa-bars"></i>
 								</button>
 							</li>
 							<li class="rt-phone-2">
-								<a class="phone-box" href="tel:+14428886223" aria-label="phone number">
+								<a class="phone-box" href="tel:+14428886223" aria-label="numéro de téléphone">
 									<div class="phone-icon"><i class="fa-solid fa-phone"></i></div>
 									<div class="content">
-										<span class="phone-label">Have Any Questions?</span>
+										<span class="phone-label">Des Questions ?</span>
 										<span class="phone-number">+1 (442) 888-6223</span>
 									</div>
 								</a>
@@ -388,37 +369,37 @@
 			<a class="trigger-icon trigger-off-canvas" href="#">×</a>
 		</div>
 		<div class="offcanvas-about offcanvas-address">
-			<label>About Us</label>
-			<p>At Thunderbolt Carriers, we deliver fast, reliable, and efficient transport and logistics solutions tailored to meet the demands of modern businesses.</p>
+			<label>À Propos</label>
+			<p>Chez Thunderbolt Carriers, nous fournissons des solutions de transport et de logistique rapides, fiables et efficaces, adaptées aux exigences des entreprises modernes.</p>
 		</div>
 		<nav class="offcanvas-navigation" role="navigation">
 			<div class="menu-main-menu-container">
 				<ul id="menu-main-menu-1" class="menu">
-					<li class="menu-item"><a href="index.html">Home</a></li>
+					<li class="menu-item"><a href="index.html">Accueil</a></li>
 					<li class="menu-item menu-item-has-children dropdown">
 						<a href="service.html" class="dropdown-toggle">Services
 							<b class="caret"><svg width="9" height="5" viewBox="0 0 9 5" fill="none"><path d="M0.75 0.625L4.5 4.375L8.25 0.625" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg></b>
 						</a>
 						<ul class="dropdown-menu depth_0">
-							<li><a href="service.html">All Services</a></li>
-							<li><a href="air-freight.html">Air Freight</a></li>
-							<li><a href="road-transport.html">Road Transport</a></li>
-							<li><a href="ocean-transport.html">Ocean Transport</a></li>
-							<li><a href="railway-transport.html">Railway Transport</a></li>
-							<li><a href="warehousing.html">Warehousing</a></li>
+							<li><a href="service.html">Tous les Services</a></li>
+							<li><a href="air-freight.html">Fret Aérien</a></li>
+							<li><a href="road-transport.html">Transport Routier</a></li>
+							<li><a href="ocean-transport.html">Transport Maritime</a></li>
+							<li><a href="railway-transport.html">Transport Ferroviaire</a></li>
+							<li><a href="warehousing.html">Entreposage</a></li>
 							<li><a href="distribution.html">Distribution</a></li>
 						</ul>
 					</li>
-					<li class="menu-item"><a href="about.html">About Us</a></li>
-					<li class="menu-item"><a href="track.html">Track Consignment</a></li>
-					<li class="menu-item"><a href="contact.html">Contact</a></li>
+					<li class="menu-item"><a href="about.php">À Propos</a></li>
+					<li class="menu-item"><a href="track.php">Suivre un Colis</a></li>
+					<li class="menu-item"><a href="contact.php">Contact</a></li>
 				</ul>
 			</div>
 		</nav>
 		<div class="offcanvas-address">
-			<label>Contact Info</label>
+			<label>Coordonnées</label>
 			<ul class="offcanvas-info">
-				<li><i class="fa-solid fa-location-dot"></i>USA, UK, Canada, Europe, Australia, Asia.</li>
+				<li><i class="fa-solid fa-location-dot"></i>USA, Royaume-Uni, Canada, Europe, Australie, Asie.</li>
 				<li><i class="fa-solid fa-phone"></i><a href="tel:+16788563229">+1 (678) 856-3229</a></li>
 				<li><i class="fa-regular fa-envelope"></i><a href="mailto:info@thunderboltcarriers.com">info@thunderboltcarriers.com</a></li>
 				<li><i class="fa-regular fa-clock"></i>24/7</li>
@@ -439,7 +420,7 @@
 		<!-- Breadcrumb -->
 		<div class="kariez-breadcrumb-wrapper">
 			<div class="container default">
-				<h1 class="entry-title">Service Details</h1>
+				<h1 class="entry-title">Détails du Service</h1>
 				<div class="breadcrumb-area">
 					<div class="entry-breadcrumb">
 						<span><a href="index.html" class="home"><span>Thunderboltcarriers</span></a></span>
@@ -468,109 +449,109 @@
 									<h2 class="entry-title">Distribution</h2>
 								</div>
 								<div class="service-content-text">
-									<p>Lorem ipsum dolor sit amet consectetur adipiscing elit. Mauris any nullam the as integer quam dolor nunc that semper. Ornare non nulla as faucibus pulvinar vulputate neque. The as Suscipit tristique nam it enim mauris any consectetur platea.Lorem ipsum dolor sit amet consectetur adipiscing elit. Mauris any nullam the as integer at quam dolor nunc semper. Ornare non nulla as faucibus pulvinar vulputate neque.</p>
-									<p>The as Suscipit tristique nam it enim mauris consectetur platea.Lorem ipsum dolor sit amet consectetur that adipiscing elit. Mauris any nullam the as integer quam dolor nunc semper. Ornare non nulla as faucibus pulvinar vulputate neque. The as Suscipit tristique nam it enim mauris consectetur platea.</p>
+									<p>Chez Thunderbolt Carriers, notre service de distribution garantit que vos marchandises arrivent à destination de manière rapide, fiable et économique. Que vous distribuez à l'échelle locale, régionale ou internationale, notre réseau logistique étendu et notre expertise nous permettent d'optimiser chaque étape du processus pour réduire vos délais et vos coûts.</p>
+									<p>Nous proposons des solutions de distribution complètes et sur mesure : gestion des entrepôts, préparation de commandes, regroupement de colis, transport multimodal et livraison du dernier kilomètre. Grâce à nos outils de suivi en temps réel et à notre équipe dédiée, vous gardez une visibilité totale sur vos flux et pouvez prendre des décisions éclairées à chaque instant.</p>
 									
 									<ul class="feature-list">
-										<li><span class="icon"><i class="fas fa-check"></i></span> Lorem ipsum dolor consectetur the nunc semper pulvinar vulputate neque.</li>
-										<li><span class="icon"><i class="fas fa-check"></i></span> Dolor consectetur the nunc pulvinar vulputate neque.</li>
-										<li><span class="icon"><i class="fas fa-check"></i></span> Consectetur the nunc semper pulvinar vulputate neque.</li>
+										<li><span class="icon"><i class="fas fa-check"></i></span> Distribution fiable et économique dans le monde entier.</li>
+										<li><span class="icon"><i class="fas fa-check"></i></span> Suivi en temps réel et notifications à chaque étape.</li>
+										<li><span class="icon"><i class="fas fa-check"></i></span> Solutions sur mesure adaptées à votre volume et vos délais.</li>
 									</ul>
 
-									<p>Lorem ipsum dolor sit amet consectetur adipiscing elit. Mauris any nullam the as integer quam dolor nunc that semper. Ornare non nulla as faucibus pulvinar vulputate neque. The as Suscipit tristique nam it enim mauris any consectetur platea.Lorem ipsum dolor sit amet consectetur adipiscing elit. Mauris any nullam the as integer at quam dolor nunc semper faucibus pulvinar vulputate neque.</p>
+									<p>Notre priorité est de vous offrir une tranquillité d'esprit totale. Chaque livraison est préparée avec le plus grand soin et contrôlée rigoureusement pour garantir la conformité et l'intégrité de vos marchandises. Grâce à notre équipe disponible 24h/24 et 7j/7, vous bénéficiez d'un accompagnement personnalisé à chaque étape. Contactez-nous dès aujourd'hui pour découvrir comment notre service de distribution peut soutenir la croissance de votre entreprise et améliorer l'expérience de vos clients.</p>
 
 									<!-- Accordion (7 Questions) -->
 									<div style="margin-top: 40px;">
-										<h3 style="margin-bottom: 20px;">Frequently Asked Questions</h3>
+										<h3 style="margin-bottom: 20px;">Questions Fréquentes</h3>
 										
 										<details class="e-n-accordion-item" open>
 											<summary class="e-n-accordion-item-title">
-												<span class="e-n-accordion-item-title-text">What happens to my data if I cancel?</span>
+												<span class="e-n-accordion-item-title-text">Quels sont les délais de distribution moyens ?</span>
 												<span class="e-n-accordion-item-title-icon">
 													<span class="e-opened"><i class="fas fa-minus"></i></span>
 													<span class="e-closed"><i class="fas fa-plus"></i></span>
 												</span>
 											</summary>
 											<div class="e-n-accordion-item-content">
-												<p>Lorem ipsum dolor sit amet consectetur adipiscing elit. Mauris nullam the as integer quam dolor nunc semper. Ornare non nulla faucibus pulvinar vulputate neque. The as Suscipit tristique nam enim mauris consectetur as platea. The Cras aliquet accumsan. Egestas ut eget egestas as that ultrices mauris commodo pellente pretium tincidunt..</p>
+												<p>Les délais dépendent de la destination, du volume et du mode de transport choisi. Pour une distribution locale ou régionale, comptez généralement 24 à 72 heures. Pour une distribution internationale, les délais varient entre 3 et 10 jours ouvrés selon la distance et les formalités douanières. Nous vous fournissons une estimation précise lors de la demande de devis.</p>
 											</div>
 										</details>
 
 										<details class="e-n-accordion-item">
 											<summary class="e-n-accordion-item-title">
-												<span class="e-n-accordion-item-title-text">What are the different types of marketing solutions?</span>
+												<span class="e-n-accordion-item-title-text">Quels types de marchandises pouvez-vous distribuer ?</span>
 												<span class="e-n-accordion-item-title-icon">
 													<span class="e-opened"><i class="fas fa-minus"></i></span>
 													<span class="e-closed"><i class="fas fa-plus"></i></span>
 												</span>
 											</summary>
 											<div class="e-n-accordion-item-content">
-												<p>Lorem ipsum dolor sit amet consectetur adipiscing elit. Mauris nullam the as integer quam dolor nunc semper. Ornare non nulla faucibus pulvinar vulputate neque. The as Suscipit tristique nam enim mauris consectetur as platea. The Cras aliquet accumsan. Egestas ut eget egestas as that ultrices mauris commodo pellente pretium tincidunt.</p>
+												<p>Nous distribuons une large gamme de marchandises : produits manufacturés, biens de consommation, produits électroniques, textiles, équipements industriels et marchandises palettisées. Les produits sensibles ou nécessitant une manutention particulière font l'objet de solutions dédiées et d'une assurance adaptée.</p>
 											</div>
 										</details>
 
 										<details class="e-n-accordion-item">
 											<summary class="e-n-accordion-item-title">
-												<span class="e-n-accordion-item-title-text">How often should I work on the digital marketing?</span>
+												<span class="e-n-accordion-item-title-text">Comment fonctionne la livraison du dernier kilomètre ?</span>
 												<span class="e-n-accordion-item-title-icon">
 													<span class="e-opened"><i class="fas fa-minus"></i></span>
 													<span class="e-closed"><i class="fas fa-plus"></i></span>
 												</span>
 											</summary>
 											<div class="e-n-accordion-item-content">
-												<p>Lorem ipsum dolor sit amet consectetur adipiscing elit. Mauris nullam the as integer quam dolor nunc semper. Ornare non nulla faucibus pulvinar vulputate neque. The as Suscipit tristique nam enim mauris consectetur as platea. The Cras aliquet accumsan. Egestas ut eget egestas as that ultrices mauris commodo pellente pretium tincidunt.</p>
+												<p>La livraison du dernier kilomètre est assurée par notre réseau de partenaires locaux et par notre flotte dédiée. Nous proposons des créneaux de livraison flexibles, un suivi en temps réel et la possibilité de choisir la livraison en point relais ou à domicile. Nos livreurs sont formés pour garantir un service rapide et soigné.</p>
 											</div>
 										</details>
 
 										<details class="e-n-accordion-item">
 											<summary class="e-n-accordion-item-title">
-												<span class="e-n-accordion-item-title-text">Are social media good for the business growth?</span>
+												<span class="e-n-accordion-item-title-text">Proposez-vous une assurance pour les marchandises distribuées ?</span>
 												<span class="e-n-accordion-item-title-icon">
 													<span class="e-opened"><i class="fas fa-minus"></i></span>
 													<span class="e-closed"><i class="fas fa-plus"></i></span>
 												</span>
 											</summary>
 											<div class="e-n-accordion-item-content">
-												<p>Lorem ipsum dolor sit amet consectetur adipiscing elit. Mauris nullam the as integer quam dolor nunc semper. Ornare non nulla faucibus pulvinar vulputate neque. The as Suscipit tristique nam enim mauris consectetur as platea. The Cras aliquet accumsan. Egestas ut eget egestas as that ultrices mauris commodo pellente pretium tincidunt.</p>
+												<p>Oui, nous proposons une assurance couvrant la valeur déclarée de vos marchandises pendant toute la durée de la distribution. Nous vous recommandons vivement de souscrire cette assurance, en particulier pour les envois de grande valeur ou fragiles.</p>
 											</div>
 										</details>
 
 										<details class="e-n-accordion-item">
 											<summary class="e-n-accordion-item-title">
-												<span class="e-n-accordion-item-title-text">What is the most important thing in a designing?</span>
+												<span class="e-n-accordion-item-title-text">Gérez-vous les formalités douanières pour les livraisons internationales ?</span>
 												<span class="e-n-accordion-item-title-icon">
 													<span class="e-opened"><i class="fas fa-minus"></i></span>
 													<span class="e-closed"><i class="fas fa-plus"></i></span>
 												</span>
 											</summary>
 											<div class="e-n-accordion-item-content">
-												<p>Lorem ipsum dolor sit amet consectetur adipiscing elit. Mauris nullam the as integer quam dolor nunc semper. Ornare non nulla faucibus pulvinar vulputate neque. The as Suscipit tristique nam enim mauris consectetur as platea. The Cras aliquet accumsan. Egestas ut eget egestas as that ultrices mauris commodo pellente pretium tincidunt.</p>
+												<p>Absolument. Notre équipe douanière prend en charge l'ensemble des formalités, de la préparation des documents à la déclaration en douane. Nous veillons à ce que vos marchandises respectent toutes les réglementations en vigueur, évitant ainsi tout retard ou blocage à l'arrivée.</p>
 											</div>
 										</details>
 
 										<details class="e-n-accordion-item">
 											<summary class="e-n-accordion-item-title">
-												<span class="e-n-accordion-item-title-text">What is the most important thing in a designing?</span>
+												<span class="e-n-accordion-item-title-text">Puis-je suivre ma livraison en temps réel ?</span>
 												<span class="e-n-accordion-item-title-icon">
 													<span class="e-opened"><i class="fas fa-minus"></i></span>
 													<span class="e-closed"><i class="fas fa-plus"></i></span>
 												</span>
 											</summary>
 											<div class="e-n-accordion-item-content">
-												<p>Lorem ipsum dolor sit amet consectetur adipiscing elit. Mauris nullam the as integer quam dolor nunc semper. Ornare non nulla faucibus pulvinar vulputate neque. The as Suscipit tristique nam enim mauris consectetur as platea. The Cras aliquet accumsan. Egestas ut eget egestas as that ultrices mauris commodo pellente pretium tincidunt.</p>
+												<p>Oui. Chaque livraison est dotée d'un numéro de suivi unique que vous pouvez utiliser sur notre page de suivi pour connaître l'état de votre envoi à tout moment. Vous recevez également des notifications par email à chaque étape clé de la distribution.</p>
 											</div>
 										</details>
 
 										<details class="e-n-accordion-item">
 											<summary class="e-n-accordion-item-title">
-												<span class="e-n-accordion-item-title-text">What is the purpose of a UI / UX?</span>
+												<span class="e-n-accordion-item-title-text">Comment obtenir un devis pour la distribution ?</span>
 												<span class="e-n-accordion-item-title-icon">
 													<span class="e-opened"><i class="fas fa-minus"></i></span>
 													<span class="e-closed"><i class="fas fa-plus"></i></span>
 												</span>
 											</summary>
 											<div class="e-n-accordion-item-content">
-												<p>Lorem ipsum dolor sit amet consectetur adipiscing elit. Mauris nullam the as integer quam dolor nunc semper. Ornare non nulla faucibus pulvinar vulputate neque. The as Suscipit tristique nam enim mauris consectetur as platea. The Cras aliquet accumsan. Egestas ut eget egestas as that ultrices mauris commodo pellente pretium tincidunt.</p>
+												<p>Remplissez le formulaire de demande de devis sur notre site ou contactez directement notre équipe commerciale par téléphone. Nous vous fournissons un devis personnalisé sous 24 heures ouvrées, avec une proposition détaillée adaptée à vos besoins et à votre budget.</p>
 											</div>
 										</details>
 									</div>
@@ -583,19 +564,19 @@
 					<aside id="sidebar" class="col-xl-4">
 						<div class="kariez-widget-area">
 							<section class="widget">
-								<h3 class="widget-title">Transport Solutions</h3>
+								<h3 class="widget-title">Solutions de Transport</h3>
 								<ul class="sidebar-nav-list">
-									<li><a href="air-freight.html">Air Freight <i class="fa-solid fa-circle-arrow-right"></i></a></li>
-									<li><a href="road-transport.html">Road Transport <i class="fa-solid fa-circle-arrow-right"></i></a></li>
-									<li><a href="ocean-transport.html">Ocean Transport <i class="fa-solid fa-circle-arrow-right"></i></a></li>
-									<li><a href="railway-transport.html">Railway Transport <i class="fa-solid fa-circle-arrow-right"></i></a></li>
-									<li><a href="warehousing.html">Warehousing <i class="fa-solid fa-circle-arrow-right"></i></a></li>
+									<li><a href="air-freight.html">Fret Aérien <i class="fa-solid fa-circle-arrow-right"></i></a></li>
+									<li><a href="road-transport.html">Transport Routier <i class="fa-solid fa-circle-arrow-right"></i></a></li>
+									<li><a href="ocean-transport.html">Transport Maritime <i class="fa-solid fa-circle-arrow-right"></i></a></li>
+									<li><a href="railway-transport.html">Transport Ferroviaire <i class="fa-solid fa-circle-arrow-right"></i></a></li>
+									<li><a href="warehousing.html">Entreposage <i class="fa-solid fa-circle-arrow-right"></i></a></li>
 									<li class="active"><a href="distribution.html">Distribution <i class="fa-solid fa-circle-arrow-right"></i></a></li>
 								</ul>
 							</section>
 							
 							<section class="widget-ad">
-								<img src="https://www.radiustheme.com/demo/wordpress/themes/kariez/wp-content/uploads/2025/02/add-2.png" alt="Ad">
+								<img src="https://www.radiustheme.com/demo/wordpress/themes/kariez/wp-content/uploads/2025/02/add-2.png" alt="Publicité">
 							</section>
 						</div>
 					</aside>
@@ -606,15 +587,15 @@
 		<!-- RELATED SERVICES -->
 		<div class="rt-related-service">
 			<div class="container">
-				<h2 class="related-title">Related Service</h2>
+				<h2 class="related-title">Services Associés</h2>
 				<div class="row g-4">
 					<div class="col-lg-4 col-md-6">
 						<div class="service-item">
 							<div class="service-icon"><i class="fa-solid fa-shield-halved"></i></div>
-							<h2 class="service-title"><a href="warehousing.html">Warehousing</a></h2>
-							<p>Lorem ipsum dolor sit amet consectetur adipiscing elit. Mauris any nullam the as integer quam</p>
+							<h2 class="service-title"><a href="warehousing.html">Entreposage</a></h2>
+							<p>Installations sécurisées et gestion informatisée des stocks pour une tranquillité d'esprit totale.</p>
 							<a class="btn button-4" href="warehousing.html">
-								<span class="button-text">See Details</span>
+								<span class="button-text">Voir les Détails</span>
 								<span class="btn-round-shape"><i class="fa-solid fa-arrow-right"></i></span>
 							</a>
 						</div>
@@ -622,10 +603,10 @@
 					<div class="col-lg-4 col-md-6">
 						<div class="service-item">
 							<div class="service-icon"><i class="fa-solid fa-shield-halved"></i></div>
-							<h2 class="service-title"><a href="railway-transport.html">Railway Transport</a></h2>
-							<p>Lorem ipsum dolor sit amet consectetur adipiscing elit. Mauris any nullam the as integer quam</p>
+							<h2 class="service-title"><a href="railway-transport.html">Transport Ferroviaire</a></h2>
+							<p>Transport ferroviaire fiable et économique pour les marchandises volumineuses et les longues distances.</p>
 							<a class="btn button-4" href="railway-transport.html">
-								<span class="button-text">See Details</span>
+								<span class="button-text">Voir les Détails</span>
 								<span class="btn-round-shape"><i class="fa-solid fa-arrow-right"></i></span>
 							</a>
 						</div>
@@ -633,10 +614,10 @@
 					<div class="col-lg-4 col-md-6">
 						<div class="service-item">
 							<div class="service-icon"><i class="fa-solid fa-warehouse"></i></div>
-							<h2 class="service-title"><a href="ocean-transport.html">Ocean Transport</a></h2>
-							<p>Lorem ipsum dolor sit amet consectetur adipiscing elit. Mauris any nullam the as integer quam</p>
+							<h2 class="service-title"><a href="ocean-transport.html">Transport Maritime</a></h2>
+							<p>Solutions maritimes efficaces et compétitives pour vos envois volumineux à travers le monde.</p>
 							<a class="btn button-4" href="ocean-transport.html">
-								<span class="button-text">See Details</span>
+								<span class="button-text">Voir les Détails</span>
 								<span class="btn-round-shape"><i class="fa-solid fa-arrow-right"></i></span>
 							</a>
 						</div>
@@ -652,7 +633,7 @@
 			<div class="rt-footer-grid">
 				<div>
 					<a href="index.html" class="rt-logo" style="color:#000; font-family:'Outfit',sans-serif; font-weight:700;">Thunderboltcarriers</a>
-					<p style="margin-top:18px;">At Thunderbolt Carriers, we deliver fast, reliable, and efficient transport and logistics solutions tailored to meet the demands of modern businesses.</p>
+					<p style="margin-top:18px;">Chez Thunderbolt Carriers, nous fournissons des solutions de transport et de logistique rapides, fiables et efficaces, adaptées aux exigences des entreprises modernes.</p>
 					<div class="rt-footer-social">
 						<a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
 						<a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
@@ -661,39 +642,38 @@
 					</div>
 				</div>
 				<div>
-					<h4>Company Links</h4>
+					<h4>Liens de l'Entreprise</h4>
 					<ul>
-						<li><a href="service-kariez.html">Services</a></li>
-						<li><a href="contact-kariez.html">Contact Us</a></li>
-						<li><a href="disclaimer-kariez.html">Disclaimer</a></li>
-						<li><a href="job-application.html">Careers</a></li>
-						<li><a href="privacy-kariez.html">Privacy Policy</a></li>
-						<li><a href="contact-kariez.html">Location</a></li>
+						<li><a href="service.html">Services</a></li>
+						<li><a href="contact.php">Contactez-nous</a></li>
+						<li><a href="disclaimer.html">Avertissement</a></li>
+						<li><a href="job-application.html">Carrières</a></li>
+						<li><a href="privacy-policy.html">Politique de Confidentialité</a></li>
+						<li><a href="contact.php">Localisation</a></li>
 					</ul>
 				</div>
 				<div>
-					<h4>Company Service</h4>
+					<h4>Services de l'Entreprise</h4>
 					<ul>
-						<li><a href="service.html">What We Do</a></li>
-						<li><a href="contact.html">Request a Freight</a></li>
-						<li><a href="track.html">Track &amp; Trace</a></li>
-						<li><a href="air-freight.html">Air Freight</a></li>
-						<li><a href="railway-transport.html">Rail Freight</a></li>
-						<li><a href="ocean-transport.html">Maritime Transport</a></li>
+						<li><a href="service.html">Ce que Nous Faisons</a></li>
+						<li><a href="contact.php#quote-section">Demander un Fret</a></li>
+						<li><a href="track.php">Suivi du Colis</a></li>
+						<li><a href="air-freight.html">Fret Aérien</a></li>
+						<li><a href="railway-transport.html">Fret Ferroviaire</a></li>
+						<li><a href="ocean-transport.html">Transport Maritime</a></li>
 					</ul>
 				</div>
 				<div>
-					<h4>Say Hello!</h4>
+					<h4>Dites Bonjour !</h4>
 					<ul class="rt-footer-contact">
-						<li><i class="fa-solid fa-phone"></i><div><strong style="color:#000;">Support Centre 24/7</strong><br>+1 (442) 888-6223</div></li>
-						<li><i class="fa-regular fa-envelope"></i><div><strong style="color:#000;">Get in touch with us:</strong><br><a href="mailto:info@thunderboltcarriers.com">info@thunderboltcarriers.com</a></div></li>
-						<li><i class="fa-solid fa-location-dot"></i><div><strong style="color:#000;">Address:</strong><br>USA, Canada, UK, Europe, Australia, Asia.</div></li>
+						<li><i class="fa-solid fa-phone"></i><div><strong style="color:#000;">Centre d'Assistance 24/7</strong><br>+1 (442) 888-6223</div></li>
+						<li><i class="fa-regular fa-envelope"></i><div><strong style="color:#000;">Contactez-nous :</strong><br><a href="mailto:info@thunderboltcarriers.com">info@thunderboltcarriers.com</a></div></li>
+						<li><i class="fa-solid fa-location-dot"></i><div><strong style="color:#000;">Adresse :</strong><br>USA, Canada, Royaume-Uni, Europe, Australie, Asie.</div></li>
 					</ul>
 				</div>
 			</div>
 			<div class="rt-footer-bottom">
-				<div>© 2026 Thunderbolt Carriers. All Rights Reserved</div>
-				
+				<div>© 2026 Thunderbolt Carriers. Tous Droits Réservés</div>
 			</div>
 		</div>
 	</footer>
@@ -709,19 +689,29 @@
 <iframe id="cookieIframe" src="cookie.html" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; border: none; z-index: 999999; display: none;"></iframe>
 <iframe id="chatIframe" src="chat.html" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; border: none; z-index: 999998; display: none;"></iframe>
 
-<div class="clone-cookie-widget" onclick="document.getElementById('cookieIframe').style.display='block';">
+<!-- COOKIE BUTTON (Left Bottom) -->
+<div onclick="document.getElementById('cookieIframe').style.display='block';" style="position: fixed; bottom: 20px; left: 20px; z-index: 9999999; width: 50px; height: 50px; background-color: #1863dc; border-radius: 50%; display: flex; justify-content: center; align-items: center; cursor: pointer; border: 2px solid #fff; box-shadow: 0 4px 15px rgba(0,0,0,0.2);">
 	<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="24" height="24" fill="#ffffff">
 		<path d="M257.5 27.6c-.8-5.4-4.9-9.8-10.3-10.6v0c-22.1-3.1-44.6 .9-64.4 11.4l-74 39.5C89.1 78.4 73.2 94.9 63.4 115L26.7 190.6c-9.8 20.1-13 42.9-9.1 64.9l14.5 82.8c3.9 22.1 14.6 42.3 30.7 57.9l60.3 58.4c16.1 15.6 36.6 25.6 58.7 28.7l83 11.7c22.1 3.1 44.6-.9 64.4-11.4l74-39.5c19.7-10.5 35.6-27 45.4-47.1l36.7-75.6c9.8-20.1 13-42.9 9.1-64.9v0c-.9-5.4-5.3-9.5-10.7-10.3l-51.5-7.2c-22.9-3.2-40-24.1-37.3-47.1l6-51.7c.6-5.5-3.3-10.4-8.8-11.2l-44.1-6.2c-22.9-3.2-40-24.1-37.3-47.1l6-51.7c.6-5.5-3.3-10.4-8.8-11.2l-51.5-7.2c-4.9-.7-9.4-3.9-11.8-8.2zM176 192a32 32 0 1 1 0 64 32 32 0 1 1 0-64zm64 96a32 32 0 1 1 0 64 32 32 0 1 1 0-64zm96-32a32 32 0 1 1 0 64 32 32 0 1 1 0-64zm-32-128a32 32 0 1 1 0 64 32 32 0 1 1 0-64z"/>
 	</svg>
 </div>
 
-<div class="clone-chatway-widget" onclick="document.getElementById('chatIframe').style.display='block';">
-	<div class="clone-chat-bubble">
-		<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="30" height="30" fill="#ffffff" style="margin-top: 2px;">
-			<path d="M48 12H16C12.686 12 10 14.686 10 18v24c0 3.314 2.686 6 6 6h18.343l9.829 9.829c.63.63 1.707.184 1.707-.707V48H48c3.314 0 6-2.686 6-6V18c0-3.314-2.686-6-6-6zM38 38H26c-1.1 0-2-.9-2-2s.9-2 2-2h12c1.1 0 2 .9 2 2s-.9 2-2 2z"/>
-		</svg>
-	</div>
+<!-- CHAT BUTTON (Right Bottom) -->
+<div onclick="document.getElementById('chatIframe').style.display='block';" style="position: fixed; bottom: 20px; right: 20px; z-index: 9999999; width: 60px; height: 60px; background-color: #0056FF; border-radius: 50%; display: flex; justify-content: center; align-items: center; cursor: pointer; border: 2px solid #fff; box-shadow: 0 4px 15px rgba(0,0,0,0.2);">
+	<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="34" height="34" fill="#ffffff" style="margin-top: 2px;">
+		<path d="M48 12H16C12.686 12 10 14.686 10 18v24c0 3.314 2.686 6 6 6h18.343l9.829 9.829c.63.63 1.707.184 1.707-.707V48H48c3.314 0 6-2.686 6-6V18c0-3.314-2.686-6-6-6zM38 38H26c-1.1 0-2-.9-2-2s.9-2 2-2h12c1.1 0 2 .9 2 2s-.9 2-2 2z"/>
+	</svg>
 </div>
+
+<!-- ============================== FLOATING BUTTON MOBILE SIZES ============================== -->
+<style>
+	@media (max-width: 767px) {
+		div[onclick*="cookieIframe"] { width: 42px !important; height: 42px !important; bottom: 15px !important; left: 15px !important; }
+		div[onclick*="chatIframe"]   { width: 50px !important; height: 50px !important; bottom: 15px !important; right: 15px !important; }
+		div[onclick*="chatIframe"] svg   { width: 26px !important; height: 26px !important; }
+		div[onclick*="cookieIframe"] svg { width: 20px !important; height: 20px !important; }
+	}
+</style>
 
 <!-- ============================== SCRIPTS ============================== -->
 <script src="https://thunderboltcarriers.com/wp-includes/js/jquery/jquery.min.js"></script>
@@ -730,7 +720,7 @@
 <script src="https://thunderboltcarriers.com/wp-content/themes/kariez/assets/js/headroom.js"></script>
 <script src="https://thunderboltcarriers.com/wp-content/themes/kariez/assets/js/scripts.js"></script>
 
-<!-- ================= HEADROOM & GOOGLE TRANSLATE INIT ================= -->
+<!-- ================= HEADROOM INIT ================= -->
 <script>
 (function(){
 	function initHeadroom(){
@@ -751,75 +741,15 @@
 	if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initHeadroom);
 	else initHeadroom();
 })();
-
-
-}
-
-window.addEventListener('message', function(event) {
-	if (event.data && event.data.action === 'closeCookieWidget') {
-		document.getElementById('cookieIframe').style.display = 'none';
-	}
-	if (event.data && event.data.action === 'cookiePreferencesSaved') {
-		document.getElementById('cookieIframe').style.display = 'none';
-	}
-	if (event.data && event.data.action === 'closeChatWidget') {
-		document.getElementById('chatIframe').style.display = 'none';
-	}
-});
 </script>
-<script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 
-
-<!-- =========================================================
-     COOKIE IFRAME
-     ========================================================= -->
-<iframe id="cookieIframe" src="cookie.html" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; border: none; z-index: 999999; display: none;"></iframe>
-
-<!-- =========================================================
-     CHAT IFRAME
-     ========================================================= -->
-<iframe id="chatIframe" src="chat.html" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; border: none; z-index: 999998; display: none;"></iframe>
-
-<!-- =========================================================
-     COOKIE BUTTON (Left Bottom)
-     ========================================================= -->
-<div onclick="document.getElementById('cookieIframe').style.display='block';" style="position: fixed; bottom: 20px; left: 20px; z-index: 9999999; width: 50px; height: 50px; background-color: #1863dc; border-radius: 50%; display: flex; justify-content: center; align-items: center; cursor: pointer; border: 2px solid #fff; box-shadow: 0 4px 15px rgba(0,0,0,0.2);">
-	<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="24" height="24" fill="#ffffff">
-		<path d="M257.5 27.6c-.8-5.4-4.9-9.8-10.3-10.6v0c-22.1-3.1-44.6 .9-64.4 11.4l-74 39.5C89.1 78.4 73.2 94.9 63.4 115L26.7 190.6c-9.8 20.1-13 42.9-9.1 64.9l14.5 82.8c3.9 22.1 14.6 42.3 30.7 57.9l60.3 58.4c16.1 15.6 36.6 25.6 58.7 28.7l83 11.7c22.1 3.1 44.6-.9 64.4-11.4l74-39.5c19.7-10.5 35.6-27 45.4-47.1l36.7-75.6c9.8-20.1 13-42.9 9.1-64.9v0c-.9-5.4-5.3-9.5-10.7-10.3l-51.5-7.2c-22.9-3.2-40-24.1-37.3-47.1l6-51.7c.6-5.5-3.3-10.4-8.8-11.2l-44.1-6.2c-22.9-3.2-40-24.1-37.3-47.1l6-51.7c.6-5.5-3.3-10.4-8.8-11.2l-51.5-7.2c-4.9-.7-9.4-3.9-11.8-8.2zM176 192a32 32 0 1 1 0 64 32 32 0 1 1 0-64zm64 96a32 32 0 1 1 0 64 32 32 0 1 1 0-64zm96-32a32 32 0 1 1 0 64 32 32 0 1 1 0-64zm-32-128a32 32 0 1 1 0 64 32 32 0 1 1 0-64z"/>
-	</svg>
-</div>
-
-<!-- =========================================================
-     CHAT BUTTON (Right Bottom)
-     ========================================================= -->
-<div onclick="document.getElementById('chatIframe').style.display='block';" style="position: fixed; bottom: 20px; right: 20px; z-index: 9999999; width: 60px; height: 60px; background-color: #0056FF; border-radius: 50%; display: flex; justify-content: center; align-items: center; cursor: pointer; border: 2px solid #fff; box-shadow: 0 4px 15px rgba(0,0,0,0.2);">
-	<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="34" height="34" fill="#ffffff" style="margin-top: 2px;">
-		<path d="M48 12H16C12.686 12 10 14.686 10 18v24c0 3.314 2.686 6 6 6h18.343l9.829 9.829c.63.63 1.707.184 1.707-.707V48H48c3.314 0 6-2.686 6-6V18c0-3.314-2.686-6-6-6zM38 38H26c-1.1 0-2-.9-2-2s.9-2 2-2h12c1.1 0 2 .9 2 2s-.9 2-2 2z"/>
-	</svg>
-</div>
-
-<!-- =========================================================
-     FLOATING BUTTON MOBILE SIZES
-     ========================================================= -->
-<style>
-	@media (max-width: 767px) {
-		div[onclick*="cookieIframe"] { width: 42px !important; height: 42px !important; bottom: 15px !important; left: 15px !important; }
-		div[onclick*="chatIframe"]   { width: 50px !important; height: 50px !important; bottom: 15px !important; right: 15px !important; }
-		div[onclick*="chatIframe"] svg   { width: 26px !important; height: 26px !important; }
-		div[onclick*="cookieIframe"] svg { width: 20px !important; height: 20px !important; }
-	}
-</style>
-
-<!-- =========================================================
-     CLOSE LISTENER
-     ========================================================= -->
+<!-- ================= CLOSE LISTENER ================= -->
 <script>
 window.addEventListener('message', function(event) {
 	if (event.data && event.data.action === 'closeCookieWidget') {
 		document.getElementById('cookieIframe').style.display = 'none';
 	}
 	if (event.data && event.data.action === 'cookiePreferencesSaved') {
-		console.log('Preferences saved:', event.data.preferences);
 		document.getElementById('cookieIframe').style.display = 'none';
 	}
 	if (event.data && event.data.action === 'closeChatWidget') {
@@ -827,5 +757,6 @@ window.addEventListener('message', function(event) {
 	}
 });
 </script>
+
 </body>
 </html>

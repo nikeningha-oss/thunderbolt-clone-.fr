@@ -1,4 +1,3 @@
-
 <?php
 
 // Load the email configuration and PHPMailer functions.
@@ -20,15 +19,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['contact_submit'])) {
     // Validate required fields.
     if ($name === '' || $email === '' || $message === '') {
 
-        $error_message = 'Please complete all required fields.';
+        $error_message = 'Veuillez remplir tous les champs obligatoires.';
 
     } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
 
-        $error_message = 'Please enter a valid email address.';
+        $error_message = 'Veuillez saisir une adresse email valide.';
 
     } elseif (strlen($message) > 5000) {
 
-        $error_message = 'Your message is too long. Please keep it under 5000 characters.';
+        $error_message = 'Votre message est trop long. Veuillez le limiter à 5000 caractères.';
 
     } else {
 
@@ -42,11 +41,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['contact_submit'])) {
                 'message' => $message
             ]);
 
-            $success_message = 'Thank you! Your message has been sent successfully.';
+            $success_message = 'Merci ! Votre message a été envoyé avec succès.';
 
         }    catch (Throwable $e) {
             // TEMPORARY DEBUGGING
-            $error_message = 'DEBUG ERROR: ' . $e->getMessage();
+            $error_message = 'Erreur DEBUG : ' . $e->getMessage();
         }
     }
 }
@@ -55,12 +54,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['contact_submit'])) {
 
 
 <!DOCTYPE html>
-<html lang="en-US">
+<html lang="fr">
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>Contact - Thunderboltcarriers</title>
-	<meta name="description" content="Contact Info! Here is how you can reach easily. info@thunderboltcarriers.com USA, Canada, Europe, UK, Australia, Asia. +1 (442) 888-6223">
+	<meta name="description" content="Informations de contact ! Voici comment nous joindre facilement. info@thunderboltcarriers.com USA, Canada, Europe, Royaume-Uni, Australie, Asie. +1 (442) 888-6223">
 	<link rel="icon" href="https://thunderboltcarriers.com/wp-content/uploads/2026/08/cropped-Designer-32x32.png" sizes="32x32">
 
 	<!-- =========================================================
@@ -274,23 +273,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['contact_submit'])) {
 					<nav class="kariez-navigation pl-15 pr-15 justify-content-center" role="navigation">
 						<div class="menu-main-menu-container">
 							<ul class="kariez-navbar">
-								<li class="menu-item menu-item-home"><a href="index.html">Home</a></li>
+								<li class="menu-item menu-item-home"><a href="index.html">Accueil</a></li>
 								<li class="menu-item menu-item-has-children dropdown">
 									<a href="service.html" class="dropdown-toggle">Services
 										<b class="caret"><svg width="9" height="5" viewBox="0 0 9 5" fill="none"><path d="M0.75 0.625L4.5 4.375L8.25 0.625" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg></b>
 									</a>
 									<ul class="dropdown-menu depth_0">
-										<li class="menu-item"><a href="service.html">All Services</a></li>
-										<li class="menu-item"><a href="air-freight.html">Air Freight</a></li>
-										<li class="menu-item"><a href="road-transport.html">Road Transport</a></li>
-										<li class="menu-item"><a href="ocean-transport.html">Ocean Transport</a></li>
-										<li class="menu-item"><a href="railway-transport.html">Railway Transport</a></li>
-										<li class="menu-item"><a href="warehousing.html">Warehousing</a></li>
+										<li class="menu-item"><a href="service.html">Tous les Services</a></li>
+										<li class="menu-item"><a href="air-freight.html">Fret Aérien</a></li>
+										<li class="menu-item"><a href="road-transport.html">Transport Routier</a></li>
+										<li class="menu-item"><a href="ocean-transport.html">Transport Maritime</a></li>
+										<li class="menu-item"><a href="railway-transport.html">Transport Ferroviaire</a></li>
+										<li class="menu-item"><a href="warehousing.html">Entreposage</a></li>
 										<li class="menu-item"><a href="distribution.html">Distribution</a></li>
 									</ul>
 								</li>
-								<li class="menu-item"><a href="about.html">About Us</a></li>
-								<li class="menu-item"><a href="track.html">Track Consignment</a></li>
+								<li class="menu-item"><a href="about.php">À Propos</a></li>
+								<li class="menu-item"><a href="track.php">Suivre un Colis</a></li>
 								<li class="menu-item current-menu-item"><a href="contact.php">Contact</a></li>
 							</ul>
 						</div>
@@ -298,18 +297,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['contact_submit'])) {
 					<div class="menu-icon-wrapper ml-auto">
 						<ul class="menu-icon-action">
 							<li style="display:flex; align-items:center;">
-								<div id="google_translate_element"></div>
+								
 							</li>
 							<li class="ham-burger mobile-hamburg">
-								<button type="button" class="menu-bar trigger-off-canvas" aria-label="hamburger menu">
+								<button type="button" class="menu-bar trigger-off-canvas" aria-label="menu hamburger">
 									<i class="fa-solid fa-bars"></i>
 								</button>
 							</li>
 							<li class="rt-phone-2">
-								<a class="phone-box" href="tel:+16788563229" aria-label="phone number">
+								<a class="phone-box" href="tel:+16788563229" aria-label="numéro de téléphone">
 									<div class="phone-icon"><i class="fa-solid fa-phone"></i></div>
 									<div class="content">
-										<span class="phone-label">Have Any Questions?</span>
+										<span class="phone-label">Des Questions ?</span>
 										<span class="phone-number">+1 (442) 888-6223</span>
 									</div>
 								</a>
@@ -328,37 +327,37 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['contact_submit'])) {
 			<a class="trigger-icon trigger-off-canvas" href="#">×</a>
 		</div>
 		<div class="offcanvas-about offcanvas-address">
-			<label>About Us</label>
-			<p>At Thunderbolt Carriers, we deliver fast, reliable, and efficient transport and logistics solutions tailored to meet the demands of modern businesses.</p>
+			<label>À Propos</label>
+			<p>Chez Thunderbolt Carriers, nous fournissons des solutions de transport et de logistique rapides, fiables et efficaces, adaptées aux exigences des entreprises modernes.</p>
 		</div>
 		<nav class="offcanvas-navigation" role="navigation">
 			<div class="menu-main-menu-container">
 				<ul id="menu-main-menu-1" class="menu">
-					<li class="menu-item menu-item-home"><a href="index.html">Home</a></li>
+					<li class="menu-item menu-item-home"><a href="index.html">Accueil</a></li>
 					<li class="menu-item menu-item-has-children dropdown">
 						<a href="service.html" class="dropdown-toggle">Services
 							<b class="caret"><svg width="9" height="5" viewBox="0 0 9 5" fill="none"><path d="M0.75 0.625L4.5 4.375L8.25 0.625" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg></b>
 						</a>
 						<ul class="dropdown-menu depth_0">
-							<li class="menu-item"><a href="service.html">All Services</a></li>
-							<li class="menu-item"><a href="air-freight.html">Air Freight</a></li>
-							<li class="menu-item"><a href="road-transport.html">Road Transport</a></li>
-							<li class="menu-item"><a href="ocean-transport.html">Ocean Transport</a></li>
-							<li class="menu-item"><a href="railway-transport.html">Railway Transport</a></li>
-							<li class="menu-item"><a href="warehousing.html">Warehousing</a></li>
+							<li class="menu-item"><a href="service.html">Tous les Services</a></li>
+							<li class="menu-item"><a href="air-freight.html">Fret Aérien</a></li>
+							<li class="menu-item"><a href="road-transport.html">Transport Routier</a></li>
+							<li class="menu-item"><a href="ocean-transport.html">Transport Maritime</a></li>
+							<li class="menu-item"><a href="railway-transport.html">Transport Ferroviaire</a></li>
+							<li class="menu-item"><a href="warehousing.html">Entreposage</a></li>
 							<li class="menu-item"><a href="distribution.html">Distribution</a></li>
 						</ul>
 					</li>
-					<li class="menu-item"><a href="about.php">About Us</a></li>
-					<li class="menu-item"><a href="track.php">Track Consignment</a></li>
+					<li class="menu-item"><a href="about.php">À Propos</a></li>
+					<li class="menu-item"><a href="track.php">Suivre un Colis</a></li>
 					<li class="menu-item current-menu-item"><a href="contact.php">Contact</a></li>
 				</ul>
 			</div>
 		</nav>
 		<div class="offcanvas-address">
-			<label>Contact Info</label>
+			<label>Coordonnées</label>
 			<ul class="offcanvas-info">
-				<li><i class="fa-solid fa-location-dot"></i>USA, UK, Canada, Europe, Australia, Asia.</li>
+				<li><i class="fa-solid fa-location-dot"></i>USA, Royaume-Uni, Canada, Europe, Australie, Asie.</li>
 				<li><i class="fa-solid fa-phone"></i><a href="tel:+16788563229">+1 (678) 856-3229</a></li>
 				<li><i class="fa-regular fa-envelope"></i><a href="mailto:info@thunderboltcarriers.com">info@thunderboltcarriers.com</a></li>
 				<li><i class="fa-regular fa-clock"></i>24/7</li>
@@ -399,11 +398,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['contact_submit'])) {
 						<div class="col-lg-5 col-12 contact-left-col" style="flex:0 0 41.66%; max-width:41.66%;">
 							<div class="rt-contact-info">
 								<div class="content-holder">
-									<h3 class="info-title">Contact Info!</h3>
-									<p>Here is how you can reach easily.</p>
+									<h3 class="info-title">Informations de Contact !</h3>
+									<p>Voici comment nous joindre facilement.</p>
 									<ul class="contact-list list-vertical">
 										<li class="list"><i aria-hidden="true" class="fa-regular fa-envelope"></i><a href="mailto:info@thunderboltcarriers.com">info@thunderboltcarriers.com</a></li>
-										<li class="list"><i aria-hidden="true" class="fa-solid fa-location-dot"></i>USA, Canada, Europe, UK, Australia, Asia.</li>
+										<li class="list"><i aria-hidden="true" class="fa-solid fa-location-dot"></i>USA, Canada, Europe, Royaume-Uni, Australie, Asie.</li>
 										<li class="list phone-no"><i aria-hidden="true" class="fa-solid fa-phone"></i><a href="tel:+14428886223">+1 (442) 888-6223</a></li>
 									</ul>
 								</div>
@@ -414,8 +413,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['contact_submit'])) {
 						<div class="col-lg-7 col-12 rt-contact-form" style="flex:0 0 58.33%; max-width:58.33%;">
 							<div class="fluentform-widget-wrapper fluentform-widget-align-default">
 								<div class="fluentform-widget-heading">
-									<h3 class="fluentform-widget-title">Send a Message</h3>
-									<p class="fluentform-widget-description">Please fill in the form below and submit, and we shall get to you as soon as posible.</p>
+									<h3 class="fluentform-widget-title">Envoyez un Message</h3>
+									<p class="fluentform-widget-description">Veuillez remplir le formulaire ci-dessous et le soumettre ; nous vous recontacterons dès que possible.</p>
 								</div>
 								<?php if ($success_message !== ''): ?>
   									  <div class="contact-alert contact-success" role="alert">
@@ -438,7 +437,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['contact_submit'])) {
             <div class="ff-el-group">
                 <input type="text" name="first_name"
                     class="ff-el-form-control"
-                    placeholder="Your name"
+                    placeholder="Votre nom"
                     value="<?= htmlspecialchars($_POST['first_name'] ?? '', ENT_QUOTES, 'UTF-8') ?>"
                     required>
             </div>
@@ -448,7 +447,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['contact_submit'])) {
             <div class="ff-el-group">
                 <input type="tel" name="phone"
                     class="ff-el-form-control"
-                    placeholder="Phone number"
+                    placeholder="Numéro de téléphone"
                     value="<?= htmlspecialchars($_POST['phone'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
             </div>
         </div>
@@ -457,7 +456,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['contact_submit'])) {
     <div class="ff-el-group">
         <input type="email" name="email"
             class="ff-el-form-control"
-            placeholder="Your email"
+            placeholder="Votre email"
             value="<?= htmlspecialchars($_POST['email'] ?? '', ENT_QUOTES, 'UTF-8') ?>"
             required>
     </div>
@@ -472,8 +471,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['contact_submit'])) {
 
     <div class="ff-el-group ff-text-left ff_submit_btn_wrapper">
         <button type="submit" name="contact_submit" value="1"
-            class="ff-btn-submit" aria-label="Submit Form">
-            Submit Form <i class="fa-solid fa-paper-plane"></i>
+            class="ff-btn-submit" aria-label="Envoyer le formulaire">
+            Envoyer le formulaire <i class="fa-solid fa-paper-plane"></i>
         </button>
     </div>
 
@@ -490,8 +489,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['contact_submit'])) {
 			<div class="contact-map">
 				<iframe loading="lazy"
 					src="https://maps.google.com/maps?q=London%20Eye%2C%20London%2C%20United%20Kingdom&t=m&z=10&output=embed&iwloc=near"
-					title="London Eye, London, United Kingdom"
-					aria-label="London Eye, London, United Kingdom"></iframe>
+					title="London Eye, Londres, Royaume-Uni"
+					aria-label="London Eye, Londres, Royaume-Uni"></iframe>
 			</div>
 		</div><!-- .elementor-25 -->
 	</div><!-- #content -->
@@ -506,7 +505,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['contact_submit'])) {
 						<!-- Col 1: Brand -->
 						<div>
 							<div class="site-branding light"><span class="site-title"><a href="index.html" style="color:#fff; font-family:'Outfit',sans-serif; font-weight:700; font-size:24px;">Thunderboltcarriers</a></span></div>
-							<p style="margin:18px 0; color:#aaa; font-size:15px; line-height:1.8;">At Thunderbolt Carriers, we deliver fast, reliable, and efficient transport and logistics solutions tailored to meet the demands of modern businesses.</p>
+							<p style="margin:18px 0; color:#aaa; font-size:15px; line-height:1.8;">Chez Thunderbolt Carriers, nous fournissons des solutions de transport et de logistique rapides, fiables et efficaces, adaptées aux exigences des entreprises modernes.</p>
 							<div class="rt-social-item" style="display:flex; gap:10px;">
 								<a href="#" aria-label="Facebook" style="width:38px;height:38px;border-radius:50%;background:#1c1c1c;display:inline-flex;align-items:center;justify-content:center;color:#aaa;text-decoration:none;transition:.3s;"><i class="fa-brands fa-facebook-f"></i></a>
 								<a href="#" aria-label="Twitter" style="width:38px;height:38px;border-radius:50%;background:#1c1c1c;display:inline-flex;align-items:center;justify-content:center;color:#aaa;text-decoration:none;transition:.3s;"><i class="fa-brands fa-x-twitter"></i></a>
@@ -517,33 +516,33 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['contact_submit'])) {
 
 						<!-- Col 2: Company Links -->
 						<div>
-							<h2 class="main-title" style="color:#fff; font-size:20px; font-weight:600; margin:0 0 22px; font-family:'Outfit',sans-serif;">Company Links</h2>
+							<h2 class="main-title" style="color:#fff; font-size:20px; font-weight:600; margin:0 0 22px; font-family:'Outfit',sans-serif;">Liens de l'Entreprise</h2>
 							<ul id="menu-footer-menu-1" class="kariez-navbar" style="list-style:none;padding:0;margin:0;">
 								<li class="menu-item"><a href="service.html">Services</a></li>
-								<li class="menu-item"><a href="contact.php">Contact Us</a></li>
-								<li class="menu-item"><a href="disclaimer.html">Disclaimer</a></li>
-								<li class="menu-item"><a href="job-application.html">Careers</a></li>
-								<li class="menu-item"><a href="privacy-policy.html">Privacy Policy</a></li>
-								<li class="menu-item"><a href="contact.php">Location</a></li>
+								<li class="menu-item"><a href="contact.php">Contactez-nous</a></li>
+								<li class="menu-item"><a href="disclaimer.html">Avertissement</a></li>
+								<li class="menu-item"><a href="job-application.html">Carrières</a></li>
+								<li class="menu-item"><a href="privacy-policy.html">Politique de Confidentialité</a></li>
+								<li class="menu-item"><a href="contact.php">Localisation</a></li>
 							</ul>
 						</div>
 
 						<!-- Col 3: Company Service -->
 						<div>
-							<h2 class="main-title" style="color:#fff; font-size:20px; font-weight:600; margin:0 0 22px; font-family:'Outfit',sans-serif;">Company Service</h2>
+							<h2 class="main-title" style="color:#fff; font-size:20px; font-weight:600; margin:0 0 22px; font-family:'Outfit',sans-serif;">Services de l'Entreprise</h2>
 							<ul id="menu-footer-menu-2" class="kariez-navbar" style="list-style:none;padding:0;margin:0;">
-								<li class="menu-item"><a href="service.html">What We Do</a></li>
-								<li class="menu-item"><a href="contact.php">Request a Freight</a></li>
-								<li class="menu-item"><a href="track.html">Track &amp; Trace</a></li>
-								<li class="menu-item"><a href="air-freight.html">Air Freight</a></li>
-								<li class="menu-item"><a href="railway-transport.html">Rail Freight</a></li>
-								<li class="menu-item"><a href="ocean-transport.html">Maritime Transport</a></li>
+								<li class="menu-item"><a href="service.html">Ce que Nous Faisons</a></li>
+								<li class="menu-item"><a href="contact.php">Demander un Fret</a></li>
+								<li class="menu-item"><a href="track.html">Suivi du Colis</a></li>
+								<li class="menu-item"><a href="air-freight.html">Fret Aérien</a></li>
+								<li class="menu-item"><a href="railway-transport.html">Fret Ferroviaire</a></li>
+								<li class="menu-item"><a href="ocean-transport.html">Transport Maritime</a></li>
 							</ul>
 						</div>
 
 						<!-- Col 4: Say Hello -->
 						<div>
-							<h2 class="main-title" style="color:#fff; font-size:20px; font-weight:600; margin:0 0 22px; font-family:'Outfit',sans-serif;">Say Hello!</h2>
+							<h2 class="main-title" style="color:#fff; font-size:20px; font-weight:600; margin:0 0 22px; font-family:'Outfit',sans-serif;">Dites Bonjour !</h2>
 							
 							<!-- Perfect Font Awesome Phone Icon -->
 							<div class="rt-support-wrap" style="display:flex; gap:15px; align-items:center; margin-bottom:25px;">
@@ -552,7 +551,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['contact_submit'])) {
 								</a>
 								<div>
 									<h3 class="elementor-icon-box-title" style="font-size:15px; font-weight:600; margin:0 0 5px; color:#fff; font-family:'DM Sans', sans-serif;">
-										<a href="#" style="color:#fff;text-decoration:none;">Support Centre 24/7</a>
+										<a href="#" style="color:#fff;text-decoration:none;">Centre d'Assistance 24/7</a>
 									</h3>
 									<p class="elementor-icon-box-description" style="color:#fff; font-size:17px; font-weight:700; margin:0; font-family:'Outfit', sans-serif; line-height:1.2;">
 										+1 (442) 888-6223
@@ -561,8 +560,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['contact_submit'])) {
 							</div>
 							
 							<ul class="contact-list list-vertical" style="list-style:none;padding:0;margin:0;">
-								<li class="list" style="margin-bottom:12px; color:#aaa; font-size:15px;"><span style="color:#fff; font-weight:600; display:block; margin-bottom:3px;">Get in touch with us:</span><a href="mailto:info@thunderboltcarriers.com" style="color:#aaa;text-decoration:none;">info@thunderboltcarriers.com</a></li>
-								<li class="list" style="color:#aaa; font-size:15px;"><span style="color:#fff; font-weight:600; display:block; margin-bottom:3px;">Address:</span>USA, Canada, UK, Europe, Australia, Asia.</li>
+								<li class="list" style="margin-bottom:12px; color:#aaa; font-size:15px;"><span style="color:#fff; font-weight:600; display:block; margin-bottom:3px;">Contactez-nous :</span><a href="mailto:info@thunderboltcarriers.com" style="color:#aaa;text-decoration:none;">info@thunderboltcarriers.com</a></li>
+								<li class="list" style="color:#aaa; font-size:15px;"><span style="color:#fff; font-weight:600; display:block; margin-bottom:3px;">Adresse :</span>USA, Canada, Royaume-Uni, Europe, Australie, Asie.</li>
 							</ul>
 						</div>
 
@@ -573,11 +572,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['contact_submit'])) {
 			<!-- Copyright -->
 			<div class="elementor-element elementor-element-95e87e5" style="border-top:1px solid #1e1e1e; padding:25px 0;">
 				<div class="e-con-inner" style="max-width:1320px; margin:0 auto; padding:0 20px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:15px;">
-					<div class="copyright-text" style="color:#aaa; font-size:14px;">© 2026 Thunderbolt Carriers. All Rights Reserved</div>
+					<div class="copyright-text" style="color:#aaa; font-size:14px;">© 2026 Thunderbolt Carriers. Tous Droits Réservés</div>
 					<ul id="menu-copyright-menu" class="kariez-navbar" style="list-style:none;padding:0;margin:0;display:flex;gap:24px;">
-						<li class="menu-item"><a href="privacy-policy.html">Privacy</a></li>
-						<li class="menu-item"><a href="terms-condition.html">Terms &amp; Conditions</a></li>
-						<li class="menu-item"><a href="contact.php">Site map</a></li>
+						<li class="menu-item"><a href="privacy-policy.html">Confidentialité</a></li>
+						<li class="menu-item"><a href="terms-condition.html">Conditions Générales</a></li>
+						<li class="menu-item"><a href="contact.php">Plan du site</a></li>
 						<li class="menu-item"><a href="contact.php">Contact</a></li>
 					</ul>
 				</div>
@@ -846,7 +845,7 @@ window.addEventListener('message', function(event) {
 
         if (button) {
             button.disabled = true;
-            button.innerHTML = 'Sending... <i class="fa-solid fa-spinner fa-spin"></i>';
+            button.innerHTML = 'Envoi en cours... <i class="fa-solid fa-spinner fa-spin"></i>';
         }
     });
 }
@@ -866,8 +865,9 @@ window.addEventListener('message', function(event) {
 	}
 	if (document.readyState === 'loading'){ document.addEventListener('DOMContentLoaded', boot); } else { boot(); }
 })();
+</script>
 
-<script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
 
 </body>
 </html>
